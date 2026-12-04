@@ -40,18 +40,18 @@
     "next_update_detail": "CMV's public schedule said 2026-11-15. That date has passed and the page still shows the older print."
   },
   "buffett_estimate": {
-    "value": 232.2,
-    "as_of": "2026-12-02",
+    "value": 232.4,
+    "as_of": "2026-12-03",
     "source": "CMV total market value scaled by the Wilshire 5000, divided by the latest GDP",
     "cadence": "daily",
     "feeds_score": true,
     "method": "wilshire_scaled",
     "market_cap_trillions_base": 78.1,
-    "market_cap_trillions": 76.7449,
+    "market_cap_trillions": 76.8265,
     "official_as_of": "2026-06-30",
     "wilshire_base": 75293.09,
     "wilshire_base_date": "2026-06-30",
-    "wilshire_latest": 73986.65,
+    "wilshire_latest": 74065.41,
     "wilshire_source": "Yahoo Finance ^W5000, Wilshire 5000 Total Market Index",
     "dollars_per_point_billions": 1.0373,
     "gdp_billions": 33056.203,
@@ -99,7 +99,7 @@
     "stale": false
   },
   "status": {
-    "generated_at": "2026-12-03T18:58:05-05:00",
+    "generated_at": "2026-12-04T08:21:45-05:00",
     "ok": true,
     "issues": [],
     "notes": [
