@@ -472,6 +472,8 @@
         }
         tr.hit td { background: #F8FAFC; }
         tr.hit td:first-child { box-shadow: inset 2px 0 0 #0F172A; }
+        tr.ref td { color: #64748B; background: #FAF9F6; }
+        tr.ref td:first-child { box-shadow: inset 2px 0 0 #94A3B8; }
         .table-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 
         .note { color: #64748B; font-size: 8pt; line-height: 1.45; margin-top: 8px; }
@@ -710,19 +712,21 @@
 
     <div class="header">
         <h1 class="doc-title">QQQ Weekly Iron Condor</h1>
-        <p class="sub-desc">Strikes for the weekly book, then the signal to sell it.</p>
+        <p class="sub-desc">Put spread at 3.00σ, or 3.25σ after a gap down of 1% to 2%. Call buy at 1.50σ, call sale at 1.80σ.</p>
     </div>
 
     <div class="panel">
         <div class="checks-label">Inputs</div>
         <div class="grid g5">
-            <div><label>Spot <span>QQQ</span></label><input id="spot" type="number" inputmode="decimal" step="0.01" value="500"></div>
+            <div><label>09:30 ET open <span>regular session</span></label><input id="spot" type="number" inputmode="decimal" step="0.01" value="500"></div>
             <div><label>VXN <span>live</span></label><input id="vxn" type="number" inputmode="decimal" step="0.01" value="18.50"></div>
             <div><label>Header IV <span>expiry header</span></label><input id="hiv" type="number" inputmode="decimal" step="0.01" value="18.10"></div>
             <div><label>DTE <span>calendar days</span></label><input id="dte" type="number" inputmode="numeric" step="1" value="4"></div>
             <div><label>Rate <span>risk-free %</span></label><input id="bs_r" type="number" inputmode="decimal" step="0.5" value="4.0"></div>
         </div>
-        <p class="explain">VXN drives the thin-credit signal, because the historical analysis is on VXN. Header IV drives the Black–Scholes strikes.</p>
+        <p class="explain">Strikes use this open and VXN. The gap uses this open against the 16:00 ET Friday close. A pre-market or overnight print is not the open. Header IV does not set the strike.</p>
+        <p class="explain" id="gap-def"></p>
+        <p class="formula" id="sig-formula"></p>
     </div>
 
     <h2>Delta targets</h2>
@@ -730,6 +734,7 @@
         <p class="cap" id="bs-cap"></p>
         <div id="bs-matrix"></div>
         <p class="desk-line" id="desk-line"></p>
+        <div id="side-lines"></div>
     </div>
 
     <h2 class="split"><span>Strikes by sigma</span><label class="inline-field">Width <span>points</span><input id="wid" type="number" inputmode="decimal" step="1" value="10"></label></h2>
@@ -746,26 +751,27 @@
         <div class="checks">
             <div class="checks-label">Signal checks</div>
             <div class="grid g3">
-                <div><label>Fillable credit <span>$/share</span></label><input id="cred" type="number" inputmode="decimal" step="0.01" value="0.09"></div>
-                <div><label>Target sigma <span>z</span></label><input id="credz" type="number" inputmode="decimal" step="0.05" value="2.90"></div>
-                <div><label>Safety margin <span>× break-even</span></label><input id="marg" type="number" inputmode="decimal" step="0.5" value="1.5"></div>
-                <div><label>Prior Friday <span>close</span></label><input id="pfc" type="number" inputmode="decimal" step="0.01" value="501"></div>
-                <div><label>Prior Monday <span>VXN</span></label><input id="pvxn" type="number" inputmode="decimal" step="0.01" value="18.40"></div>
-                <div><label>Entry date <span>earnings window</span></label><input id="dt" type="date" value="2026-10-16"></div>
+                <div><label>Put mid <span>$ per share</span></label><input id="cred" type="number" inputmode="decimal" step="0.01" value="0.09"></div>
+                <div><label>Target sigma <span>3.00 minimum</span></label><input id="credz" type="number" inputmode="decimal" step="0.05" min="3" value="3.00"></div>
+                <div><label>Call mid <span>call sale, $</span></label><input id="callmid" type="number" inputmode="decimal" step="0.01" value=""></div>
+                <div><label>Friday close <span>16:00 ET official</span></label><input id="pfc" type="number" inputmode="decimal" step="0.01" value="501"></div>
+                <div><label>Prior Monday <span>VXN at the open</span></label><input id="pvxn" type="number" inputmode="decimal" step="0.01" value="18.40"></div>
+                <div><label>Prior week open <span>that Monday 09:30 ET</span></label><input id="pwo" type="number" inputmode="decimal" step="0.01" value=""></div>
+                <div><label>Last price <span>vs the 09:30 ET open</span></label><input id="last" type="number" inputmode="decimal" step="0.01" value=""></div>
+                <div><label>Entry date <span>Monday, or Tuesday if Monday is closed</span></label><input id="dt" type="date" value=""></div>
             </div>
         </div>
         <div id="verdict" aria-live="polite"></div>
+        <p class="note" id="advisory"></p>
         <div class="regime-line" id="regime"></div>
     </div>
 
     <details class="fold" id="size-fold">
-        <summary>Sizing <span class="opt">(optional)</span><span class="hint-inline" id="sizehint"></span></summary>
+        <summary>Sizing<span class="hint-inline" id="sizehint"></span></summary>
         <div class="panel">
-            <div class="grid g4" style="margin-bottom:14px">
-                <div><label>Account NAV <span>$</span></label><input id="nav" type="number" inputmode="decimal" step="1000" value="200000"></div>
-                <div><label>Base VaR <span>% of NAV</span></label><input id="base" type="number" inputmode="decimal" step="0.5" value="12.5"></div>
-                <div><label>Edge cap <span>multiple</span></label><input id="cap" type="number" inputmode="decimal" step="0.5" value="1.5"></div>
-                <div><label>Typical week <span>ratio</span></label><input id="norm" type="number" inputmode="decimal" step="0.1" value="3.2"></div>
+            <div class="grid g2" style="margin-bottom:14px">
+                <div><label>Account value <span>$ at the open</span></label><input id="nav" type="number" inputmode="decimal" step="1000" value="200000"></div>
+                <div><label>Cash on hand <span>$</span></label><input id="cash" type="number" inputmode="decimal" step="1000" value="105000"></div>
             </div>
             <div class="grid g2">
                 <div id="sizeout"></div>
@@ -775,10 +781,10 @@
     </details>
 
     <h2>Exit</h2>
-    <p class="explain" style="margin-top:0;margin-bottom:12px">A resting stop when QQQ touches the short put strike. Hold to Friday, and close any spread within 1% of the short strike before Friday’s close. Pause after 2 stops in any rolling 12 months.</p>
+    <p class="explain" style="margin-top:0;margin-bottom:12px">Right after the fill, buy to close the spread at $1.50. Stop-market, on the mark, good till cancelled. Thursday at 15:45 ET (21:45 Brussels in a normal week): close the put if QQQ is at or below the short strike × 1.01. Friday at 15:45 ET (21:45 Brussels): close the call sale if QQQ is at or above the short call or within $1 below it.</p>
     <div class="panel">
         <div class="grid g2">
-            <div><label>Contracts <span>max 50</span></label><input id="contracts" type="number" inputmode="numeric" step="1" min="1" max="50" value="40"></div>
+            <div><label>Sleep test <span>can only lower the card</span></label><input id="contracts" type="number" inputmode="numeric" step="1" min="0" value=""></div>
             <div><label>Stops, 12 months <span>pause at 2</span></label><input id="stops12" type="number" inputmode="numeric" step="1" min="0" value="0"></div>
         </div>
         <div id="exitout"></div>
@@ -789,9 +795,14 @@
 
 <script>
 const K = {
-    volMult: 1.03, feeRate: 0.145801404063875,
-    achInt: 1.19339083909814, achSlope: 0.0676448688446479, zFloor: 2.90,
-    priceMargin: 1.5, bandWarnMult: 1.25, baseVarPct: 12.5, edgeCap: 1.5,
+    volMult: 1.03,
+    achInt: 1.19339083909814, achSlope: 0.0676448688446479,
+    zFloor: 3.00, zWide: 3.25, zRef: 2.90,
+    gapWide: 0.01, gapSkip: 0.02, vxnJump: 2, creditMin: 0.08,
+    writtenSize: 105, lossCap: 0.175, wing: 10,
+    callBuyZ: 1.5, callSaleZ: 1.8, callBuyN: 20, callSaleN: 20, callSaleNHighVx: 10,
+    vxnCallMin: 20, vxnCallSmall: 30, priorWeekSkip: 0.01, gapUpSkip: 0.01,
+    lastDrift: 0.01, stopMark: 1.50,
     putAll: { b: -1.7698954, a: -0.4248998, r2: 0.99966 },
     callAll: { b: -2.6552800, a: 0.5966900, r2: 0.99185 },
     bands: [
@@ -808,7 +819,13 @@ const K = {
     callSettle: [224, 136, 88, 48, 19, 12, 4, 2, 2, 1, 0],
     weeks: 1331, wkPerYr: 52,
     earnWin: [[1,20,2,10],[4,20,5,10],[7,20,8,10],[10,20,11,10]],
-    putGap: -0.01, vxnJump: 2, vxnJumpZ: 3.25, maxContracts: 50
+    // Decision day (second meeting day, 14:00 ET) from the Fed's published calendar.
+    // 2026: announced 9 Aug 2024. 2027: revised 12 Nov 2026.
+    // 26–27 Oct 2027 is a strategy meeting with no decision, so it is not listed.
+    fomcDecisions: [
+        "2026-01-28", "2026-03-18", "2026-04-29", "2026-06-17", "2026-07-29", "2026-09-16", "2026-10-28", "2026-12-09",
+        "2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28", "2027-09-15", "2027-11-17"
+    ]
 };
 
 const $ = id => document.getElementById(id);
@@ -869,15 +886,118 @@ function bsPut(S, Kstrike, T, r, sigma) {
     return Kstrike * Math.exp(-r * T) * normCDF(-d2) - S * normCDF(-d1);
 }
 
-function contractCount() {
-    const el = $("contracts");
-    let n = Math.round(parseFloat(el.value));
-    if (!isFinite(n) || n < 1) return 0;
-    if (n > K.maxContracts) {
-        n = K.maxContracts;
-        el.value = String(K.maxContracts);
-    }
-    return n;
+function floorStrike(k) {
+    if (!isFinite(k)) return NaN;
+    const n = Math.round(k * 1e6) / 1e6;
+    return Math.floor(n + 1e-9);
+}
+
+function ceilStrike(k) {
+    if (!isFinite(k)) return NaN;
+    const n = Math.round(k * 1e6) / 1e6;
+    return Math.ceil(n - 1e-9);
+}
+
+function near(a, b) {
+    return isFinite(a) && isFinite(b) && Math.abs(a - b) < 0.001;
+}
+
+function ymdNum(year, month, day) {
+    return year * 10000 + month * 100 + day;
+}
+
+function nthWeekday(year, month, weekday, n) {
+    const first = new Date(Date.UTC(year, month - 1, 1));
+    const shift = (weekday - first.getUTCDay() + 7) % 7;
+    return 1 + shift + (n - 1) * 7;
+}
+
+function lastWeekday(year, month, weekday) {
+    const last = new Date(Date.UTC(year, month, 0));
+    return last.getUTCDate() - ((last.getUTCDay() - weekday + 7) % 7);
+}
+
+function isClockGap(iso) {
+    if (!iso) return false;
+    const [year, month, day] = iso.split("-").map(Number);
+    const key = ymdNum(year, month, day);
+    const usSpring = ymdNum(year, 3, nthWeekday(year, 3, 0, 2));
+    const euSpring = ymdNum(year, 3, lastWeekday(year, 3, 0));
+    const euFall = ymdNum(year, 10, lastWeekday(year, 10, 0));
+    const usFall = ymdNum(year, 11, nthWeekday(year, 11, 0, 1));
+    return (key >= usSpring && key < euSpring) || (key >= euFall && key < usFall);
+}
+
+function weekMonday(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    const wd = dt.getUTCDay();
+    const delta = wd === 0 ? -6 : 1 - wd;
+    const mon = new Date(dt);
+    mon.setUTCDate(dt.getUTCDate() + delta);
+    return mon.toISOString().slice(0, 10);
+}
+
+function addDaysISO(iso, days) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d + days));
+    return dt.toISOString().slice(0, 10);
+}
+
+function fedWeek(iso) {
+    if (!iso) return { state: "missing" };
+    const mon = weekMonday(iso);
+    const fri = addDaysISO(mon, 4);
+    if (fri < "2026-01-01" || mon > "2027-12-31") return { state: "uncovered", mon: mon, fri: fri };
+    const hit = K.fomcDecisions.find(d => d >= mon && d <= fri);
+    return hit ? { state: "fed", decision: hit, mon: mon, fri: fri } : { state: "clear", mon: mon, fri: fri };
+}
+
+function brusselsNow() {
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Brussels",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    });
+    const bag = {};
+    fmt.formatToParts(new Date()).forEach(p => { bag[p.type] = p.value; });
+    return {
+        iso: bag.year + "-" + bag.month + "-" + bag.day,
+        minutes: Number(bag.hour) * 60 + Number(bag.minute)
+    };
+}
+
+function cutoffFor(iso) {
+    const gap = isClockGap(iso);
+    return {
+        gap: gap,
+        brussels: gap ? "16:00" : "17:00",
+        minutes: gap ? 16 * 60 : 17 * 60,
+        et: "11:00"
+    };
+}
+
+function blank(id) {
+    const el = $(id);
+    return !el || el.value === "" || el.value == null;
+}
+
+function cardSize() {
+    if (blank("nav") || blank("cash")) return null;
+    const nav = V("nav"), cash = V("cash");
+    if (!(nav > 0) || !(cash >= 0)) return null;
+    const byCap = Math.floor(nav * K.lossCap / 1000);
+    const byCash = Math.floor(cash / 1000);
+    return { n: Math.min(K.writtenSize, byCap, byCash), byCap: byCap, byCash: byCash, nav: nav, cash: cash };
+}
+
+function orderSize(card) {
+    if (!card) return { n: 0, note: "" };
+    if (blank("contracts")) return { n: card.n, note: "" };
+    const typed = Math.round(parseFloat($("contracts").value));
+    if (!isFinite(typed) || typed < 0) return { n: card.n, note: "" };
+    if (typed > card.n) return { n: card.n, note: "The sleep test can only lower the card. The order is " + card.n + "." };
+    return { n: typed, note: typed < card.n ? "Sleep test lowers the card from " + card.n + " to " + typed + "." : "" };
 }
 
 function signedPct(x, d) {
@@ -930,8 +1050,13 @@ function inEarnWindow(d) {
 
 function stClass(v) {
     if (v === "PASS" || v === "CLEAR") return "st-pass";
-    if (v === "FAIL") return "st-fail";
+    if (v === "FAIL" || v === "CHECK") return "st-fail";
     return "st-soft";
+}
+
+function statusWord(v) {
+    const map = { PASS: "Pass", FAIL: "Fail", CLEAR: "Clear", NOTE: "Note", SOFT: "Soft", CHECK: "Check" };
+    return map[v] || v;
 }
 
 function tipButton(id, label) {
@@ -939,190 +1064,354 @@ function tipButton(id, label) {
         + INFO_ICON + '</button><span class="tip-pop" role="tooltip">';
 }
 
-function matrixSide(title, rows) {
-    let html = '<div><h3>' + esc(title) + '</h3><div class="mhead"><span>Delta</span><span>Strike</span><span>Rounded</span><span>From spot</span></div>';
+function matrixSide(title, rows, roundFn, roundName) {
+    let html = '<div><h3>' + esc(title) + '</h3><div class="mhead"><span>Delta</span><span>Strike</span><span>' + esc(roundName) + '</span><span>From spot</span></div>';
     rows.forEach((row, i) => {
+        const whole = isFinite(row.k) ? roundFn(row.k) : NaN;
         const strike = isFinite(row.k) ? row.k.toFixed(2) : "—";
-        const rounded = isFinite(row.k) ? String(Math.round(row.k)) : "—";
-        const dist = isFinite(row.k) ? pct(row.k / row.s - 1, 2) : "—";
+        const rounded = isFinite(whole) ? String(whole) : "—";
+        const dist = isFinite(whole) ? pct(whole / row.s - 1, 2) : "—";
         html += '<div class="mrow' + (i === 0 ? ' primary' : '') + '"><span class="delta">' + row.delta + '</span><span class="raw">'
             + strike + '</span><span class="rnd">' + rounded + '</span><span class="dist">' + dist + '</span></div>';
     });
     return html + '</div>';
 }
 
+function strikeAt(S, sig, z, side) {
+    if (!(S > 0) || !(sig > 0) || !(z > 0)) return NaN;
+    const raw = side === "call"
+        ? S * Math.exp(0.5 * sig * sig + z * sig)
+        : S * Math.exp(0.5 * sig * sig - z * sig);
+    return side === "call" ? ceilStrike(raw) : floorStrike(raw);
+}
+
+function pair(short, wing, side) {
+    if (!isFinite(short)) return "—";
+    const long = side === "call" ? short + wing : short - wing;
+    return short + "/" + long;
+}
+
 function render() {
     const openTips = new Set([...document.querySelectorAll(".tip.open")].map(t => t.id));
     const S = V("spot"), vxn = V("vxn"), hiv = V("hiv"), dte = V("dte"), W = V("wid");
-    const sig = (vxn / 100) * K.volMult * Math.sqrt(dte / 365);
+    const sig = (vxn > 0 && dte > 0) ? (vxn / 100) * K.volMult * Math.sqrt(dte / 365) : NaN;
+    const kSig = dte > 0 ? (K.volMult * Math.sqrt(dte / 365)) / 100 : NaN;
     const pts = S * sig;
     const band = bandFor(vxn);
     const ratio = hiv / vxn;
     const ach = K.achInt + K.achSlope * vxn;
-    const thr = (K.zFloor - K.achInt) / K.achSlope;
-    const marg = V("marg");
-
-    const g1 = ratio >= 0.95 ? "PASS" : ratio >= 0.85 ? "SOFT" : "FAIL";
-    const g2 = ach >= K.zFloor ? "PASS" : "FAIL";
     const zq = V("credz");
-    const gap = $("pfc").value ? S / V("pfc") - 1 : null;
-    const vxnRise = $("pvxn").value !== "" && isFinite(V("pvxn")) ? vxn - V("pvxn") : null;
-    const gGap = gap === null ? "-" : (gap <= K.putGap ? "FAIL" : "PASS");
-    const gVxn = vxnRise === null ? "-" : (vxnRise > K.vxnJump ? (zq + 1e-9 >= K.vxnJumpZ ? "PASS" : "FAIL") : "PASS");
+    const fridayClose = blank("pfc") ? null : V("pfc");
+    const gap = !(S > 0) || !(fridayClose > 0) ? null : S / fridayClose - 1;
+    const vxnRise = blank("pvxn") || !isFinite(V("pvxn")) ? null : vxn - V("pvxn");
+    const credit = blank("cred") ? null : V("cred");
+    const callMid = blank("callmid") ? null : V("callmid");
+    const last = blank("last") ? null : V("last");
+    const priorOpen = blank("pwo") ? null : V("pwo");
+    const prior = !(priorOpen > 0) || !(fridayClose > 0) ? null : fridayClose / priorOpen - 1;
+    const iso = blank("dt") ? "" : $("dt").value;
     const stopN = (() => {
         const n = Math.round(parseFloat($("stops12").value));
         return isFinite(n) && n > 0 ? n : 0;
     })();
-    const gPause = stopN >= 2 ? "FAIL" : "PASS";
-    const dObj = $("dt").value ? new Date($("dt").value + "T12:00:00") : null;
+    const dObj = iso ? new Date(iso + "T12:00:00") : null;
     const earn = inEarnWindow(dObj);
+    const fed = fedWeek(iso);
+    const cut = cutoffFor(iso || brusselsNow().iso);
+    const nowB = brusselsNow();
+    const pastCutoff = !!(iso && iso === nowB.iso && nowB.minutes >= cut.minutes);
+    const dteOk = dte === 2 || dte === 3 || dte === 4;
+    const inputsOk = S > 0 && vxn > 0 && dte > 0 && isFinite(sig);
 
-    const beA = be(K.putAll, zq), beB = be(band, zq);
-    const req = beA * marg;
-    const credFrac = V("cred") / W;
-    const g3 = isFinite(credFrac) && credFrac > 0 ? (credFrac >= req ? "PASS" : "FAIL") : "-";
-    const gFloor = zq < K.zFloor ? "FAIL" : "PASS";
-    const hotBand = band.range === "19.8–23.8";
-    const jumped = vxnRise !== null && vxnRise > K.vxnJump;
+    let gapKind = "missing";
+    let ruleZ = null;
+    if (gap !== null && isFinite(gap)) {
+        if (gap <= -K.gapSkip) gapKind = "skip";
+        else if (gap <= -K.gapWide) { gapKind = "wide"; ruleZ = K.zWide; }
+        else { gapKind = "normal"; ruleZ = K.zFloor; }
+    }
+    const floorFail = !isFinite(zq) || zq < K.zFloor;
+    const zTrade = ruleZ == null ? null : (floorFail ? ruleZ : Math.max(ruleZ, zq));
+    const vxnSkip = vxnRise !== null && vxnRise >= K.vxnJump;
+    const lastSkip = last !== null && S > 0 && (S - last) / S > K.lastDrift;
+    const creditFail = credit !== null && !(credit >= K.creditMin);
+    const pause = stopN >= 2;
+    const jumpTxt = K.vxnJump.toFixed(2);
+    const creditTxt = "$" + K.creditMin.toFixed(2);
 
-    let tone, big, msg;
-    if (gPause === "FAIL") {
-        tone = "no"; big = "PAUSE";
-        msg = stopN + " stops in the last 12 months. Pause new entries. Calls are off by rule.";
-    } else if (gGap === "FAIL") {
-        tone = "no"; big = "PUTS BLOCKED";
-        msg = "Monday gap is " + signedPct(gap, 2) + ". Puts are blocked on a gap-down of 1% or more. Calls are off by rule.";
-    } else if (gVxn === "FAIL") {
-        tone = "wait"; big = "MOVE OR SKIP";
-        msg = "VXN is up " + vxnRise.toFixed(2) + " points from the prior Monday. Move the put to 3.25 sigma or skip the week. Calls are off by rule.";
-    } else if (gFloor === "FAIL") {
+    let tone = "wait", big = "WAIT", msg = "Enter spot, VXN, and the days to expiry.";
+    if (!inputsOk) {
+        tone = "wait"; big = "WAIT";
+        msg = "Enter spot, VXN, and the days to expiry.";
+    } else if (gapKind === "missing") {
+        tone = "wait"; big = "WAIT";
+        msg = "Enter the 16:00 ET Friday close. Gap = 09:30 ET regular open ÷ that close − 1. Down 1% to 2% is " + K.zWide.toFixed(2) + "σ. Down 2% or more skips the week.";
+    } else if (gapKind === "skip") {
+        tone = "no"; big = "SKIP";
+        msg = "Gap is " + signedPct(gap, 2) + " from the 09:30 ET regular open to the 16:00 ET Friday close. Down 2% or more skips the week.";
+    } else if (vxnRise === null) {
+        tone = "wait"; big = "WAIT";
+        msg = "Enter last Monday opening VXN. Up " + jumpTxt + " or more skips the put. There is no 3.25σ alternative.";
+    } else if (vxnSkip) {
+        tone = "no"; big = "SKIP";
+        msg = "VXN is up " + vxnRise.toFixed(2) + " points. The skip threshold is " + jumpTxt + ". Skip the put. There is no 3.25σ alternative.";
+    } else if (lastSkip) {
+        tone = "no"; big = "SKIP";
+        msg = "Last price is " + signedPct(last / S - 1, 2) + " from the open. More than 1.0% below the open skips the week.";
+    } else if (pastCutoff) {
+        tone = "no"; big = "SKIP";
+        msg = "Past the " + cut.brussels + " Brussels cutoff (" + cut.et + " ET). Cancel any unfilled order and skip the week.";
+    } else if (credit === null) {
+        tone = "wait"; big = "WAIT";
+        msg = "Enter the put mid. Below " + creditTxt + " skips the week.";
+    } else if (creditFail) {
+        tone = "no"; big = "SKIP";
+        msg = "Put mid is $" + credit.toFixed(2) + ". Below " + creditTxt + " skips the week.";
+    } else if (!isFinite(zq)) {
+        tone = "wait"; big = "WAIT";
+        msg = "Enter a target sigma of " + K.zFloor.toFixed(2) + " or further.";
+    } else if (floorFail) {
         tone = "no"; big = "NO TRADE";
-        msg = "Entered distance is " + zq.toFixed(2) + " sigma, inside the " + K.zFloor.toFixed(2) + " floor. Calls are off by rule.";
-    } else if (g1 === "FAIL") {
-        tone = "no"; big = "STAND DOWN";
-        msg = "Header IV / VXN is " + ratio.toFixed(3) + ". The front end is too far under VXN. Calls are off by rule.";
-    } else if (g3 === "FAIL") {
-        tone = "no"; big = "PRICE FAIL";
-        msg = "Fillable credit is " + pct(credFrac, 3) + " of width, short of the " + pct(req, 3) + " required at " + zq.toFixed(2) + " sigma. Calls are off by rule.";
-    } else if (g3 === "-") {
-        tone = "wait"; big = "AWAITING QUOTE";
-        msg = "Enter a fillable credit. At " + zq.toFixed(2) + " sigma the book needs " + pct(req, 3) + " of width. Calls are off by rule.";
+        msg = "Target sigma is " + zq.toFixed(2) + ", below the " + K.zFloor.toFixed(2) + " floor. The rule distance this week is " + ruleZ.toFixed(2) + "σ.";
+    } else if (!iso) {
+        tone = "wait"; big = "WAIT";
+        msg = "Enter the entry date so the Fed week and the 17:00 Brussels cutoff can be checked.";
+    } else if (fed.state === "uncovered") {
+        tone = "wait"; big = "CHECK";
+        msg = "The FOMC list covers 2026–2027 only. Do not treat this week as having no Fed decision.";
+    } else if (!(dte > 0)) {
+        tone = "wait"; big = "WAIT";
+        msg = "Enter calendar days to expiry. Sigma uses that day count.";
+    } else if (pause) {
+        tone = "no"; big = "PAUSE";
+        msg = stopN + " stops in the last 12 months. No new put spread and no new call sale on the next 2 Mondays after the stop that made the count 2. The call buy is not affected.";
     } else {
         tone = "go"; big = "PUT";
-        msg = "Put side is open at " + zq.toFixed(2) + " sigma" + (jumped ? " after the VXN rise" : "") + ". Calls are off by rule.";
+        msg = "Put at " + zTrade.toFixed(2) + "σ. Round the short strike down and buy the put " + K.wing + " points lower.";
     }
 
-    const g2Label = g2 === "FAIL" ? "NOTE" : "PASS";
-    const vxnGate = vxnRise === null ? "Need prior Monday" : (vxnRise >= 0 ? "+" : "−") + Math.abs(vxnRise).toFixed(2) + " vs +2";
+    const gFloor = !isFinite(zq) ? "SOFT" : (floorFail ? "FAIL" : "PASS");
+    const gGap = gapKind === "missing" ? "SOFT" : (gapKind === "skip" ? "FAIL" : "PASS");
+    const gapDetail = gap === null ? "Need 09:30 ET open and 16:00 ET close"
+        : signedPct(gap, 2) + " = " + S.toFixed(2) + " / " + fridayClose.toFixed(2) + " − 1"
+            + (gapKind === "skip" ? " → skip at −2%" : gapKind === "wide" ? " → " + K.zWide.toFixed(2) + "σ" : " → " + K.zFloor.toFixed(2) + "σ");
+    const gVxn = vxnRise === null ? "SOFT" : (vxnSkip ? "FAIL" : "PASS");
+    const vxnDetail = vxnRise === null ? "Need prior Monday"
+        : (vxnRise >= 0 ? "+" : "−") + Math.abs(vxnRise).toFixed(2) + " vs +" + jumpTxt;
+    const gLast = last === null ? "SOFT" : (lastSkip ? "FAIL" : "PASS");
+    const lastDetail = last === null || !(S > 0) ? "Enter the last price" : signedPct(last / S - 1, 2) + " vs −1%";
+    const gCut = !iso ? "SOFT" : (pastCutoff ? "FAIL" : "PASS");
+    const cutDetail = cut.brussels + " Brussels (" + cut.et + " ET)" + (cut.gap ? ", clock-gap week" : "");
+    const gFed = fed.state === "missing" ? "SOFT" : fed.state === "uncovered" ? "CHECK" : fed.state === "fed" ? "NOTE" : "CLEAR";
+    const fedDetail = fed.state === "missing" ? "Enter the entry date"
+        : fed.state === "uncovered" ? "List covers 2026–2027 only"
+        : fed.state === "fed" ? "Decision " + fed.decision + ". No call buy" : "No decision this week";
+    const gDte = !(dte > 0) ? "FAIL" : (dteOk ? "PASS" : "NOTE");
+    const dteConst = isFinite(kSig) ? kSig.toFixed(8).replace(/0+$/, "") : "—";
+    const dteDetail = !(dte > 0) ? "Need DTE"
+        : dte + " days · " + dteConst + "×VXN" + (dteOk ? "" : " (outside 2–4; sigma still uses it)");
+    const gPrice = credit === null ? "SOFT" : (creditFail ? "FAIL" : "PASS");
+    const priceDetail = credit === null ? "Enter the put mid" : "$" + credit.toFixed(2) + " vs " + creditTxt;
+
     const gates = [
-        ["Floor", gFloor, zq.toFixed(2) + " vs " + K.zFloor.toFixed(2)],
-        ["Front end", g1, "IV / VXN " + ratio.toFixed(3)],
-        ["Distance", g2Label, ach.toFixed(2) + "σ vs 2.90"],
-        ["Price", g3 === "-" ? "SOFT" : g3, isFinite(credFrac) ? pct(credFrac, 3) + " vs " + pct(req, 3) : "No credit"],
-        ["Monday", gGap === "-" ? "SOFT" : gGap, gap === null ? "Need Friday close" : signedPct(gap, 2) + " vs −1%"],
-        ["VXN week", gVxn === "-" ? "SOFT" : gVxn, vxnGate],
-        ["Stops", gPause, stopN + " in 12 months"],
-        ["Earnings", earn ? "NOTE" : "CLEAR", earn ? "Inside the window" : "Outside the window"]
+        ["Floor", gFloor, (isFinite(zq) ? zq.toFixed(2) : "—") + " vs " + K.zFloor.toFixed(2)],
+        ["Price", gPrice, priceDetail],
+        ["Gap", gGap, gapDetail],
+        ["VXN", gVxn, vxnDetail],
+        ["Last", gLast, lastDetail],
+        ["Cutoff", gCut, cutDetail],
+        ["Fed", gFed, fedDetail],
+        ["DTE", gDte, dteDetail],
+        ["Stops", pause ? "FAIL" : "PASS", stopN + " in 12 months"],
+        ["Earnings", earn ? "NOTE" : "CLEAR", earn ? "Inside the window. Not a skip" : "Not a skip"]
     ];
-    let gateList = gates.map(g => '<li><span>' + esc(g[0]) + '</span><span class="' + stClass(g[1]) + '">' + esc(g[1] === "HALVE" ? "Halve" : g[1] === "CLEAR" ? "Clear" : g[1] === "NOTE" ? "Note" : g[1] === "SOFT" ? "Soft" : g[1].charAt(0) + g[1].slice(1).toLowerCase()) + '</span><span>' + esc(g[2]) + '</span></li>').join("");
-    let gateNotes = "";
-    if (g2 === "FAIL") {
-        gateNotes += '<p class="tnote">Distance is advisory. The 0.9% width strike is at ' + ach.toFixed(2) + ' sigma. VXN needs ' + thr.toFixed(2) + ' or above. It does not block the trade.</p>';
-    }
-    if (hotBand) {
-        gateNotes += '<p class="tnote">In the ' + esc(band.name) + ' band, 1.25× the band break-even is ' + pct(beB * K.bandWarnMult, 3) + ' of width. It does not change the required credit.</p>';
-    }
-
+    const gateList = gates.map(g => '<li><span>' + esc(g[0]) + '</span><span class="' + stClass(g[1]) + '">'
+        + esc(statusWord(g[1])) + '</span><span>' + esc(g[2]) + '</span></li>').join("");
     $("verdict").innerHTML = '<div class="status ' + tone + '"><span class="status-pill"><i></i>' + esc(big) + '</span><span class="reason">'
-        + esc(msg) + '</span>' + tipButton("tip-status", "Show the gates") + '<ul>' + gateList + '</ul>' + gateNotes + '</span></span></div>';
+        + esc(msg) + '</span>' + tipButton("tip-status", "Show the gates") + '<ul>' + gateList + '</ul></span></span></div>';
+    $("gap-def").textContent = gap === null
+        ? "Gap = 09:30 ET regular-session open ÷ 16:00 ET Friday close − 1. Pre-market and overnight prints are not used."
+        : "Gap " + signedPct(gap, 2) + " = " + S.toFixed(2) + " (09:30 ET regular open) ÷ " + fridayClose.toFixed(2) + " (16:00 ET Friday close) − 1. Pre-market and overnight prints are not used.";
+    $("advisory").textContent = "Header IV and the old distance line are advisory. They do not block the trade and they do not set the strike. A 0.9% wing sits at "
+        + (isFinite(ach) ? ach.toFixed(2) : "—") + "σ. Break-evens in the tables are study figures.";
+
+    const fourDay = "0.0010782×VXN is only the 4-day constant.";
+    $("sig-formula").textContent = inputsOk
+        ? "σ = VXN/100 × 1.03 × √(DTE/365) = " + dteConst + " × VXN at " + dte + " DTE. " + fourDay
+            + " σ = " + pct(sig, 3) + " (" + pts.toFixed(2) + " pts)."
+        : "σ = VXN/100 × 1.03 × √(DTE/365). " + fourDay;
 
     const sigmaBS = hiv / 100;
     const TBS = dte / 365;
     const rBS = (parseFloat($("bs_r").value) || 4.0) / 100;
     const deltas = [0.03, 0.025, 0.02];
-    const puts = deltas.map(d => findPutStrikeBS(d, S, TBS, rBS, sigmaBS));
-    const calls = deltas.map(d => findCallStrikeBS(d, S, TBS, rBS, sigmaBS));
+    const putsBS = (S > 0 && hiv > 0 && dte > 0) ? deltas.map(d => findPutStrikeBS(d, S, TBS, rBS, sigmaBS)) : [NaN, NaN, NaN];
+    const callsBS = (S > 0 && hiv > 0 && dte > 0) ? deltas.map(d => findCallStrikeBS(d, S, TBS, rBS, sigmaBS)) : [NaN, NaN, NaN];
     const labels = ["0.030", "0.025", "0.020"];
-
-    $("bs-cap").textContent = "Header IV " + hiv.toFixed(2) + "% · " + dte + " days · r " + (rBS * 100).toFixed(1) + "%. q = 0.";
+    $("bs-cap").textContent = "Header IV " + (isFinite(hiv) ? hiv.toFixed(2) : "—") + "% · " + dte + " days · r " + (rBS * 100).toFixed(1) + "%. q = 0. Advisory. Puts round down, calls round up.";
     $("bs-matrix").innerHTML = '<div class="matrix">'
-        + matrixSide("Put", labels.map((label, i) => ({ delta: label, k: puts[i], s: S })))
-        + matrixSide("Call", labels.map((label, i) => ({ delta: label, k: calls[i], s: S })))
+        + matrixSide("Put", labels.map((label, i) => ({ delta: label, k: putsBS[i], s: S })), floorStrike, "Round down")
+        + matrixSide("Call", labels.map((label, i) => ({ delta: label, k: callsBS[i], s: S })), ceilStrike, "Round up")
         + '</div>';
 
-    const zUse = Math.max(zq, K.zFloor);
-    const sigPut = S * Math.exp(0.5 * sig * sig - zUse * sig);
-    const put030 = puts[0];
-    let tradedPut = NaN;
-    if (isFinite(put030) && isFinite(sigPut) && isFinite(W)) {
-        tradedPut = Math.min(Math.round(put030), Math.round(sigPut));
-        $("desk-line").innerHTML = "Put <b>" + tradedPut + "</b> is the further of <b>" + Math.round(put030)
-            + "</b> at 0.030 and <b>" + Math.round(sigPut) + "</b> at " + zUse.toFixed(2) + "σ. Calls are off by rule. Wings are " + W + " points.";
+    const wing = K.wing;
+    const putRaw = inputsOk && zTrade ? S * Math.exp(0.5 * sig * sig - zTrade * sig) : NaN;
+    const saleRaw = inputsOk ? S * Math.exp(0.5 * sig * sig + K.callSaleZ * sig) : NaN;
+    const putShort = inputsOk && zTrade ? floorStrike(putRaw) : NaN;
+    const refShort = inputsOk ? strikeAt(S, sig, K.zRef, "put") : NaN;
+    const buyShort = inputsOk ? strikeAt(S, sig, K.callBuyZ, "call") : NaN;
+    const saleShort = inputsOk ? ceilStrike(saleRaw) : NaN;
+    const deltaShort = floorStrike(putsBS[0]);
+    const putPair = pair(putShort, wing, "put");
+    const refPair = pair(refShort, wing, "put");
+
+    if (!inputsOk) {
+        $("desk-line").textContent = "Enter spot, VXN, and DTE to place the rule strike.";
+        $("side-lines").innerHTML = "";
+    } else if (gapKind === "skip") {
+        $("desk-line").innerHTML = "No put order. A gap down of 2% or more skips the week. 2.90σ reference only: <b>"
+            + esc(refPair) + "</b>. Not the rule strike.";
+    } else if (!zTrade) {
+        $("desk-line").textContent = "Enter Friday close to set 3.00σ or 3.25σ.";
+        $("side-lines").innerHTML = "";
     } else {
-        $("desk-line").textContent = "Enter spot, Header IV, VXN, and DTE to place the desk strikes.";
+        let desk = "Rule put <b>" + esc(putPair) + "</b> at <b>" + esc(zTrade.toFixed(2)) + "σ</b>. Raw " + putRaw.toFixed(2) + " rounds down. Open " + S.toFixed(2) + ", VXN " + vxn.toFixed(2) + ", DTE " + dte + ", σ " + sig.toFixed(6) + ".";
+        if (zTrade > ruleZ + 0.001) desk += " Target sigma is further than the gap rule, which is allowed.";
+        if (vxnSkip) desk += " VXN is up " + vxnRise.toFixed(2) + " (threshold " + jumpTxt + "), so this is not an order.";
+        else if (tone !== "go") desk += " The verdict above is why this is not an order yet.";
+        if (isFinite(deltaShort) && isFinite(putShort)) {
+            if (deltaShort < putShort) desk += " The 0.030-delta put is " + deltaShort + ", further out, which is allowed. The rule strike is the sigma strike.";
+            else if (deltaShort > putShort) desk += " The 0.030-delta put is " + deltaShort + ", closer than the rule. It is not used.";
+            else desk += " The 0.030-delta put is the same whole strike.";
+        }
+        desk += " 2.90σ reference only: <b>" + esc(refPair) + "</b>. Not the rule strike.";
+        $("desk-line").innerHTML = desk;
     }
 
-    const fword = ratio >= 0.95 ? "aligned with VXN" : ratio >= 0.85 ? "a little under VXN" : "well under VXN";
-    const regimeText = dte + "-day sigma is " + pct(sig, 2) + " (" + pts.toFixed(2) + " pts). VXN " + vxn.toFixed(2)
-        + " is the " + band.name.toLowerCase() + " band. Header IV / VXN is " + (isFinite(ratio) ? ratio.toFixed(3) : "—") + ", " + fword + ".";
+    if (inputsOk) {
+        const buyPair = pair(buyShort, wing, "call");
+        const salePair = pair(saleShort, wing, "call");
+        const saleN = vxn > K.vxnCallSmall ? K.callSaleNHighVx : K.callSaleN;
+        const buyOff = [];
+        if (gap !== null && gap >= K.gapUpSkip) buyOff.push("the gap is up " + signedPct(gap, 2) + " (1% or more)");
+        if (fed.state === "fed") buyOff.push("Fed week, decision " + fed.decision);
+        let buyLine = "Call buy " + buyPair + " at " + K.callBuyZ.toFixed(2) + "σ, " + wing + "-wide, " + K.callBuyN + " contracts, rounded up.";
+        if (buyOff.length) buyLine += " Off this week: " + buyOff.join("; ") + ".";
+        buyLine += " Also off if VXN is under its 52-week median, QQQ is above both its 20-day and 50-day averages, it is the second week of a bounce, or the card names another do-nothing week.";
+
+        const saleOff = [];
+        if (gapKind === "skip") saleOff.push("the put week is a gap skip; the call sale still needs the call buy to be a skip");
+        if (!buyOff.length) saleOff.push("only when the call buy is a skip");
+        if (pause) saleOff.push("2-stop pause");
+        if (!(vxn >= K.vxnCallMin)) saleOff.push("VXN is under " + K.vxnCallMin);
+        if (prior === null) saleOff.push("enter the prior Monday open (skip the sale if that week was down more than 1%)");
+        else if (prior < -K.priorWeekSkip) saleOff.push("prior week " + signedPct(prior, 2) + ", down more than 1%");
+        if (callMid === null) saleOff.push("enter the call mid (" + creditTxt + " floor)");
+        else if (!(callMid >= K.creditMin)) saleOff.push("call mid $" + callMid.toFixed(2) + " is below " + creditTxt);
+        let saleLine = "Call sale raw " + saleRaw.toFixed(2) + " rounds up to " + salePair + " × " + saleN + " at " + K.callSaleZ.toFixed(2) + "σ. "
+            + "σ = " + sig.toFixed(6) + " = " + vxn.toFixed(2) + "/100 × 1.03 × √(" + dte + "/365), open " + S.toFixed(2) + ".";
+        if (vxn > K.vxnCallSmall) saleLine += " VXN is above " + K.vxnCallSmall + ", so the size is " + K.callSaleNHighVx + ", not " + K.callSaleN + ".";
+        else saleLine += " Size is " + K.callSaleN + " while VXN is " + K.vxnCallSmall + " or below.";
+        if (fed.state === "fed") saleLine += " Fed week does not skip the call sale.";
+        if (saleOff.length) saleLine += " Not an order until: " + saleOff.join("; ") + ".";
+        else saleLine += " The call buy is a skip and the sale checks pass.";
+        let wingNote = "";
+        if (isFinite(W) && Math.abs(W - wing) > 1e-9) {
+            wingNote = '<p class="rule">The rule wing is ' + wing + ' points. The tables below use the width field (' + esc(W) + ').</p>';
+        }
+        $("side-lines").innerHTML = '<p class="rule">' + esc(buyLine) + '</p><p class="rule">' + esc(saleLine) + '</p>' + wingNote;
+    }
+
+    const beZ = zTrade || K.zFloor;
+    const regimeText = inputsOk
+        ? dte + "-day sigma is " + pct(sig, 3) + " (" + pts.toFixed(2) + " pts), " + dteConst + "×VXN. VXN " + vxn.toFixed(2)
+            + " is the " + band.name.toLowerCase() + " band. A rise of " + jumpTxt + " or more versus last Monday skips the put."
+        : "Enter spot, VXN, and DTE.";
     const regimeDetail = [
-        ["Sigma", pct(sig, 3)],
-        ["One sigma", pts.toFixed(2) + " pts"],
+        ["Sigma", isFinite(sig) ? pct(sig, 3) : "—"],
+        ["Constant", isFinite(kSig) ? dteConst + " × VXN" : "—"],
+        ["One sigma", isFinite(pts) ? pts.toFixed(2) + " pts" : "—"],
         ["VXN band", band.name + " (" + band.range + ")"],
-        ["Band break-even", pct(be(band, 2.9), 3)],
-        ["All-weeks break-even", pct(be(K.putAll, 2.9), 3)],
-        ["Header IV", hiv.toFixed(2) + "%"],
-        ["VXN", vxn.toFixed(2)],
-        ["Ratio", isFinite(ratio) ? ratio.toFixed(3) : "—"]
+        ["Band break-even", pct(be(band, beZ), 3) + " at " + beZ.toFixed(2) + "σ"],
+        ["All-weeks break-even", pct(be(K.putAll, beZ), 3) + " at " + beZ.toFixed(2) + "σ"],
+        ["Header IV", isFinite(hiv) ? hiv.toFixed(2) + "%" : "—"],
+        ["IV / VXN", isFinite(ratio) ? ratio.toFixed(3) + " (advisory)" : "—"],
+        ["0.9% wing", isFinite(ach) ? ach.toFixed(2) + "σ (advisory)" : "—"]
     ].map(row => '<div class="trow"><span>' + esc(row[0]) + '</span><span>' + esc(row[1]) + '</span></div>').join("");
     $("regime").innerHTML = '<p>' + esc(regimeText) + '</p>' + tipButton("tip-regime", "Show regime detail")
-        + regimeDetail + '<p class="tnote">' + esc(band.note) + ' The band break-even is advisory.</p></span></span>';
+        + regimeDetail + '<p class="tnote">' + esc(band.note) + " 2.90σ in these notes is the old study distance, not the rule strike. Header IV does not set the strike.</p></span></span>";
 
-    const zs = [2.25, 2.50, 2.75, 2.90, 3.20, 3.25, 3.50, 4.00];
-    let ph = '<tr><th>z</th><th>Short</th><th>Long</th><th>From spot</th><th>BE all</th><th>BE band</th><th>Required ×' + marg + '</th><th>Touch</th><th>Settle</th></tr>';
+    const zs = [2.25, 2.50, 2.75, 2.90, 3.00, 3.20, 3.25, 3.50, 4.00];
+    let ph = "<tr><th>z</th><th>Short</th><th>Long</th><th>From spot</th><th>BE all</th><th>BE band</th><th>Touch</th><th>Settle</th></tr>";
     for (const z of zs) {
-        const Ks = S * Math.exp(0.5 * sig * sig - z * sig), Kl = Ks - W;
-        const bA = be(K.putAll, z), bBand = be(band, z), rq = bA * marg;
-        const hit = Math.abs(z - K.zFloor) < 0.001 || Math.abs(z - zq) < 0.001;
-        ph += '<tr class="' + (hit ? 'hit' : '') + '"><td>' + z.toFixed(2) + '</td><td>' + Math.round(Ks) + '</td><td>' + Math.round(Kl) + '</td>'
-            + '<td>' + pct(Ks / S - 1, 2) + '</td><td>' + pct(bA, 3) + '</td><td>' + pct(bBand, 3) + '</td><td>' + pct(rq, 3) + '</td>'
-            + '<td>' + fmtYears(everyN(interp(K.zL, K.putTouch, z))) + '</td><td>' + fmtYears(everyN(interp(K.zL, K.putSettle, z))) + '</td></tr>';
+        const short = inputsOk ? strikeAt(S, sig, z, "put") : NaN;
+        const longW = isFinite(W) ? W : wing;
+        const long = isFinite(short) ? short - longW : NaN;
+        const isRef = z + 1e-9 < K.zFloor;
+        const isHit = !isRef && (near(z, ruleZ) || near(z, zTrade));
+        let zLabel = z.toFixed(2);
+        if (near(z, K.zRef)) zLabel = "2.90 reference";
+        else if (near(z, ruleZ)) zLabel = z.toFixed(2) + " rule";
+        const cls = isHit ? "hit" : (isRef ? "ref" : "");
+        ph += '<tr class="' + cls + '"><td>' + esc(zLabel) + "</td><td>" + (isFinite(short) ? short : "—") + "</td><td>" + (isFinite(long) ? long : "—") + "</td>"
+            + "<td>" + (isFinite(short) && S > 0 ? pct(short / S - 1, 2) : "—") + "</td><td>" + pct(be(K.putAll, z), 3) + "</td><td>" + pct(be(band, z), 3) + "</td>"
+            + "<td>" + fmtYears(everyN(interp(K.zL, K.putTouch, z))) + "</td><td>" + fmtYears(everyN(interp(K.zL, K.putSettle, z))) + "</td></tr>";
     }
     $("puts").innerHTML = ph;
-    $("putnote").textContent = "Short strikes round to the nearest point. Required credit is the all-weeks break-even times the margin. The band column is advisory.";
+    $("putnote").textContent = "Put strikes round down. The rule row is 3.00σ, or 3.25σ after a gap down of 1% to 2%. 2.90σ is a reference line, not a rule strike. The long put in the table follows the width field. Break-evens do not set the $0.08 mid floor.";
 
-    let ch = '<tr><th>z</th><th>Short</th><th>Long</th><th>From spot</th><th>BE all</th><th>Touch</th><th>Settle</th></tr>';
-    const callZs = [1.50, 1.75, 2.00, 2.25, 2.50, 2.75, 2.90, 3.20, 3.50];
+    let ch = "<tr><th>z</th><th>Short</th><th>Long</th><th>From spot</th><th>BE all</th><th>Touch</th><th>Settle</th></tr>";
+    const callZs = [1.50, 1.75, 1.80, 2.00, 2.25, 2.50, 2.75, 3.00, 3.50];
     for (const z of callZs) {
-        const Ks = S * Math.exp(0.5 * sig * sig + z * sig), Kl = Ks + W;
-        ch += '<tr><td>' + z.toFixed(2) + '</td><td>' + Math.round(Ks) + '</td><td>' + Math.round(Kl) + '</td>'
-            + '<td>' + pct(Ks / S - 1, 2) + '</td><td>' + pct(be(K.callAll, z), 3) + '</td>'
-            + '<td>' + fmtYears(everyN(interp(K.zL, K.callTouch, z))) + '</td><td>' + fmtYears(everyN(interp(K.zL, K.callSettle, z))) + '</td></tr>';
+        const short = inputsOk ? strikeAt(S, sig, z, "call") : NaN;
+        const longW = isFinite(W) ? W : wing;
+        const long = isFinite(short) ? short + longW : NaN;
+        const isHit = near(z, K.callBuyZ) || near(z, K.callSaleZ);
+        let zLabel = z.toFixed(2);
+        if (near(z, K.callBuyZ)) zLabel = "1.50 buy";
+        else if (near(z, K.callSaleZ)) zLabel = "1.80 sale";
+        ch += '<tr class="' + (isHit ? "hit" : "") + '"><td>' + esc(zLabel) + "</td><td>" + (isFinite(short) ? short : "—") + "</td><td>" + (isFinite(long) ? long : "—") + "</td>"
+            + "<td>" + (isFinite(short) && S > 0 ? pct(short / S - 1, 2) : "—") + "</td><td>" + pct(be(K.callAll, z), 3) + "</td>"
+            + "<td>" + fmtYears(everyN(interp(K.zL, K.callTouch, z))) + "</td><td>" + fmtYears(everyN(interp(K.zL, K.callSettle, z))) + "</td></tr>";
     }
     $("calls").innerHTML = ch;
-    $("callnote").textContent = "Calls are off by rule. Rows from 1.50σ are shown so a traditional condor can be compared with the same strike math.";
+    $("callnote").textContent = "Call strikes round up. The call buy is 1.50σ and 20 contracts. The call sale is 1.80σ, 20 contracts, or 10 if VXN is above 30, and only in a week the call buy is a skip. Both wings are 10 points. The buy and the sale never run in the same week.";
 
-    const cap = V("cap"), norm = V("norm");
-    const rat = credFrac > 0 && beA > 0 ? credFrac / beA : 0;
-    const mult = Math.min(cap, Math.max(0, rat / norm));
-    const nBook = contractCount();
-    const credit = V("cred");
-    const wingRisk = isFinite(W) && isFinite(credit) && nBook > 0 ? Math.max(0, W - credit) * 100 * nBook : NaN;
-    const creditDollars = isFinite(credit) && nBook > 0 ? credit * 100 * nBook : NaN;
+    const card = cardSize();
+    const sized = orderSize(card);
+    const nBook = sized.n;
+    const wingRisk = credit !== null && isFinite(credit) && nBook > 0 ? Math.max(0, wing - credit) * 100 * nBook : NaN;
+    const creditDollars = credit !== null && isFinite(credit) && nBook > 0 ? credit * 100 * nBook : NaN;
+    const kv = (a, b) => '<div class="kv"><span>' + esc(a) + "</span><span>" + esc(b) + "</span></div>";
+    $("sizeout").innerHTML = kv("Written size", String(K.writtenSize))
+        + kv("17.5% of account", card ? String(card.byCap) : "—")
+        + kv("Cash ÷ $1,000", card ? String(card.byCash) : "—")
+        + kv("Card size", card ? String(card.n) : "—")
+        + kv("Order", nBook > 0 ? String(nBook) : "—")
+        + kv("Full-wing risk", isFinite(wingRisk) ? "$" + Math.round(wingRisk).toLocaleString("en-US") : "—")
+        + kv("Credit at entry", isFinite(creditDollars) ? "$" + Math.round(creditDollars).toLocaleString("en-US") : "—")
+        + '<p class="note">The card is the smallest of 105, the account × 17.5% ÷ $1,000 rounded down, and cash ÷ $1,000 rounded down. One order. The sleep test can only lower it.'
+        + (sized.note ? " " + esc(sized.note) : "") + "</p>";
 
-    $("sizeout").innerHTML = '<div class="kv"><span>Contracts</span><span>' + (nBook > 0 ? nBook : "—") + '</span></div>'
-        + '<div class="kv"><span>Cap</span><span>' + K.maxContracts + '</span></div>'
-        + '<div class="kv"><span>Full-wing risk</span><span>' + (isFinite(wingRisk) ? "$" + Math.round(wingRisk).toLocaleString("en-US") : "—") + '</span></div>'
-        + '<div class="kv"><span>Credit at entry</span><span>' + (isFinite(creditDollars) ? "$" + Math.round(creditDollars).toLocaleString("en-US") : "—") + '</span></div>';
+    const saleNShow = vxn > K.vxnCallSmall ? K.callSaleNHighVx : K.callSaleN;
+    $("stopout").innerHTML = kv("Call buy", K.callBuyN + " at " + K.callBuyZ.toFixed(2) + "σ")
+        + kv("Call sale", (isFinite(vxn) ? saleNShow : "—") + " at " + K.callSaleZ.toFixed(2) + "σ")
+        + kv("Sale if VXN > " + K.vxnCallSmall, String(K.callSaleNHighVx))
+        + kv("Sale needs VXN", K.vxnCallMin + " or higher")
+        + "<p class=\"note\">The call sale sits out below VXN " + K.vxnCallMin + ". Fed week skips the call buy only. A 2-stop pause skips the put and the call sale, not the call buy.</p>";
+    $("sizehint").textContent = card ? card.n + " on the card" : "";
 
-    $("stopout").innerHTML = '<div class="kv"><span>Credit / break-even</span><span>' + (rat ? rat.toFixed(2) + "×" : "—") + '</span></div>'
-        + '<div class="kv"><span>Edge multiple</span><span>' + (isFinite(mult) ? mult.toFixed(2) + "×" : "—") + '</span></div>'
-        + '<p class="note">The book is the contract count, capped at ' + K.maxContracts + '. The exit is a touch of the short put.</p>';
-
-    $("sizehint").textContent = nBook > 0 ? nBook + " contracts" : "";
-
-    renderExit(tradedPut, W, credit, nBook, hiv / 100, dte / 365, rBS);
-    $("foot").textContent = "1,331-week study · Black–Scholes strikes from Header IV · signal from VXN";
+    const brusselsClose = cut.gap ? "20:45" : "21:45";
+    renderExit({
+        putShort: putShort,
+        callShort: saleShort,
+        credit: credit,
+        n: nBook,
+        stopN: stopN,
+        brussels: brusselsClose,
+        clockGap: cut.gap
+    });
+    $("foot").textContent = "Rule strikes use the open and VXN. Header IV is advisory. 2.90σ is a reference line only.";
 
     openTips.forEach(id => {
         const tip = document.getElementById(id);
@@ -1133,47 +1422,35 @@ function render() {
     });
 }
 
-function renderExit(shortK, wing, credit, n, sigma, T, r) {
+function renderExit(x) {
     const out = $("exitout");
-    const stops = Math.round(parseFloat($("stops12").value));
-    const stopN = isFinite(stops) && stops > 0 ? stops : 0;
-    if (!(shortK > 0) || !(wing > 0) || !(n > 0) || !(sigma > 0) || !(T > 0)) {
-        out.innerHTML = '<p class="note">Enter spot, Header IV, days left, width, and a contract count to price the stop.</p>';
-        return;
-    }
-    const longK = shortK - wing;
-    const shortPx = bsPut(shortK, shortK, T, r, sigma);
-    const longPx = bsPut(shortK, longK, T, r, sigma);
-    const vertical = shortPx - longPx;
-    if (!isFinite(vertical) || vertical <= 0) {
-        out.innerHTML = '<p class="note">The model mark needs a positive Header IV and days left.</p>';
-        return;
-    }
-    const model = vertical * 100 * n;
-    const maxLoss = Math.max(0, wing - (isFinite(credit) ? credit : 0)) * 100 * n;
-    const bandLo = shortK * 0.99;
-    const bandHi = shortK * 1.01;
-    const pausePx = stopN >= 2 ? "Paused" : String(stopN);
-    const pauseCmp = stopN >= 2
-        ? stopN + " stops in the last 12 months. New entries wait."
-        : "After 2 stops in any rolling 12 months";
-    const pauseCls = stopN >= 2 ? " over" : "";
-
     function line(side, px, cmp, pxClass) {
         return '<div class="eject-line"><span class="side">' + esc(side) + '</span><span class="px' + pxClass + '">'
-            + esc(px) + '</span><span class="cmp">' + esc(cmp) + '</span></div>';
+            + esc(px) + '</span><span class="cmp">' + esc(cmp) + "</span></div>";
     }
-
-    out.innerHTML = line("Stop", money0(model) + "–" + money0(model * 1.3),
-            "Touch " + shortK + " · 1.0–1.3× a $" + vertical.toFixed(2) + " model", " range")
-        + line("Friday", "Hold", "Close inside " + bandLo.toFixed(2) + "–" + bandHi.toFixed(2) + " before the close", "")
-        + line("Pause", pausePx, pauseCmp, pauseCls)
-        + line("Max loss", money0(maxLoss), "Full " + wing + "-point wing · " + n + " contracts", "")
-        + '<p class="note">The model uses Header IV, the days left, and spot on the short strike. Credit, wing, and the short put come from the sections above.</p>';
+    if (!(x.putShort > 0) && !(x.callShort > 0)) {
+        out.innerHTML = '<p class="note">Enter spot, VXN, and the days to expiry to place the exits.</p>';
+        return;
+    }
+    const thu = x.putShort > 0 ? (x.putShort * 1.01).toFixed(2) : "—";
+    const fri = x.callShort > 0 ? (x.callShort - 1).toFixed(2) : "—";
+    const pausePx = x.stopN >= 2 ? "Paused" : String(x.stopN);
+    const pauseCmp = x.stopN >= 2
+        ? x.stopN + " stops in 12 months. No new put and no new call sale on the next 2 Mondays. The call buy is not affected."
+        : "After 2 stops in any rolling 12 months, the next 2 Mondays skip the put and the call sale";
+    const maxLoss = (x.n > 0 && x.credit !== null && isFinite(x.credit))
+        ? Math.max(0, K.wing - x.credit) * 100 * x.n : NaN;
+    const when = x.brussels + " Brussels (15:45 ET" + (x.clockGap ? ", clock-gap week" : "") + ")";
+    out.innerHTML = line("Stop", "$" + K.stopMark.toFixed(2), "Stop-market on the mark, GTC, right after the fill. Put spread and call sale.", "")
+        + line("Thursday", thu, "Close the put if QQQ is at or below this. " + when + ".", "")
+        + line("Friday", fri, "Close the call sale if QQQ is at or above this (short call minus $1). " + when + ".", "")
+        + line("Pause", pausePx, pauseCmp, x.stopN >= 2 ? " over" : "")
+        + line("Max loss", isFinite(maxLoss) ? money0(maxLoss) : "—", "Full " + K.wing + "-point wing" + (x.n > 0 ? " · " + x.n + " contracts" : ""), "")
+        + '<p class="note">The stop is $1.50 on the spread mark, not a touch of the short strike. A clock-gap week moves the Brussels times one hour earlier. The ET times stay.</p>';
 }
 
-const STORE_KEY = "atlas.ic-calculator.v3";
-const INPUT_IDS = ["spot", "vxn", "hiv", "dte", "wid", "pfc", "pvxn", "dt", "nav", "base", "cap", "norm", "cred", "credz", "marg", "bs_r", "contracts", "stops12"];
+const STORE_KEY = "atlas.ic-calculator.v4";
+const INPUT_IDS = ["spot", "vxn", "hiv", "dte", "wid", "pfc", "pvxn", "pwo", "last", "callmid", "dt", "nav", "cash", "cred", "credz", "bs_r", "contracts", "stops12"];
 
 function localToday() {
     const d = new Date();
@@ -1196,12 +1473,6 @@ function loadInputs() {
         });
     }
     if (!data || !data.dt) $("dt").value = localToday();
-    const migrated = { base: ["25", K.baseVarPct], cap: ["3", K.edgeCap], marg: ["2", K.priceMargin] };
-    Object.keys(migrated).forEach(id => {
-        const el = $(id);
-        el.defaultValue = String(migrated[id][1]);
-        if (!data || String(data[id]) === migrated[id][0] || data[id] === undefined || data[id] === "") el.value = String(migrated[id][1]);
-    });
 }
 
 function saveInputs() {
