@@ -1,7 +1,7 @@
 {
   "cape": {
-    "value": 36.54,
-    "as_of": "2026-12-08",
+    "value": 36.55,
+    "as_of": "2026-12-09",
     "source": "multpl.com reading of 2026-11-23 scaled by the S&P 500 move",
     "cadence": "daily",
     "method": "spx_scaled",
@@ -9,12 +9,12 @@
     "anchor_as_of": "2026-11-23",
     "spx_anchor": 7237.17,
     "spx_anchor_date": "2026-11-23",
-    "spx_latest": 7257.08,
+    "spx_latest": 7258.07,
     "stale": false
   },
   "pe": {
-    "value": 23.61,
-    "as_of": "2026-12-08",
+    "value": 23.62,
+    "as_of": "2026-12-09",
     "source": "multpl.com reading of 2026-11-23 scaled by the S&P 500 move",
     "cadence": "daily",
     "method": "spx_scaled",
@@ -22,7 +22,7 @@
     "anchor_as_of": "2026-11-23",
     "spx_anchor": 7237.17,
     "spx_anchor_date": "2026-11-23",
-    "spx_latest": 7257.08,
+    "spx_latest": 7258.07,
     "stale": false
   },
   "buffett": {
@@ -40,18 +40,18 @@
     "next_update_detail": "CMV's public schedule said 2026-11-15. That date has passed and the page still shows the older print."
   },
   "buffett_estimate": {
-    "value": 227.7,
-    "as_of": "2026-12-08",
+    "value": 227.9,
+    "as_of": "2026-12-09",
     "source": "CMV total market value scaled by the Wilshire 5000, divided by the latest GDP",
     "cadence": "daily",
     "feeds_score": true,
     "method": "wilshire_scaled",
     "market_cap_trillions_base": 78.1,
-    "market_cap_trillions": 75.2786,
+    "market_cap_trillions": 75.3278,
     "official_as_of": "2026-06-30",
     "wilshire_base": 75293.09,
     "wilshire_base_date": "2026-06-30",
-    "wilshire_latest": 72573.12,
+    "wilshire_latest": 72620.55,
     "wilshire_source": "Yahoo Finance ^W5000, Wilshire 5000 Total Market Index",
     "dollars_per_point_billions": 1.0373,
     "gdp_billions": 33056.203,
@@ -74,8 +74,8 @@
     "stale": false
   },
   "ms": {
-    "value": 2.2013,
-    "as_of": "2026-12-07",
+    "value": 2.2118,
+    "as_of": "2026-12-08",
     "source": "msindex.net",
     "cadence": "daily",
     "method": "msindex",
@@ -92,14 +92,14 @@
     "stale": false
   },
   "ms_raw": {
-    "value": 2.2013,
-    "as_of": "2026-12-07",
+    "value": 2.2118,
+    "as_of": "2026-12-08",
     "source": "msindex.net",
     "cadence": "daily",
     "stale": false
   },
   "status": {
-    "generated_at": "2026-12-09T04:56:52-05:00",
+    "generated_at": "2026-12-10T08:16:10-05:00",
     "ok": true,
     "issues": [],
     "notes": [
