@@ -1,0 +1,58 @@
+{
+ "2010-26 zc": {
+  "n": 883,
+  "mean": 0.117,
+  "sd": 1.043,
+  "skew": -0.46,
+  "exkurt": 0.43,
+  "min": -4.17,
+  "p01": -2.73,
+  "p99": 2.24,
+  "max": 3.5,
+  "below_m3": 6,
+  "below_m3_pct": 0.68,
+  "below_m3_after_sd_rescale": 3
+ },
+ "2010-26 zc_rv": {
+  "n": 883,
+  "mean": 0.164,
+  "sd": 1.422,
+  "skew": -0.43,
+  "exkurt": 1.11,
+  "min": -6.19,
+  "p01": -3.53,
+  "p99": 3.21,
+  "max": 5.12,
+  "below_m3": 22,
+  "below_m3_pct": 2.492,
+  "below_m3_after_sd_rescale": 5
+ },
+ "2001-09 zc": {
+  "n": 465,
+  "mean": -0.009,
+  "sd": 1.018,
+  "skew": -0.3,
+  "exkurt": 0.63,
+  "min": -4.03,
+  "p01": -2.67,
+  "p99": 2.19,
+  "max": 3.51,
+  "below_m3": 3,
+  "below_m3_pct": 0.645,
+  "below_m3_after_sd_rescale": 3
+ },
+ "2001-09 zc_rv": {
+  "n": 465,
+  "mean": 0.003,
+  "sd": 1.346,
+  "skew": -0.27,
+  "exkurt": 1.38,
+  "min": -6.41,
+  "p01": -3.44,
+  "p99": 3.01,
+  "max": 5.6,
+  "below_m3": 10,
+  "below_m3_pct": 2.151,
+  "below_m3_after_sd_rescale": 2
+ }
+}

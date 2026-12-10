@@ -1,0 +1,1429 @@
+{
+  "sections": [
+    {
+      "id": "strategy",
+      "title": "What the strategy is",
+      "file": "/content/rules/strategy.md"
+    },
+    {
+      "id": "monday",
+      "title": "The Monday routine",
+      "file": "/content/rules/monday.md"
+    },
+    {
+      "id": "skips",
+      "title": "When to skip",
+      "file": "/content/rules/skips.md"
+    },
+    {
+      "id": "size",
+      "title": "Size, cash and pauses",
+      "file": "/content/rules/size.md"
+    },
+    {
+      "id": "exits",
+      "title": "Stops and exits",
+      "file": "/content/rules/exits.md"
+    },
+    {
+      "id": "calls",
+      "title": "The call side",
+      "file": "/content/rules/calls.md"
+    },
+    {
+      "id": "risk",
+      "title": "Risk in one page",
+      "file": "/content/rules/risk.md"
+    }
+  ],
+  "card": [
+    "distance",
+    "gap",
+    "vxn",
+    "credit",
+    "size",
+    "stop",
+    "thursday",
+    "limits",
+    "stop-count",
+    "pause-loss",
+    "call-buy",
+    "call-sale",
+    "lottery"
+  ],
+  "ruleOrder": [
+    "role",
+    "principles",
+    "session",
+    "gap",
+    "vxn",
+    "distance",
+    "formula",
+    "credit",
+    "window",
+    "calculator",
+    "fed-put",
+    "missed",
+    "holiday",
+    "limits",
+    "log",
+    "skips",
+    "stop-count",
+    "size",
+    "cap",
+    "sleep",
+    "cash",
+    "split",
+    "pause-loss",
+    "rebuild",
+    "stop",
+    "thursday",
+    "early",
+    "gapfill",
+    "stray",
+    "broker",
+    "conduct",
+    "call-buy",
+    "fed-call",
+    "call-cap",
+    "call-price",
+    "call-size",
+    "call-sale",
+    "lottery",
+    "risk"
+  ],
+  "rules": {
+    "role": {
+      "title": "The core and the overlay",
+      "status": "default",
+      "evidence": [
+        "income"
+      ],
+      "retest": "15 May 2027",
+      "retestNote": "The edge is judged on live fills at this review. The structure of the book is not itself a tested edge."
+    },
+    "principles": {
+      "title": "Principles",
+      "status": "default",
+      "evidence": [],
+      "retest": null,
+      "retestNote": "Conduct. This revision does not set a retest."
+    },
+    "session": {
+      "title": "Entry order",
+      "status": "default",
+      "evidence": [],
+      "retest": null,
+      "retestNote": "The order of the morning is operational."
+    },
+    "gap": {
+      "title": "The gap",
+      "status": "default",
+      "evidence": [
+        "gap"
+      ],
+      "retest": null,
+      "retestNote": "Small sample. This revision does not set a separate retest date.",
+      "cardValue": "Skip a gap down of 2% or more. Use 3.25\u03c3 from 1% to 2%.",
+      "thresholds": [
+        {
+          "label": "Up, or gap down under 1%",
+          "value": "3.00\u03c3"
+        },
+        {
+          "label": "Gap down 1% to 2%",
+          "value": "3.25\u03c3"
+        },
+        {
+          "label": "Gap down 2% or more",
+          "value": "Skip the week"
+        }
+      ]
+    },
+    "vxn": {
+      "title": "The VXN rise",
+      "status": "default",
+      "evidence": [
+        "t9",
+        "t2",
+        "vxn-sweep"
+      ],
+      "retest": "15 May 2027",
+      "cardValue": "Skip if the first VXN reading is up 2.00 points or more",
+      "thresholds": [
+        {
+          "label": "Versus last Monday's open",
+          "value": "Up 2.00 or more: skip"
+        },
+        {
+          "label": "Exactly +2.00",
+          "value": "Already a skip"
+        },
+        {
+          "label": "Alternative distance",
+          "value": "None"
+        }
+      ]
+    },
+    "distance": {
+      "title": "Distance",
+      "status": "tested",
+      "evidence": [
+        "t6",
+        "t1"
+      ],
+      "retest": null,
+      "cardValue": "3.00\u03c3, or 3.25\u03c3 after a gap down of 1% to 2%",
+      "thresholds": [
+        {
+          "label": "Normal week",
+          "value": "3.00\u03c3"
+        },
+        {
+          "label": "Gap down 1% to 2%",
+          "value": "3.25\u03c3"
+        },
+        {
+          "label": "Closer than that",
+          "value": "Never"
+        }
+      ]
+    },
+    "formula": {
+      "title": "Strike formula",
+      "status": "default",
+      "evidence": [
+        "t4",
+        "t7"
+      ],
+      "retest": null,
+      "retestNote": "The session-time alternative moves the strike by at most $1. No retest is scheduled.",
+      "thresholds": [
+        {
+          "label": "DTE 4",
+          "value": "\u03c3 = VXN \u00d7 0.0010782"
+        },
+        {
+          "label": "DTE 3",
+          "value": "\u03c3 = VXN \u00d7 0.0009338"
+        },
+        {
+          "label": "DTE 2",
+          "value": "\u03c3 = VXN \u00d7 0.0007624"
+        },
+        {
+          "label": "1\u03c3 at VXN 30, DTE 4",
+          "value": "3.23%"
+        }
+      ]
+    },
+    "credit": {
+      "title": "Credit floor",
+      "status": "tested",
+      "evidence": [
+        "t6",
+        "t5"
+      ],
+      "retest": null,
+      "cardValue": "Mid of $0.08 or higher, otherwise skip",
+      "thresholds": [
+        {
+          "label": "Minimum mid",
+          "value": "$0.08"
+        },
+        {
+          "label": "Below $0.08",
+          "value": "Skip. Do not move the strike closer."
+        }
+      ]
+    },
+    "window": {
+      "title": "The order window",
+      "status": "testing",
+      "evidence": [
+        "l1"
+      ],
+      "retest": "15 May 2027",
+      "thresholds": [
+        {
+          "label": "No order before",
+          "value": "The first VXN reading is on the card"
+        },
+        {
+          "label": "No order if QQQ is down from the open by",
+          "value": "More than 1.0%"
+        },
+        {
+          "label": "Cutoff",
+          "value": "17:00 Brussels (11:00 ET); 16:00 Brussels in a clock-gap week"
+        }
+      ]
+    },
+    "calculator": {
+      "title": "Calculator traps",
+      "status": "default",
+      "evidence": [
+        "t4"
+      ],
+      "retest": null,
+      "retestNote": "Where the calculator and this page disagree, this page is the rule."
+    },
+    "fed-put": {
+      "title": "Fed week, put side",
+      "status": "tested",
+      "evidence": [
+        "fed-put"
+      ],
+      "retest": null,
+      "thresholds": [
+        {
+          "label": "Put spread",
+          "value": "Trade as a normal week"
+        },
+        {
+          "label": "Wednesday of the decision",
+          "value": "Do nothing. The stop is the only exit"
+        },
+        {
+          "label": "Call buy",
+          "value": "Off all week"
+        },
+        {
+          "label": "Call sale",
+          "value": "Trades under its own rules"
+        }
+      ]
+    },
+    "missed": {
+      "title": "Missed entry",
+      "status": "default",
+      "evidence": [],
+      "retest": null,
+      "thresholds": [
+        {
+          "label": "If the approved order is unfilled at the cutoff",
+          "value": "Skip the week and log a miss"
+        },
+        {
+          "label": "Later entry",
+          "value": "None"
+        }
+      ]
+    },
+    "holiday": {
+      "title": "Monday holiday",
+      "status": "default",
+      "evidence": [
+        "fed-put"
+      ],
+      "retest": null,
+      "thresholds": [
+        {
+          "label": "Entry day",
+          "value": "Tuesday, the first trading day"
+        },
+        {
+          "label": "Expiry",
+          "value": "The same Friday"
+        },
+        {
+          "label": "If Tuesday is missed",
+          "value": "Skip"
+        }
+      ]
+    },
+    "limits": {
+      "title": "How many trades",
+      "status": "default",
+      "evidence": [
+        "hedges",
+        "discretion"
+      ],
+      "retest": null,
+      "retestNote": "No QQQ shares: the hedge tests. The two-trade count is conduct.",
+      "cardValue": "At most 2 new trades a week. No shares.",
+      "thresholds": [
+        {
+          "label": "New trades",
+          "value": "The put spread and one call-side trade"
+        },
+        {
+          "label": "Open at once",
+          "value": "One put spread and one call spread"
+        },
+        {
+          "label": "Shares",
+          "value": "None"
+        }
+      ]
+    },
+    "log": {
+      "title": "Quotes to log",
+      "status": "testing",
+      "evidence": [
+        "l4",
+        "l7"
+      ],
+      "retest": "After about 30 Mondays, from 23 November 2026",
+      "thresholds": [
+        {
+          "label": "Put credits logged",
+          "value": "3.0\u03c3, 3.5\u03c3 and 4.0\u03c3, 10-wide"
+        },
+        {
+          "label": "Call quotes logged",
+          "value": "1.25\u03c3, 1.5\u03c3 and 1.75\u03c3, and 1.8\u03c3 when the call buy is a skip"
+        }
+      ]
+    },
+    "skips": {
+      "title": "The skip table",
+      "status": "tested",
+      "evidence": [
+        "skip-sweep"
+      ],
+      "retest": null,
+      "retestNote": "112 other named skips were rejected. The gap bands and the VXN threshold have their own status."
+    },
+    "stop-count": {
+      "title": "The two-stop pause",
+      "status": "default",
+      "evidence": [],
+      "retest": null,
+      "retestNote": "This revision does not set a separate retest date. The pause ends by itself.",
+      "cardValue": "2 stops in 12 months block the next 2 Mondays",
+      "thresholds": [
+        {
+          "label": "Count",
+          "value": "Put stops and call-sale stops, together"
+        },
+        {
+          "label": "A stop in week W",
+          "value": "Blocks W+1 and W+2"
+        },
+        {
+          "label": "Call buy",
+          "value": "Not affected"
+        },
+        {
+          "label": "Early close, Thursday check, expiry-day close",
+          "value": "Do not count"
+        }
+      ]
+    },
+    "size": {
+      "title": "Size",
+      "status": "testing",
+      "evidence": [
+        "l2",
+        "size-gap"
+      ],
+      "retest": "15 May 2027",
+      "cardValue": "105 contracts, and not above 17.5% of the account",
+      "thresholds": [
+        {
+          "label": "Written size",
+          "value": "105 contracts"
+        },
+        {
+          "label": "Recommended start, not the chosen size",
+          "value": "91 contracts"
+        },
+        {
+          "label": "Not a starting size",
+          "value": "121 contracts (19.9% wing)"
+        },
+        {
+          "label": "Card number",
+          "value": "The smaller of 105, the cap, and cash \u00f7 $1,000"
+        }
+      ]
+    },
+    "cap": {
+      "title": "Loss cap",
+      "status": "testing",
+      "evidence": [
+        "l2"
+      ],
+      "retest": "15 May 2027",
+      "thresholds": [
+        {
+          "label": "One wing, maximum",
+          "value": "17.5% of the account"
+        },
+        {
+          "label": "At 105 contracts, after credit",
+          "value": "17.2%"
+        },
+        {
+          "label": "Checked",
+          "value": "Every Monday at the 15:30 open"
+        }
+      ]
+    },
+    "sleep": {
+      "title": "Sleep test",
+      "status": "default",
+      "evidence": [],
+      "retest": null,
+      "thresholds": [
+        {
+          "label": "Before entry",
+          "value": "Write the loss at the stop and the loss if a gap jumps it"
+        },
+        {
+          "label": "Stay under",
+          "value": "The smaller of that loss and the cap"
+        }
+      ]
+    },
+    "cash": {
+      "title": "Cash reserve",
+      "status": "default",
+      "evidence": [],
+      "retest": null,
+      "thresholds": [
+        {
+          "label": "Reserve",
+          "value": "One full put wing: 17.2% after credit"
+        },
+        {
+          "label": "Call-sale wing at 20",
+          "value": "About 3.3% of the account"
+        },
+        {
+          "label": "Worst combined loss",
+          "value": "About 17.8% of the account"
+        }
+      ]
+    },
+    "split": {
+      "title": "Put-credit split",
+      "status": "default",
+      "evidence": [
+        "lottery"
+      ],
+      "retest": null,
+      "retestNote": "Applies while the lottery is suspended.",
+      "thresholds": [
+        {
+          "label": "SPY core",
+          "value": "50%"
+        },
+        {
+          "label": "TQQQ",
+          "value": "25%"
+        },
+        {
+          "label": "Pot",
+          "value": "25%"
+        },
+        {
+          "label": "Timing",
+          "value": "None. A fixed monthly amount."
+        }
+      ]
+    },
+    "pause-loss": {
+      "title": "Loss-limit pauses",
+      "status": "testing",
+      "evidence": [
+        "l2"
+      ],
+      "retest": "15 May 2027",
+      "cardValue": "Pause at 5.8% below the overlay's peak, or a week of 4.1% or more",
+      "thresholds": [
+        {
+          "label": "Below the overlay's own peak",
+          "value": "5.8%"
+        },
+        {
+          "label": "A single week",
+          "value": "4.1% of the account or more"
+        },
+        {
+          "label": "Who can end it",
+          "value": "The account owner, in writing, after the review"
+        }
+      ]
+    },
+    "rebuild": {
+      "title": "Rebuilding cash",
+      "status": "default",
+      "evidence": [],
+      "retest": null,
+      "thresholds": [
+        {
+          "label": "After an overlay loss",
+          "value": "Do not sell SPY"
+        },
+        {
+          "label": "Until the wing reserve is back",
+          "value": "All overlay credit goes to cash"
+        }
+      ]
+    },
+    "stop": {
+      "title": "The $1.50 stop",
+      "status": "default",
+      "evidence": [
+        "stop-level",
+        "stop-hold"
+      ],
+      "retest": "15 May 2027",
+      "cardValue": "$1.50 stop-market on the mark, good till cancelled",
+      "thresholds": [
+        {
+          "label": "Level",
+          "value": "$1.50"
+        },
+        {
+          "label": "Type",
+          "value": "Stop-market, triggered on the mark"
+        },
+        {
+          "label": "Life",
+          "value": "Good till cancelled. Never moved."
+        }
+      ]
+    },
+    "thursday": {
+      "title": "Thursday check",
+      "status": "default",
+      "evidence": [
+        "discarded"
+      ],
+      "retest": null,
+      "cardValue": "15:45 ET. Close if QQQ is at or below the short strike \u00d7 1.01",
+      "thresholds": [
+        {
+          "label": "Time",
+          "value": "15:45 ET on the second-to-last trading day"
+        },
+        {
+          "label": "Level",
+          "value": "Short strike \u00d7 1.01"
+        },
+        {
+          "label": "If QQQ is above the level",
+          "value": "Do nothing"
+        }
+      ]
+    },
+    "early": {
+      "title": "Early close",
+      "status": "default",
+      "evidence": [
+        "discretion"
+      ],
+      "retest": null,
+      "thresholds": [
+        {
+          "label": "What may be closed",
+          "value": "The whole spread, one ticket"
+        },
+        {
+          "label": "Effect",
+          "value": "Ends all QQQ trading for the week"
+        },
+        {
+          "label": "Reported like a breach",
+          "value": "More than 2 in a quarter"
+        }
+      ]
+    },
+    "gapfill": {
+      "title": "A stop that fills past $1.50",
+      "status": "default",
+      "evidence": [
+        "stop-level"
+      ],
+      "retest": null,
+      "thresholds": [
+        {
+          "label": "Action",
+          "value": "Accept the fill and log it"
+        },
+        {
+          "label": "Next week",
+          "value": "Unchanged. No stop-limit."
+        }
+      ]
+    },
+    "stray": {
+      "title": "Stray positions",
+      "status": "default",
+      "evidence": [],
+      "retest": null,
+      "thresholds": [
+        {
+          "label": "When",
+          "value": "Monday, 15:30 open"
+        },
+        {
+          "label": "How",
+          "value": "One ticket. Not a new trade."
+        }
+      ]
+    },
+    "broker": {
+      "title": "Broker check on the mark stop",
+      "status": "testing",
+      "evidence": [
+        "l5"
+      ],
+      "retest": "The check itself, then a log of stop fills",
+      "thresholds": [
+        {
+          "label": "Pass",
+          "value": "A resting mark stop-market on the vertical, good till cancelled"
+        },
+        {
+          "label": "Fallback, only if the check fails",
+          "value": "A conditional close at the QQQ level that matches $1.50. Never beside the stop."
+        }
+      ]
+    },
+    "conduct": {
+      "title": "Trading conduct",
+      "status": "default",
+      "evidence": [
+        "discretion"
+      ],
+      "retest": null,
+      "thresholds": [
+        {
+          "label": "Source of a trade",
+          "value": "The Monday card only"
+        },
+        {
+          "label": "Who can add a trade",
+          "value": "A written change to this rulebook, outside market hours"
+        },
+        {
+          "label": "Checks",
+          "value": "Three times each weekday, by the desk assistant"
+        }
+      ]
+    },
+    "call-buy": {
+      "title": "Call-buy trial",
+      "status": "default",
+      "evidence": [
+        "call-record",
+        "t3"
+      ],
+      "retest": "15 May 2027, as a progress check",
+      "retestNote": "The out-of-sample test missed the proof bar, so the skips stay as written. The Fed skip, the $0.35 ceiling and the size have their own badges.",
+      "cardValue": "20 contracts, 1.5\u03c3, ask at or below $0.35. Off in most weeks.",
+      "thresholds": [
+        {
+          "label": "Size",
+          "value": "20 contracts"
+        },
+        {
+          "label": "Distance",
+          "value": "1.5\u03c3, rounded up"
+        },
+        {
+          "label": "Width",
+          "value": "$10"
+        },
+        {
+          "label": "Ceiling",
+          "value": "Ask of $0.35"
+        }
+      ]
+    },
+    "fed-call": {
+      "title": "Fed-week skip on the call buy",
+      "status": "default",
+      "evidence": [
+        "fed-call"
+      ],
+      "retest": "15 May 2027 for progress; scored after 24 Fed weeks",
+      "thresholds": [
+        {
+          "label": "Call buy in a Fed week",
+          "value": "Skip"
+        },
+        {
+          "label": "Put spread and call sale",
+          "value": "Not skipped by this rule"
+        }
+      ]
+    },
+    "call-cap": {
+      "title": "The $0.35 ceiling",
+      "status": "testing",
+      "evidence": [
+        "l4"
+      ],
+      "retest": "After about 30 logged Mondays",
+      "thresholds": [
+        {
+          "label": "Interim maximum",
+          "value": "$0.35 a spread"
+        },
+        {
+          "label": "If the ask is above $0.35",
+          "value": "Skip and log the ask"
+        }
+      ]
+    },
+    "call-price": {
+      "title": "Price-based call-buy rule",
+      "status": "testing",
+      "evidence": [
+        "l4"
+      ],
+      "retest": "After about 30 logged Mondays",
+      "thresholds": [
+        {
+          "label": "Until the log exists",
+          "value": "No price-based rule. The skips stay."
+        }
+      ]
+    },
+    "call-size": {
+      "title": "Call-buy size",
+      "status": "testing",
+      "evidence": [
+        "l3",
+        "t3"
+      ],
+      "retest": "Once about 30 Mondays of prices are logged",
+      "thresholds": [
+        {
+          "label": "Size now",
+          "value": "20 contracts"
+        },
+        {
+          "label": "Sizes in the next test",
+          "value": "10, 20, 40 and 60"
+        }
+      ]
+    },
+    "call-sale": {
+      "title": "Skip-week call sale",
+      "status": "testing",
+      "evidence": [
+        "call-sale",
+        "l6"
+      ],
+      "retest": "After 26 traded weeks, or a loss above about 1.0% of the account",
+      "cardValue": "20 contracts at 1.8\u03c3, only if the call buy is off. 10 if VXN is above 30.",
+      "thresholds": [
+        {
+          "label": "Distance",
+          "value": "1.8\u03c3, rounded up"
+        },
+        {
+          "label": "Size",
+          "value": "20 contracts; 10 if opening VXN is above 30"
+        },
+        {
+          "label": "Opening VXN",
+          "value": "20 or higher, or sit out"
+        },
+        {
+          "label": "Prior week",
+          "value": "Not down more than 1%"
+        },
+        {
+          "label": "Mid",
+          "value": "$0.08 or higher"
+        },
+        {
+          "label": "Stop",
+          "value": "$1.50"
+        },
+        {
+          "label": "Expiry-day close",
+          "value": "15:45 ET, if QQQ is at the short call or within $1 below it"
+        }
+      ]
+    },
+    "lottery": {
+      "title": "Lottery",
+      "status": "tested",
+      "evidence": [
+        "lottery",
+        "call-record"
+      ],
+      "retest": null,
+      "retestNote": "Suspended since 23 November 2026. A rerun happens only if the rulebook brings it back, after about 10 real bets.",
+      "cardValue": "Suspended. Not traded.",
+      "thresholds": [
+        {
+          "label": "Status",
+          "value": "Not traded"
+        },
+        {
+          "label": "Since",
+          "value": "23 November 2026"
+        }
+      ]
+    },
+    "risk": {
+      "title": "The risk table",
+      "status": "default",
+      "evidence": [
+        "t1",
+        "t6",
+        "stress-2000"
+      ],
+      "retest": null,
+      "retestNote": "A summary of the other rules, not a separate knob."
+    }
+  },
+  "evidence": [
+    {
+      "id": "t1",
+      "code": "T1",
+      "group": "Pre-registered tests",
+      "title": "How often QQQ passed the sigma line",
+      "tone": "caution",
+      "solidity": "Tested. Descriptive. No pass line.",
+      "file": "/content/evidence/t1.md",
+      "finding": [
+        "Friday closes fit the bell curve out to about 2\u03c3. At 3\u03c3, QQQ finished below the line about five times as often as that curve says, and the sample is seven weeks.",
+        "The test cannot say whether that is the volatility regime or news that arrives after Monday's reading. Seven events cannot separate those."
+      ],
+      "prereg": {
+        "name": "PREREG",
+        "sha256": "acbbbac8\u2026f2f4",
+        "written": "10 December 2026, before the run (hashed 16:15 CET)",
+        "pass": "No pass or fail. Three readings were declared: the body below the model is a volatility premium, a fatter tail at 3\u03c3, and touches above the simple reflection rule are path risk."
+      }
+    },
+    {
+      "id": "t2",
+      "code": "T2",
+      "group": "Pre-registered tests",
+      "title": "The weekly change in VXN",
+      "tone": "open",
+      "solidity": "Tested. Descriptive. No new threshold.",
+      "file": "/content/evidence/t2.md",
+      "finding": [
+        "A rise of 2.00 VXN points is an ordinary weekly move. It happened in 170 of 884 weeks, about one week in five, and it sits near the 80th percentile in every volatility band.",
+        "The same share shows up in 2001\u20132009 and in a Friday-to-Friday check. The test describes the threshold. It does not choose a new one."
+      ],
+      "prereg": {
+        "name": "PREREG",
+        "sha256": "acbbbac8\u2026f2f4",
+        "written": "10 December 2026, before the run (hashed 16:15 CET)",
+        "pass": "No pass or fail. If the open equals the prior close on more than 20% of days, the Friday-to-Friday fallback is reported and the open is flagged unreliable. That trigger fired."
+      }
+    },
+    {
+      "id": "t3",
+      "code": "T3",
+      "group": "Pre-registered tests",
+      "title": "Call-buy path risk",
+      "tone": "caution",
+      "solidity": "Tested. Hypothetical $100,000, 20 contracts.",
+      "file": "/content/evidence/t3.md",
+      "finding": [
+        "At a $0.20 debit the worst reordering of years still made money, and no 26-week block redraw of the whole history finished negative.",
+        "The profit leans on a few rally weeks, and the debit changes the story. At $0.50, about one three-year window in five loses."
+      ],
+      "prereg": {
+        "name": "PREREG",
+        "sha256": "acbbbac8\u2026f2f4",
+        "written": "10 December 2026, before the run (hashed 16:15 CET)",
+        "pass": "No pass or fail. Declared in advance: a 5th-percentile total below zero at $0.20 would mean the headline depends on a few years, and a 5th-percentile drawdown larger than three times the historical one would mean the history understates path risk."
+      }
+    },
+    {
+      "id": "t4",
+      "code": "T4",
+      "group": "Pre-registered tests",
+      "title": "The strike formula",
+      "tone": "support",
+      "solidity": "Tested as a definition, not as a performance.",
+      "file": "/content/evidence/t4.md",
+      "finding": [
+        "The shortcut constants match the formula, and the 0.5\u03c3\u00b2 term is what puts the model delta near 0.0013 at 3\u03c3.",
+        "At the put's own implied volatility the same strike is only about 2.2 standard deviations away. The formula's distance and the market's distance are not the same thing."
+      ],
+      "prereg": {
+        "name": "PREREG",
+        "sha256": "acbbbac8\u2026f2f4",
+        "written": "10 December 2026, before the run (hashed 16:15 CET)",
+        "pass": "A definition check. No performance pass line."
+      }
+    },
+    {
+      "id": "t5",
+      "code": "T5",
+      "group": "Pre-registered tests",
+      "title": "Real fills against the model's credit and fees",
+      "tone": "caution",
+      "solidity": "Fees tested. Credits carried over from about 37 orders.",
+      "file": "/content/evidence/t5.md",
+      "finding": [
+        "The commission in the backtest, $1.32 a spread per side, matches the tickets that were checked.",
+        "The average credit is close to the model, and the error changes sign with VXN, so the $0.08 floor lets the wrong weeks through in the backtest."
+      ],
+      "prereg": {
+        "name": "PREREG",
+        "sha256": "acbbbac8\u2026f2f4",
+        "written": "10 December 2026, before the run (hashed 16:15 CET)",
+        "pass": "Descriptive only. One week cannot change an assumption."
+      }
+    },
+    {
+      "id": "t6",
+      "code": "T6",
+      "group": "Pre-registered tests",
+      "title": "The fat-tail weeks under the actual rules",
+      "tone": "support",
+      "solidity": "Tested on carried-over engine outcomes. Hypothetical $100,000, 17 contracts.",
+      "file": "/content/evidence/t6.md",
+      "finding": [
+        "Five of the eight fat-tail weeks were already skipped. The three that traded were stopped. None became a full-wing loss under the stop model.",
+        "Widening the strike to 3.25\u03c3 or 3.5\u03c3 does not fix the tail. The credit then fails the $0.08 floor, and the strategy almost stops."
+      ],
+      "prereg": {
+        "name": "PREREG_B",
+        "sha256": "a17a6340\u2026b9e9",
+        "written": "10 December 2026, before the run (16:41 CET)",
+        "pass": "No pass or fail for the eight weeks. Three readings were declared: skips plus the stop already price the tail, stops also fire in ordinary weeks, and an option that cuts the tail only by cutting most trades is an income trade-off."
+      }
+    },
+    {
+      "id": "t7",
+      "code": "T7",
+      "group": "Pre-registered tests",
+      "title": "The 1.03 factor, and skew against the floor",
+      "tone": "open",
+      "solidity": "Tested. Descriptive.",
+      "file": "/content/evidence/t7.md",
+      "finding": [
+        "Replacing the flat 1.03 factor with the session-time factor moves the strike by at most $1, and usually by nothing.",
+        "The $0.08 floor sets a minimum price. It does not keep the strike a fixed distance away in the put's own volatility."
+      ],
+      "prereg": {
+        "name": "PREREG_B",
+        "sha256": "a17a6340\u2026b9e9",
+        "written": "10 December 2026, before the run (16:41 CET)",
+        "pass": "Descriptive. The floor 'handles skew' only if the orders above $0.08 have a higher implied-volatility ratio and a tighter own-volatility spread. The sample is too small for a significance claim."
+      }
+    },
+    {
+      "id": "t8",
+      "code": "T8",
+      "group": "Pre-registered tests",
+      "title": "Shifting model credits by the real-order gap",
+      "tone": "caution",
+      "solidity": "Tested as a sensitivity. Deltas carried over from about 37 orders.",
+      "file": "/content/evidence/t8.md",
+      "finding": [
+        "Applying the gap seen in real orders changes which weeks trade. On the $100,000 book the income estimate swings from about 0.5% to about 3.0% a year.",
+        "The swing hangs on weeks with VXN under 20, where there are no real fills. This is a sensitivity, not a new rule."
+      ],
+      "prereg": {
+        "name": "PREREG_B",
+        "sha256": "a17a6340\u2026b9e9",
+        "written": "10 December 2026, before the run (16:41 CET)",
+        "pass": "Material if trades or net change by 20% or more, or stops change by 2 or more, or any of the eight fat-tail weeks changes status. Both variants were material. Monday's rule was not changed."
+      }
+    },
+    {
+      "id": "t9",
+      "code": "T9",
+      "group": "Pre-registered tests",
+      "title": "Which baseline the VXN skip is measured from",
+      "tone": "caution",
+      "solidity": "Tested. No winner declared.",
+      "file": "/content/evidence/t9.md",
+      "finding": [
+        "Skipping when VXN is up 2 points from last Monday's open caught 4 of the 11 stops in the no-skip book. A Friday-close baseline caught none of them.",
+        "The difference is visible in this sample and still too thin to settle. The rule stays on Monday's open, decided by default, and is retested on 15 May 2027."
+      ],
+      "prereg": {
+        "name": "PREREG_C",
+        "sha256": null,
+        "written": "10 December 2026, before the run. The uploaded text names the parent hashes and does not print this file's own sha256.",
+        "pass": "No pass or fail. Material means flagged weeks differ by 25% or more, or net a year by 20% or more, or stops caught by 2 or more. No significance claim from seven stop weeks. No winner is declared."
+      }
+    },
+    {
+      "id": "income",
+      "code": "Income",
+      "group": "Earlier sweeps",
+      "title": "What the put spread earns",
+      "tone": "caution",
+      "solidity": "Model estimate. Partly rechecked.",
+      "file": "/content/evidence/income.md",
+      "finding": [
+        "In the model the put spread is a small cash earner, about 2.5% to 3.2% of the account a year at the written size.",
+        "Under more pessimistic prices that income goes to about zero or below. It is not treated as a proven edge over SPY."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "stop-level",
+      "code": "Stop level",
+      "group": "Earlier sweeps",
+      "title": "Why the stop is $1.50",
+      "tone": "caution",
+      "solidity": "Rechecked. Chosen after the results were seen.",
+      "file": "/content/evidence/stop-level.md",
+      "finding": [
+        "Tighter stops mostly close weeks that would have expired fine. $2 and $3 are not clearly better than $1.50.",
+        "Because the level was chosen after seeing the results, it stays at $1.50 as a default and is retested on 15 May 2027."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "stop-hold",
+      "code": "Stop or hold",
+      "group": "Earlier sweeps",
+      "title": "The stop against holding, and selling further out",
+      "tone": "support",
+      "solidity": "Reviewed 16 November 2026. Findings only.",
+      "file": "/content/evidence/stop-hold.md",
+      "finding": [
+        "Selling further out than 3\u03c3 does not help. Credit falls faster than risk, and the $0.08 floor then almost never clears.",
+        "The stop costs a little each year and is what held August 2015 to a normal stop instead of a full wing."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "vxn-sweep",
+      "code": "15 Nov sweep",
+      "group": "Earlier sweeps",
+      "title": "The VXN threshold, before T2 and T9",
+      "tone": "caution",
+      "solidity": "Rechecked. Thresholds could not be separated.",
+      "file": "/content/evidence/vxn-sweep.md",
+      "finding": [
+        "Weeks with VXN up 2 or more points stopped more often, 4.5% against 1.4%, so they are skipped rather than sold further out.",
+        "Thresholds from +2 to +4 cannot be told apart. +2 stays as the line that was set before the sweep."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "gap",
+      "code": "Gap",
+      "group": "Earlier sweeps",
+      "title": "The three gap bands",
+      "tone": "caution",
+      "solidity": "Small sample.",
+      "file": "/content/evidence/gap.md",
+      "finding": [
+        "A gap down of 2% or more showed far more strike touches than an ordinary week, on 16 weeks.",
+        "Gaps of 1% to 2% are traded further out, at 3.25\u03c3. The sample is too small to treat the rates as a precise forecast."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "hedges",
+      "code": "Hedges",
+      "group": "Earlier sweeps",
+      "title": "Hedges that were tested",
+      "tone": "support",
+      "solidity": "Rechecked.",
+      "file": "/content/evidence/hedges.md",
+      "finding": [
+        "No hedge tested pays for itself. Stops fire on ordinary dips of a few percent. The hedges pay in crashes.",
+        "Fewer contracts is the hedge that works. QQQ shares as a hedge were rejected."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "skip-sweep",
+      "code": "112 skips",
+      "group": "Earlier sweeps",
+      "title": "Calendar skips that were tested and dropped",
+      "tone": "support",
+      "solidity": "Tested against split-half, leave-one-out and multiple testing.",
+      "file": "/content/evidence/skip-sweep.md",
+      "finding": [
+        "The seven stops came Wednesday to Friday and shared no calendar cause.",
+        "112 named skip ideas were tested. None held up. The only survivor is a paper watch for a prior week up 3% or more, and it is never traded."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "wing",
+      "code": "Wing width",
+      "group": "Earlier sweeps",
+      "title": "10-wide against 15-wide and 20-wide",
+      "tone": "open",
+      "solidity": "Model estimate. The far put has no live fills past about 3.8\u03c3.",
+      "file": "/content/evidence/wing.md",
+      "finding": [
+        "15-wide at fewer contracts earned about the same as 10-wide in this run, with fewer stops and lower fees.",
+        "It stays an option, not a rule, until real quotes of the far put are logged. At the written size the equivalent would be 70 contracts, not 105."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "size-gap",
+      "code": "Size",
+      "group": "Earlier sweeps",
+      "title": "Size and the full-gap case",
+      "tone": "caution",
+      "solidity": "Model estimate, scaled across contract counts.",
+      "file": "/content/evidence/size-gap.md",
+      "finding": [
+        "At the written size a typical stop is about 2.7% of the account and a full wing is 17.2% after credit.",
+        "At 200 to 220 contracts a full wing would be about a third of the account. That size is not used."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "discarded",
+      "code": "Discarded exits",
+      "group": "Earlier sweeps",
+      "title": "Profit-taking and event exits",
+      "tone": "support",
+      "solidity": "Tested 13 November 2026 and discarded.",
+      "file": "/content/evidence/discarded.md",
+      "finding": [
+        "Buying back early, or taking profit at a fraction of the credit, gave up income and did not avoid December 2018.",
+        "CPI and FOMC timing did not line up with the stops. None of these ideas is in the rules."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "stress-2000",
+      "code": "2000\u201309",
+      "group": "Earlier sweeps",
+      "title": "The stand-in for 2000\u20132009",
+      "tone": "caution",
+      "solidity": "Rough stress test. Weeklies did not exist yet.",
+      "file": "/content/evidence/stress-2000.md",
+      "finding": [
+        "The old stand-in used the wrong volatility and showed too many full losses. With Nasdaq volatility and the stop, the put side made a small profit and no full wings.",
+        "It is not tradable history. 2000 alone still loses, and it is not a reason to trade larger."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "discretion",
+      "code": "Conduct",
+      "group": "Earlier sweeps",
+      "title": "Where the large live losses came from",
+      "tone": "caution",
+      "solidity": "A review of the live book. Dates and amounts of those trades are not on this page.",
+      "file": "/content/evidence/discretion.md",
+      "finding": [
+        "The large live losses came from breaking the rules: a closer strike, a larger size, a repair, a roll, or not taking the stop.",
+        "None of them is one of the model's seven stops. The rules already forbid each of those moves. No extra pause is added."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "fed-put",
+      "code": "Fed put",
+      "group": "Earlier sweeps",
+      "title": "Fed weeks on the put side",
+      "tone": "support",
+      "solidity": "Retested on the Fed weeks in the window. 0 stops.",
+      "file": "/content/evidence/fed-put.md",
+      "finding": [
+        "A Fed week is a normal put week. In all 135 Fed weeks the retest had 81 trades and no stops.",
+        "The call buy stays off. That skip is a separate, and weaker, decision."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "call-record",
+      "code": "Call record",
+      "group": "The call book",
+      "title": "Call-buy results, with the lottery beside them",
+      "tone": "caution",
+      "solidity": "Model payouts, flat debit, scaled to QQQ at $720. The lottery is not traded.",
+      "file": "/content/evidence/call-record.md",
+      "finding": [
+        "At 20 contracts and a $0.20 debit the call buy made about +$249,000 over 2010\u20132026, positive in 14 of 17 years. The lottery made about +$178,000, positive in 9.",
+        "Three years carry most of the call buy, and the lottery is lumpier still. A flat debit is the assumption, and real Monday prices are not in the history."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "call-sale",
+      "code": "Call sale",
+      "group": "The call book",
+      "title": "The skip-week call sale, 2010\u20132026",
+      "tone": "open",
+      "solidity": "Estimate. Typical-fill credits, fees, the $1.50 stop, the expiry-day close.",
+      "file": "/content/evidence/call-sale.md",
+      "finding": [
+        "On the hypothetical book the sale made about +$509 a year across 189 weeks and 4 stops. The two halves of the sample agree.",
+        "The expected value is small and not distinguishable from zero. It is a trial, not an income rule."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "lottery",
+      "code": "Lottery",
+      "group": "The call book",
+      "title": "Why the lottery is suspended",
+      "tone": "support",
+      "solidity": "The comparison that suspended it. Fitted to the same model weeks.",
+      "file": "/content/evidence/lottery.md",
+      "finding": [
+        "On the same weeks, at the same 20 contracts, the call buy beat the lottery on total, average year, worst drawdown and the longest losing streak.",
+        "The lottery has not been traded since 23 November 2026. The pot is still fed and pays for nothing."
+      ],
+      "prereg": null
+    },
+    {
+      "id": "fed-call",
+      "code": "Fed call",
+      "group": "The call book",
+      "title": "The test of dropping the Fed-week call-buy skip",
+      "tone": "open",
+      "solidity": "Pre-registered drop test. It failed. The skip stays by default.",
+      "file": "/content/evidence/fed-call.md",
+      "finding": [
+        "The 15 Fed weeks in 2010\u20132017 where the buy would have fired paid nothing. The later gain came from two relief-rally weeks.",
+        "The data cannot tell keeping the skip from dropping it, so the skip stays as it was written. The stake is about 0.07% of the account."
+      ],
+      "prereg": {
+        "name": "The drop test cited with the call-buy rule",
+        "sha256": null,
+        "written": "Before the run that produced the 2010\u20132017 and 2018\u20132026 split. A full hash is not in the sources used here.",
+        "pass": "The test failed to show that dropping the skip was an edge. Under the proposed default rule the original skip stays, with a retest."
+      }
+    },
+    {
+      "id": "l1",
+      "code": "L1",
+      "group": "Written down, not yet run",
+      "title": "The 1.0% no-order line",
+      "tone": "open",
+      "solidity": "Not run. Scheduled for 15 May 2027.",
+      "file": "/content/evidence/l1.md",
+      "finding": [
+        "This test has not been run. The 1.0% line is in force and is not a backtested level.",
+        "It will be scored on daily bars, with 0.5% and 1.5% reported as neighbours and not as a search."
+      ],
+      "prereg": {
+        "name": "PREREG_D, test L1",
+        "sha256": null,
+        "written": "10 December 2026. The source says the hash is saved beside the file. The value is not in the text used here.",
+        "pass": "Supported if the flagged stop rate is at least twice the unflagged rate with a one-sided Fisher p below 0.05. Contradicted if flagged weeks are at least as good. Otherwise the line stays."
+      }
+    },
+    {
+      "id": "l2",
+      "code": "L2",
+      "group": "Written down, not yet run",
+      "title": "The 17.5% cap and the pause lines",
+      "tone": "open",
+      "solidity": "Not run. Scheduled for 15 May 2027.",
+      "file": "/content/evidence/l2.md",
+      "finding": [
+        "This test has not been run. The cap and the two pause lines are in force, and they were set from the wing rather than from a comparison.",
+        "Neighbours of the cap, from 12.5% to 20%, and neighbours of both pauses, are the grid. It is not a search."
+      ],
+      "prereg": {
+        "name": "PREREG_D, test L2",
+        "sha256": null,
+        "written": "10 December 2026. The hash value is not in the text used here.",
+        "pass": "A line is supported if its neighbours are materially worse on drawdown or on income. Otherwise it stays, decided by default."
+      }
+    },
+    {
+      "id": "l3",
+      "code": "L3",
+      "group": "Written down, not yet run",
+      "title": "Call-buy size",
+      "tone": "open",
+      "solidity": "Not run. Waits on about 30 logged Mondays.",
+      "file": "/content/evidence/l3.md",
+      "finding": [
+        "This test has not been run. The trial is 20 contracts.",
+        "The next run repeats the path-risk tests at 10, 20, 40 and 60 contracts, once the prices are logged."
+      ],
+      "prereg": {
+        "name": "PREREG_D, test L3",
+        "sha256": null,
+        "written": "10 December 2026. The hash value is not in the text used here.",
+        "pass": "A size passes if the 5th-percentile shuffled drawdown at $0.35 is within one normal put stop, about 2.7% of the account, and the worst three-year window loses less than 2% of the account. If 20 and the next size both pass or both fail, stay at 20."
+      }
+    },
+    {
+      "id": "l4",
+      "code": "L4",
+      "group": "Written down, not yet run",
+      "title": "A price rule for the call buy",
+      "tone": "open",
+      "solidity": "Not run. Waits on about 30 logged Mondays.",
+      "file": "/content/evidence/l4.md",
+      "finding": [
+        "This test has not been run. There is no price-based call-buy rule.",
+        "The $0.35 ceiling is interim. It is replaced only by a cap that beats it without a worse three-year window."
+      ],
+      "prereg": {
+        "name": "PREREG_D, test L4",
+        "sha256": null,
+        "written": "10 December 2026. The hash value is not in the text used here.",
+        "pass": "Replace $0.35 only if another cap in the list beats it by a material margin on net and does not worsen the worst three-year window. Otherwise $0.35 stays."
+      }
+    },
+    {
+      "id": "l5",
+      "code": "L5",
+      "group": "Written down, not yet run",
+      "title": "The resting mark stop at the broker",
+      "tone": "open",
+      "solidity": "The check can be done now. No result is recorded here.",
+      "file": "/content/evidence/l5.md",
+      "finding": [
+        "The rule depends on the broker accepting a resting mark stop on a vertical spread. That check is the test.",
+        "Wide quotes at the open can push the mark to $1.50 with no real move. A false trigger, or a rejected order, switches on the fallback."
+      ],
+      "prereg": {
+        "name": "PREREG_D, test L5",
+        "sha256": null,
+        "written": "10 December 2026. The hash value is not in the text used here.",
+        "pass": "Pass: the order is accepted as a stop-market on the mark, good till cancelled, for the position's quantity. Fail: the order is rejected, or one fill happens while QQQ is still 1% or more above the short strike."
+      }
+    },
+    {
+      "id": "l6",
+      "code": "L6",
+      "group": "Written down, not yet run",
+      "title": "The call-sale review",
+      "tone": "open",
+      "solidity": "Not run. After 26 traded weeks, or a loss above about 1.0% of the account.",
+      "file": "/content/evidence/l6.md",
+      "finding": [
+        "This review has not been run. The trial is open.",
+        "The backtest's expected value is already not distinguishable from zero. The review says so again with live weeks, and does not by itself end or extend the trial."
+      ],
+      "prereg": {
+        "name": "PREREG_D, test L6",
+        "sha256": null,
+        "written": "10 December 2026. The hash value is not in the text used here.",
+        "pass": "If an 80% bootstrap interval of the mean includes zero, report that the trial is not distinguishable from zero. If the stop rate is above twice the model's 2.1%, review the size. Ending or extending the trial is a separate decision."
+      }
+    },
+    {
+      "id": "l7",
+      "code": "L7",
+      "group": "Written down, not yet run",
+      "title": "The credit model at 3\u03c3",
+      "tone": "open",
+      "solidity": "Not run. After about 30 logged Mondays.",
+      "file": "/content/evidence/l7.md",
+      "finding": [
+        "This test has not been run. Monday uses the live mid, not the model.",
+        "The model is recalibrated only if a band with at least eight Mondays is off by $0.03 or more."
+      ],
+      "prereg": {
+        "name": "PREREG_D, test L7",
+        "sha256": null,
+        "written": "10 December 2026. The hash value is not in the text used here.",
+        "pass": "Recalibrate only if the median real-minus-model credit differs by $0.03 or more in a band with at least 8 Mondays. Otherwise leave the model alone."
+      }
+    }
+  ]
+}

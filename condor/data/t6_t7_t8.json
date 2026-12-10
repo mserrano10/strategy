@@ -1,0 +1,508 @@
+{
+ "validation_60lots": {
+  "trades": 470,
+  "trades_yr": 27.9,
+  "stops": 7,
+  "stop_rate": 0.0149,
+  "net_total": 159539,
+  "net_yr": 9481,
+  "net_yr_pct": 9.48,
+  "worst_week": -16446,
+  "max_dd": -16446,
+  "max_dd_pct": -16.4
+ },
+ "validation_pass": true,
+ "T6_weeks": [
+  {
+   "fri": "2010-05-07",
+   "vx": 22.06,
+   "gap_pct": 0.43,
+   "dV": 5.47,
+   "z_rule": "3.0",
+   "credit_mid_minus_cent": 0.087,
+   "status": "VXN skip (+5.47)",
+   "exit_if_traded": "stop",
+   "exit_cost": 1.6,
+   "net_per_contract_if_traded": -154.0,
+   "net_17_if_traded": -2618,
+   "pct_100k_if_traded": -2.62,
+   "actual_under_rules_17": 0
+  },
+  {
+   "fri": "2011-08-05",
+   "vx": 24.05,
+   "gap_pct": 1.21,
+   "dV": 4.88,
+   "z_rule": "3.0",
+   "credit_mid_minus_cent": 0.083,
+   "status": "VXN skip (+4.88)",
+   "exit_if_traded": "stop",
+   "exit_cost": 1.6,
+   "net_per_contract_if_traded": -154.4,
+   "net_17_if_traded": -2624,
+   "pct_100k_if_traded": -2.62,
+   "actual_under_rules_17": 0
+  },
+  {
+   "fri": "2015-08-21",
+   "vx": 16.41,
+   "gap_pct": -0.24,
+   "dV": -0.49,
+   "z_rule": "3.0",
+   "credit_mid_minus_cent": 0.093,
+   "status": "traded",
+   "exit_if_traded": "stop",
+   "exit_cost": 1.6,
+   "net_per_contract_if_traded": -153.3,
+   "net_17_if_traded": -2607,
+   "pct_100k_if_traded": -2.61,
+   "actual_under_rules_17": -2607
+  },
+  {
+   "fri": "2018-03-23",
+   "vx": 20.02,
+   "gap_pct": -1.12,
+   "dV": 3.3,
+   "z_rule": "3.25",
+   "credit_mid_minus_cent": 0.094,
+   "status": "VXN skip (+3.30)",
+   "exit_if_traded": "expire",
+   "exit_cost": 0.0,
+   "net_per_contract_if_traded": 8.1,
+   "net_17_if_traded": 138,
+   "pct_100k_if_traded": 0.14,
+   "actual_under_rules_17": 0
+  },
+  {
+   "fri": "2018-12-07",
+   "vx": 21.27,
+   "gap_pct": 2.21,
+   "dV": -6.66,
+   "z_rule": "3.0",
+   "credit_mid_minus_cent": 0.092,
+   "status": "traded",
+   "exit_if_traded": "gap-stop",
+   "exit_cost": 2.807,
+   "net_per_contract_if_traded": -274.1,
+   "net_17_if_traded": -4660,
+   "pct_100k_if_traded": -4.66,
+   "actual_under_rules_17": -4660
+  },
+  {
+   "fri": "2020-02-28",
+   "vx": 22.46,
+   "gap_pct": -3.73,
+   "dV": 4.5,
+   "z_rule": "3.25",
+   "credit_mid_minus_cent": 0.05,
+   "status": "gap skip (<= -2%)",
+   "exit_if_traded": "stop",
+   "exit_cost": 1.6,
+   "net_per_contract_if_traded": -157.6,
+   "net_17_if_traded": -2679,
+   "pct_100k_if_traded": -2.68,
+   "actual_under_rules_17": 0
+  },
+  {
+   "fri": "2024-04-19",
+   "vx": 20.25,
+   "gap_pct": 0.86,
+   "dV": 0.8,
+   "z_rule": "3.0",
+   "credit_mid_minus_cent": 0.092,
+   "status": "traded",
+   "exit_if_traded": "stop",
+   "exit_cost": 1.6,
+   "net_per_contract_if_traded": -153.4,
+   "net_17_if_traded": -2608,
+   "pct_100k_if_traded": -2.61,
+   "actual_under_rules_17": -2608
+  },
+  {
+   "fri": "2025-04-04",
+   "vx": 27.33,
+   "gap_pct": -1.5,
+   "dV": 4.75,
+   "z_rule": "3.25",
+   "credit_mid_minus_cent": 0.038,
+   "status": "VXN skip (+4.75)",
+   "exit_if_traded": "expire",
+   "exit_cost": 0.0,
+   "net_per_contract_if_traded": 2.5,
+   "net_17_if_traded": 42,
+   "pct_100k_if_traded": 0.04,
+   "actual_under_rules_17": 0
+  }
+ ],
+ "T6_counts": {
+  "skipped": 5,
+  "traded": 3,
+  "base_skip_rate": 0.195,
+  "p_binom_ge": 0.009208418858639123,
+  "gap_skip_rate": 0.018,
+  "vxn_skip_rate": 0.191,
+  "traded_loss_17": -9875,
+  "avoided_by_skips_17": -7741
+ },
+ "T6_stop_weeks": [
+  {
+   "fri": "2013-04-19",
+   "vx": 13.880000114440918,
+   "dV": -1.5599994659423828,
+   "gap": -0.003717502532950223,
+   "how": "stop",
+   "net17": -2597.0,
+   "fat_tail": false
+  },
+  {
+   "fri": "2015-03-27",
+   "vx": 14.5600004196167,
+   "dV": -2.7300004959106445,
+   "gap": -0.0005528200430164887,
+   "how": "stop",
+   "net17": -2610.0,
+   "fat_tail": false
+  },
+  {
+   "fri": "2015-08-21",
+   "vx": 16.40999984741211,
+   "dV": -0.489999771118164,
+   "gap": -0.002443256422419493,
+   "how": "stop",
+   "net17": -2607.0,
+   "fat_tail": true
+  },
+  {
+   "fri": "2017-06-30",
+   "vx": 14.4399995803833,
+   "dV": -1.4700002670288086,
+   "gap": 0.005734901777761259,
+   "how": "stop",
+   "net17": -2590.0,
+   "fat_tail": false
+  },
+  {
+   "fri": "2018-12-07",
+   "vx": 21.270000457763672,
+   "dV": -6.659999847412109,
+   "gap": 0.02208186574355353,
+   "how": "gap-stop",
+   "net17": -4660.0,
+   "fat_tail": true
+  },
+  {
+   "fri": "2021-05-14",
+   "vx": 22.729999542236328,
+   "dV": -0.1599998474121093,
+   "gap": -0.004248992746459623,
+   "how": "stop",
+   "net17": -2614.0,
+   "fat_tail": false
+  },
+  {
+   "fri": "2024-04-19",
+   "vx": 20.25,
+   "dV": 0.7999992370605469,
+   "gap": 0.008647657014917431,
+   "how": "stop",
+   "net17": -2608.0,
+   "fat_tail": true
+  }
+ ],
+ "T6_options": [
+  {
+   "option": "O1 current (3.0; 3.25 on gap; floor 0.08)",
+   "trades_yr": 27.9,
+   "trades": 470,
+   "stops": 7,
+   "stop_rate": 0.0149,
+   "net_yr": 2686,
+   "net_yr_pct": 2.69,
+   "worst_week": -4660,
+   "max_dd": -4660,
+   "max_dd_pct": -4.7,
+   "fat_tail_traded": 3,
+   "fat_tail_net": -9874
+  },
+  {
+   "option": "O2 widen: 3.25 (3.5 on gap)",
+   "trades_yr": 0.2,
+   "trades": 4,
+   "stops": 0,
+   "stop_rate": 0.0,
+   "net_yr": 35,
+   "net_yr_pct": 0.03,
+   "worst_week": 0,
+   "max_dd": 0,
+   "max_dd_pct": 0.0,
+   "fat_tail_traded": 0,
+   "fat_tail_net": 0
+  },
+  {
+   "option": "O3 widen: 3.5 all weeks",
+   "trades_yr": 0.0,
+   "trades": 0,
+   "stops": 0,
+   "stop_rate": 0.0,
+   "net_yr": 0,
+   "net_yr_pct": 0.0,
+   "worst_week": 0,
+   "max_dd": 0,
+   "max_dd_pct": 0.0,
+   "fat_tail_traded": 0,
+   "fat_tail_net": 0
+  },
+  {
+   "option": "O4a require credit: floor 0.10",
+   "trades_yr": 7.6,
+   "trades": 128,
+   "stops": 1,
+   "stop_rate": 0.0078,
+   "net_yr": 1037,
+   "net_yr_pct": 1.04,
+   "worst_week": -2590,
+   "max_dd": -2590,
+   "max_dd_pct": -2.6,
+   "fat_tail_traded": 0,
+   "fat_tail_net": 0
+  },
+  {
+   "option": "O4b require credit: floor 0.12",
+   "trades_yr": 0.4,
+   "trades": 7,
+   "stops": 0,
+   "stop_rate": 0.0,
+   "net_yr": 87,
+   "net_yr_pct": 0.09,
+   "worst_week": 0,
+   "max_dd": 0,
+   "max_dd_pct": 0.0,
+   "fat_tail_traded": 0,
+   "fat_tail_net": 0
+  },
+  {
+   "option": "O5 VXN band: skip VXN 20-30",
+   "trades_yr": 19.7,
+   "trades": 332,
+   "stops": 4,
+   "stop_rate": 0.012,
+   "net_yr": 2210,
+   "net_yr_pct": 2.21,
+   "worst_week": -2610,
+   "max_dd": -3141,
+   "max_dd_pct": -3.1,
+   "fat_tail_traded": 1,
+   "fat_tail_net": -2606
+  },
+  {
+   "option": "O5b VXN band: +0.25 sigma in VXN 20-30",
+   "trades_yr": 19.8,
+   "trades": 333,
+   "stops": 4,
+   "stop_rate": 0.012,
+   "net_yr": 2220,
+   "net_yr_pct": 2.22,
+   "worst_week": -2610,
+   "max_dd": -3141,
+   "max_dd_pct": -3.1,
+   "fat_tail_traded": 1,
+   "fat_tail_net": -2606
+  }
+ ],
+ "holdout_2001_09": {
+  "n_weeks": 465,
+  "n_hits": 3,
+  "by_band": {
+   "<20": 2,
+   "20-30": 1
+  },
+  "weeks_by_band": {
+   "30+": 188,
+   "20-30": 148,
+   "<20": 129
+  },
+  "hits": [
+   {
+    "fri": "2005-04-15",
+    "vx": 16.63,
+    "w": -3.15
+   },
+   {
+    "fri": "2007-03-02",
+    "vx": 15.71,
+    "w": -4.04
+   },
+   {
+    "fri": "2008-09-05",
+    "vx": 23.99,
+    "w": -3.39
+   }
+  ]
+ },
+ "T7_dte": [
+  {
+   "dte": 2,
+   "weeks": 1,
+   "share": 0.001,
+   "k_session": 1.066,
+   "const_flat103": 0.0007624,
+   "const_session": 0.0007888,
+   "median_dK": 0.0,
+   "max_dK": 0.0,
+   "share_dK_ge1": 0.0
+  },
+  {
+   "dte": 3,
+   "weeks": 114,
+   "share": 0.129,
+   "k_session": 1.044,
+   "const_flat103": 0.0009338,
+   "const_session": 0.0009466,
+   "median_dK": 0.0,
+   "max_dK": 1.0,
+   "share_dK_ge1": 0.193
+  },
+  {
+   "dte": 4,
+   "weeks": 768,
+   "share": 0.87,
+   "k_session": 1.033,
+   "const_flat103": 0.0010783,
+   "const_session": 0.0010817,
+   "median_dK": 0.0,
+   "max_dK": 1.0,
+   "share_dK_ge1": 0.044
+  }
+ ],
+ "T7_breach_counts_3sigma": {
+  "flat103": 7,
+  "session_kd": 6
+ },
+ "T7_floor_skew": [
+  {
+   "pass": false,
+   "weeks": 9,
+   "ratio_med": 1.3013196070827435,
+   "z_iv_med": 2.2616621457999435,
+   "z_vxn_med": 3.02,
+   "z_iv_sd": 0.040091397476598234,
+   "z_vxn_sd": 0.41158568704193016
+  },
+  {
+   "pass": true,
+   "weeks": 19,
+   "ratio_med": 1.373519662199976,
+   "z_iv_med": 2.1692621142382658,
+   "z_vxn_med": 2.98,
+   "z_iv_sd": 0.05376815999021967,
+   "z_vxn_sd": 0.30626499247226263
+  }
+ ],
+ "T7_floor_skew_pass_sd": {
+  "z_iv_sd": 0.054,
+  "z_vxn_sd": 0.306,
+  "n": 19
+ },
+ "T8_deltas_incomepy": {
+  "20-25": -0.041635940018248496,
+  "25-30": 0.005215799534034199,
+  ">=30": 0.0433568667562448
+ },
+ "T8": [
+  {
+   "trades": 470,
+   "trades_yr": 27.9,
+   "stops": 7,
+   "stop_rate": 0.0149,
+   "net_total": 45203,
+   "net_yr": 2686,
+   "net_yr_pct": 2.69,
+   "worst_week": -4660,
+   "max_dd": -4660,
+   "max_dd_pct": -4.7,
+   "option": "Baseline: model credit - 0.01",
+   "eligible_pass_share": 0.664,
+   "fat_tail_traded": 3,
+   "net_per_trade": 96,
+   "mix_traded_<20": 0.704,
+   "mix_20-25": 0.272,
+   "mix_25-30": 0.021,
+   "mix_>=30": 0.002
+  },
+  {
+   "trades": 103,
+   "trades_yr": 6.1,
+   "stops": 2,
+   "stop_rate": 0.0194,
+   "net_total": 8987,
+   "net_yr": 534,
+   "net_yr_pct": 0.53,
+   "worst_week": -2627,
+   "max_dd": -2627,
+   "max_dd_pct": -2.6,
+   "option": "R1: band-adjusted (VXN<20 borrows 20-25)",
+   "eligible_pass_share": 0.145,
+   "fat_tail_traded": 0,
+   "net_per_trade": 87,
+   "mix_traded_<20": 0.058,
+   "mix_20-25": 0.019,
+   "mix_25-30": 0.534,
+   "mix_>=30": 0.388
+  },
+  {
+   "trades": 430,
+   "trades_yr": 25.6,
+   "stops": 6,
+   "stop_rate": 0.014,
+   "net_total": 50999,
+   "net_yr": 3031,
+   "net_yr_pct": 3.03,
+   "worst_week": -2627,
+   "max_dd": -2869,
+   "max_dd_pct": -2.9,
+   "option": "R2: band-adjusted (VXN<20 uncorrected)",
+   "eligible_pass_share": 0.607,
+   "fat_tail_traded": 1,
+   "net_per_trade": 119,
+   "mix_traded_<20": 0.774,
+   "mix_20-25": 0.005,
+   "mix_25-30": 0.128,
+   "mix_>=30": 0.093
+  }
+ ],
+ "T8_flips_R1": {
+  "trade_to_no": 451,
+  "no_to_trade": 84,
+  "trade_to_no_by_band": {
+   "<20": 325,
+   "20-25": 126
+  },
+  "no_to_trade_by_band": {
+   "25-30": 45,
+   ">=30": 39
+  },
+  "stops_in_dropped": 7,
+  "fat_tail_status_changed": [
+   "2015-08-21",
+   "2018-12-07",
+   "2024-04-19"
+  ]
+ },
+ "T8_flips_R2": {
+  "trade_to_no": 126,
+  "no_to_trade": 86,
+  "trade_to_no_by_band": {
+   "20-25": 126
+  },
+  "no_to_trade_by_band": {
+   "25-30": 45,
+   ">=30": 39,
+   "<20": 2
+  },
+  "stops_in_dropped": 3,
+  "fat_tail_status_changed": [
+   "2018-12-07",
+   "2024-04-19"
+  ]
+ }
+}

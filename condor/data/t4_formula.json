@@ -1,0 +1,135 @@
+{
+ "const_dte4": 0.0010782532805358402,
+ "const_dte3": 0.0009337947326579466,
+ "const_dte2": 0.0007624402065035334,
+ "card_0.0010782_matches": false,
+ "sqrt((4+6.5/24)/4)": 1.033299730636437,
+ "sqrt((3+6.5/24)/3)": 1.044163673845139,
+ "sqrt((2+6.5/24)/2)": 1.0655593210453684,
+ "VXN20 S650 3.0": {
+  "K_raw": 609.42,
+  "K_rounded_down": 609,
+  "sigma": 0.02157,
+  "one_sigma_$": 14.02,
+  "K_minus05": 609.14,
+  "diff_$_plus_vs_minus": 0.28,
+  "diff_in_sigma": 0.0216,
+  "K_no103": 610.56,
+  "flat_VXNx1.03": {
+   "vol": 20.6,
+   "d1": 3.0,
+   "d2": 2.978,
+   "put_delta": -0.00135,
+   "P_below": 0.00145
+  },
+  "flat_VXNx1.03_at_rounded": {
+   "vol": 20.6,
+   "d1": 3.032,
+   "d2": 3.01,
+   "put_delta": -0.00121,
+   "P_below": 0.0013
+  },
+  "skew_backtest(VXNx1.03+0.5414xVXN)": {
+   "vol": 31.43,
+   "d1": 1.976,
+   "d2": 1.943,
+   "put_delta": -0.02409,
+   "P_below": 0.02602
+  },
+  "real_fill_ratio_1.376xVXN": {
+   "vol": 27.52,
+   "d1": 2.252,
+   "d2": 2.223,
+   "put_delta": -0.01216,
+   "P_below": 0.0131
+  },
+  "z_in_own_IV_backtest_skew": 1.96,
+  "z_in_own_IV_realfill": 2.24,
+  "call_1.5_exp": 671.53,
+  "call_1.5_linear": 671.03
+ },
+ "VXN40 S650 3.0": {
+  "K_raw": 571.64,
+  "K_rounded_down": 571,
+  "sigma": 0.04313,
+  "one_sigma_$": 28.03,
+  "K_minus05": 570.58,
+  "diff_$_plus_vs_minus": 1.06,
+  "diff_in_sigma": 0.0431,
+  "K_no103": 573.77,
+  "flat_VXNx1.03": {
+   "vol": 41.2,
+   "d1": 3.0,
+   "d2": 2.957,
+   "put_delta": -0.00135,
+   "P_below": 0.00155
+  },
+  "flat_VXNx1.03_at_rounded": {
+   "vol": 41.2,
+   "d1": 3.026,
+   "d2": 2.983,
+   "put_delta": -0.00124,
+   "P_below": 0.00143
+  },
+  "skew_backtest(VXNx1.03+0.5414xVXN)": {
+   "vol": 62.86,
+   "d1": 1.985,
+   "d2": 1.919,
+   "put_delta": -0.02356,
+   "P_below": 0.02747
+  },
+  "real_fill_ratio_1.376xVXN": {
+   "vol": 55.04,
+   "d1": 2.258,
+   "d2": 2.201,
+   "put_delta": -0.01196,
+   "P_below": 0.01388
+  },
+  "z_in_own_IV_backtest_skew": 1.95,
+  "z_in_own_IV_realfill": 2.23,
+  "call_1.5_exp": 694.09,
+  "call_1.5_linear": 692.05
+ },
+ "Tuesday DTE3 VXN30 S650 3.0": {
+  "K_raw": 597.84,
+  "K_rounded_down": 597,
+  "sigma": 0.02801,
+  "one_sigma_$": 18.21,
+  "K_minus05": 597.37,
+  "diff_$_plus_vs_minus": 0.47,
+  "diff_in_sigma": 0.028,
+  "K_no103": 599.29,
+  "flat_VXNx1.03": {
+   "vol": 30.9,
+   "d1": 3.0,
+   "d2": 2.972,
+   "put_delta": -0.00135,
+   "P_below": 0.00148
+  },
+  "flat_VXNx1.03_at_rounded": {
+   "vol": 30.9,
+   "d1": 3.05,
+   "d2": 3.022,
+   "put_delta": -0.00114,
+   "P_below": 0.00125
+  },
+  "skew_backtest(VXNx1.03+0.5414xVXN)": {
+   "vol": 47.14,
+   "d1": 1.979,
+   "d2": 1.936,
+   "put_delta": -0.02393,
+   "P_below": 0.02644
+  },
+  "real_fill_ratio_1.376xVXN": {
+   "vol": 41.28,
+   "d1": 2.254,
+   "d2": 2.216,
+   "put_delta": -0.0121,
+   "P_below": 0.01333
+  },
+  "z_in_own_IV_backtest_skew": 1.96,
+  "z_in_own_IV_realfill": 2.24,
+  "call_1.5_exp": 678.16,
+  "call_1.5_linear": 677.31
+ }
+}
