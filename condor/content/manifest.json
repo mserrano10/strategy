@@ -438,27 +438,31 @@
         "size-gap"
       ],
       "retest": null,
-      "cardValue": "105 puts. 102 with a 20-contract call sale filled. 104 with a 10-contract call sale filled.",
+      "cardValue": "105. 102 or 104 only if that call sale has already filled.",
       "thresholds": [
         {
           "label": "No call sale",
           "value": "105 put contracts"
         },
         {
-          "label": "20-contract call sale filled",
+          "label": "20-contract call sale already filled",
           "value": "102 put contracts"
         },
         {
-          "label": "10-contract call sale filled",
+          "label": "10-contract call sale already filled",
           "value": "104 put contracts"
+        },
+        {
+          "label": "Call sale fills after the put",
+          "value": "Put stays 105. Sale still goes ahead."
         },
         {
           "label": "Combined cap",
           "value": "17.5% of the account"
         }
       ],
-      "why": "105 put contracts, or 102 when a 20-contract call sale has filled, or 104 when a 10-contract call sale has filled.",
-      "caveatLine": "The Monday card cannot know if a call sale will fill later. If the put goes in at 105 and a call sale fills afterwards, the week is about 17.8%. The order of operations is still open.",
+      "why": "The put is 105 unless a call sale has already filled when the put is placed. Then it is 102, or 104 if that sale is 10 contracts.",
+      "caveatLine": "A later call sale still goes ahead: 17.77% of the account at 20 contracts, 17.51% at 10.",
       "retestNote": "L1 passed under the post-hoc survival check. L2 and L4 are unscored until a limit for a bad stretch is written."
     },
     "cap": {
@@ -486,7 +490,7 @@
           "value": "17.35%"
         }
       ],
-      "why": "The put wing and the call-sale stop together stay within 17.5% of the account. The put size gives way.",
+      "why": "Put wing plus the call-sale stop stay within 17.5%, unless the sale fills after the put is already in.",
       "cardValue": "17.5% of the account, put wing plus the call-sale stop",
       "retestNote": "Same survival check as the size rule. Post-hoc design, disclosed."
     },
@@ -523,7 +527,7 @@
         },
         {
           "label": "Worst combined loss",
-          "value": "About 17.8% of the account"
+          "value": "17.28% if the sale filled first; 17.77% if it fills after"
         }
       ],
       "why": "Cash covers one full put wing, 17.26% of the account after credit. Do not sell SPY to refill it.",

@@ -6,7 +6,7 @@ Read this next to the size rules. The percentages are shares of the account at t
 | --- | --- | --- | --- |
 | Normal bad week, a $1.50 stop | About 2.7% at the backtest fill. About 3.5% at a flat $2.10 fill. | — | Backtest, 2010–2026. |
 | Worst week | 4.8% (6 December 2018, a gap through the stop). | 13.1% (20 March 2020). The put spread was skipped that week. | Overlay: backtest. Account: actual. |
-| Worst combined week | About 17.8%. A call-sale stop, then a full put wing. | — | Model arithmetic. |
+| Worst combined week | 17.28% or 17.35% if the call sale filled first (102 or 104 puts). 17.77% or 17.51% if it fills after the put is in at 105. | — | Model arithmetic. The late case was accepted. |
 | Stress week, never observed 2000–2026 | One full wing, 17.2%. | About 29% to 32%. | Model estimate, unverified. The account range is the source's own figure. |
 | Worst 12 months | +2.1%. −16.1% if the resting stop fails. | −15.3%, against SPY total return of −18.6%. | Overlay: backtest 2010–25, model credit. Account: an older overlay from 2018, cash in T-bills, not the current rules. |
 | Worst drawdown, 2000–09 | The risk summary states −8% to −13%, with no full wings. The later stand-in check, put side alone with the stop, states −5% to −8%. | — | Rough stress test. QQQ weekly options began in June 2010. Both ranges are in the source. They are not the same run. |
