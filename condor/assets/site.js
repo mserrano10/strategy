@@ -801,7 +801,7 @@
           continue;
         }
         const note = meta.caveatLine
-          ? `<aside class="caveat"><span class="caveat-label">Caveat</span>${esc(meta.caveatLine)}</aside>`
+          ? `<p class="caveat-line">${esc(meta.caveatLine)}</p>`
           : "";
         chunks.push(`
           <section class="rcard" id="${block.id}">

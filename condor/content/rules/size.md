@@ -2,17 +2,19 @@ Size is the control. The other knobs do not scale the loss down. Limits that dep
 
 <!-- rule:size -->
 
-The written size is 105 put contracts when no call sale is open. The 17.5% cap covers the put wing and the call-sale stop together, and the put size gives way.
+The put is 105 contracts unless a call sale has already filled when the put is placed. If a 20-contract call sale has filled, the put is 102. If a 10-contract call sale has filled, the put is 104. The cap is the put wing plus that call-sale stop, 17.5% of the account.
 
-The card prints the smallest of 105, the loss cap in put contracts, and cash on hand ÷ $1,000, each rounded down. The loss cap is (account value at the 15:30 open × 17.5% − the call-sale stop) ÷ $1,000. The call-sale stop is about 0.5% of the account at 20 contracts and about 0.3% at 10, and zero when no call sale is on.
+The card number is the smallest of 105, that loss cap, and cash on hand ÷ $1,000, each rounded down. The call-sale stop counts in the cap only when that sale has already filled. It is about 0.5% of the account at 20 contracts and about 0.3% at 10.
 
-At the account this rule was scaled to, that is 105 put contracts with no call sale, 102 when a 20-contract call sale has filled, and 104 when a 10-contract call sale has filled. After credit those three cases are 17.26%, 17.28% and 17.35%. Gross they are 17.36% to 17.45%. Percentages in this rulebook are after credit unless marked gross.
+When the sale filled first, the combined loss after credit is 17.26% at 105 with no sale, 17.28% at 102, and 17.35% at 104. Gross, those are 17.36% to 17.45%.
 
 Never send more than the card. More than the card is a rule break, reported the same day. The sleep test can only lower the size. One order for the whole size. Do not split it.
 
-With no call sale, 105 contracts is the largest size that fits the cap (17.36% gross, 17.26% after credit). The card falls below 105 if the account falls below the level where one wing is 17.5%. If the put is sent at 105 and a call sale fills afterwards, the combined case is about 17.8%, which is above the cap. That timing gap is the open caveat on the card.
+With no call sale, 105 is the largest size inside the cap (17.36% gross, 17.26% after credit). The card falls below 105 if one wing would be more than 17.5% of the account.
 
-The worst combined case is a call-sale stop earlier in the week followed by a full put wing: about 17.8% of the account, above the 17.5% cap. Going bigger scales that case up. At 121 contracts a full wing is 19.9%. 121 is not a starting size. Do not scale to 200 contracts on this evidence: a typical stop would be about 5% of the account.
+If the call sale fills after the put is already in at 105, the sale still goes ahead at its normal size. That week can be 17.77% of the account with a 20-contract sale (17.87% gross) or 17.51% with a 10-contract sale (17.61% gross). Both are over the cap. That exception was accepted on 11 December 2026. The rule does not fix which order the two orders are sent. The put is sized at the moment it is placed.
+
+At 121 contracts a full wing is 19.9%. 121 is not a starting size. Do not scale to 200 contracts on this evidence: a typical stop would be about 5% of the account.
 
 For reference, a full wing after credit is 9.9% at 60 contracts, 15.0% at 91, 17.2% at 105 and 19.9% at 121.
 
@@ -38,14 +40,14 @@ The sleep test can only lower the card size. It cannot raise it.
 
 The reserve is one full put wing: 17.2% of the account after credit, 17.4% gross, at 105 contracts.
 
-The call sale's full wing at 20 contracts is about 3.3% of the account. The broker margins only the larger wing when a put spread and a call spread are open together, so the put-wing reserve covers both sides. That margin treatment is confirmed. The worst realised combined loss, a call-sale stop earlier in the week and then a full put wing, is about 17.8% of the account. That is a loss figure, not a margin requirement.
+The call sale's full wing at 20 contracts is about 3.3% of the account. The broker margins only the larger wing when a put spread and a call spread are open together, so the put-wing reserve covers both sides. That margin treatment is confirmed. If the call sale filled before the put was sized, the combined loss is 17.28% at 102 puts with a 20-contract sale, or 17.35% at 104 puts with a 10-contract sale. If the sale fills after the put is in at 105, it is 17.77% at 20 call contracts. That is a loss figure, not a margin requirement.
 
 In a V-shaped week both stops can hit: a normal put stop (about 2.7%) plus a call-sale stop is about 3.2% of the account. With the put stop at a flat $2.10 central fill the same pair is about 4.0%, just under the 4.1% weekly pause. These two combined shares were not printed as percentages in the source. They are the source's dollar estimates divided by the account it used.
 
 A call buy can lose at most the debit that was paid for it.
 
 :::caveat
-The broker-margin point is a loss figure of about 17.8%, not a statement that the margin requirement exceeds one wing. The reserve is still one put wing.
+Those combined figures are losses, not a margin requirement. The broker margins only the larger wing, so the reserve is still one put wing.
 :::
 
 <!-- rule:split -->
