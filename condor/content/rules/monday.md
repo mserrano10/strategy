@@ -70,7 +70,7 @@ Shortcut, same formula, for the days this book actually has. Pick the row by DTE
 | 3 | Tuesday in a normal week, or Monday in a Thursday-expiry week | 0.0009338 | 2.80% |
 | 2 | Tuesday in a Thursday-expiry week | 0.0007624 | 2.29% |
 
-The constants are rounded to 7 places. DTE 4 is exactly 0.00107825. The rounding moves a strike by less than $0.01.
+The constants are rounded to 7 places. DTE 4 is exactly 0.00107825. That rounding moves the unrounded strike by less than $0.01. After whole-dollar rounding the strike can differ by $1 about once in 250 Mondays. If the calculator is on a boundary, use the exact constant.
 
 The +0.5σ² term is what makes this the strike where the Black–Scholes put delta is about 0.0013 at 3σ, with rates and dividends at zero. The model's chance of finishing below it is a little higher, about 0.15%. Leaving the term out moves the strike about $0.30 lower at VXN 20 and about $1 lower at VXN 40, which is further from the price, not closer.
 
@@ -101,7 +101,7 @@ A partial fill at the cutoff is not a miss. Cancel the rest the same minute, pla
 The same cutoff applies to the put spread, the call buy and the call sale.
 
 :::caveat
-The cutoff is 1.5 hours after the 15:30 open. The strike is fixed from that open and the 15:45 VXN and is not recomputed, so a fill late in the window can sit closer than 3.00σ to the live price. Backtests enter at the open. The rule "no order if QQQ's last price is more than 1.0% below the open" is up for testing: the 1.0% line is not a backtested level. The pre-registered test uses daily bars (weeks where QQQ closed Monday more than 1.0% below its open) and runs at the 15 May 2027 review.
+The cutoff is 1.5 hours after the 15:30 open. The strike is fixed from that open and the 15:45 VXN and is not recomputed, so a fill late in the window can sit closer than 3.00σ to the live price. Backtests enter at the open. The 1.0% line is up for testing and has not been run. The written test uses QQQ's price at 11:00 ET, which is the cutoff, not Monday's close. It needs intraday bars. None are on file. If none can be obtained, the test is reported as not runnable without look-ahead, and the line stays untested.
 :::
 
 <!-- rule:calculator -->

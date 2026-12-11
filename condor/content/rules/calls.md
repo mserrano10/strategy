@@ -66,17 +66,17 @@ Until then the skip rules stay as written. The interim ceiling stays at $0.35.
 
 The trial is 20 contracts. Not 50, not 200.
 
-At 200 contracts the model drawdown since 2010 breaks the survival rule. The path-risk test already run at 20 contracts is the evidence. The size itself is re-run at 10, 20, 40 and 60 contracts once about 30 Mondays of call-buy prices are logged.
+The survival line is 6% of the account for the worst drawdown and for the worst 156-week loss, at a $0.35 debit and at the highest logged ask. It was raised from 3.5% after that line failed: the structural worst is 5.55%, and the bootstrap estimate is 5.93% to 6.05%. The 6% line was not chosen by a test. On the 20,000-path run the worst drawdown estimate is 5.9% and the worst 156-week loss is 5.6%. Across seeds the drawdown estimate is about 6.0% to 6.1%, and six of ten seeds are above 6%. That is on the line, not a pass. There is no room to add contracts. The single-trade loss, the debit, is about 0.12% at 20 lots.
 
-The rulebook's own summary of the 20-contract path, on its own and not mixed with the put book, is about +3.4 points, with a worst drawdown of about 1.7%.
+Do not raise the $0.35 ceiling above about $0.37 without re-scoring. The structural estimate reaches 6% near a $0.38 debit, and fees add about 0.2 points.
 
 <!-- rule:call-sale -->
 
-This is a trial to collect evidence, not an income rule. In a week when the call buy is a skip, sell a 10-wide QQQ call spread 1.8σ above the open of the first trading day.
+This is a trial to collect evidence, not an income rule. Sell a 10-wide call spread at 1.8σ only when the call buy is skipped under its skip list. A price skip is not that list: if the ask is above $0.35, or an order was placed and not filled, there is no call sale that week.
 
 Sell only if all of these hold. Otherwise skip.
 
-- The call buy is a skip this week.
+- The call buy is skipped under its skip list. A price skip, ask above $0.35, or an unfilled order, is not a skip week: no call sale.
 - No two-stop pause is in force.
 - The prior week was not down more than 1%, measured from that week's Monday open to its Friday close. That is not the lottery's Friday-to-Friday window.
 - Opening VXN on the entry day is 20 or higher. Below 20, sit out. There is no fill evidence there.

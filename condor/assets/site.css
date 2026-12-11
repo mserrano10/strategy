@@ -221,7 +221,26 @@ pre.formula { text-align: center; font-family: 'Newsreader', Georgia, serif; fon
 }
 .badge.tested { background: #0F172A; color: #fff; }
 .badge.testing { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
-.badge.default { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+.badge.untested, .badge.default { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+.badge.worst { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+.badge.hint { background: #EFF6FF; color: #1E3A8A; border: 1px solid #BFDBFE; }
+.rcard { border-bottom: 1px solid #E2E8F0; padding: 12px 0 10px; scroll-margin-top: 72px; }
+.rcard .rule-head h3 { margin: 0; font-size: 13pt; text-transform: none; letter-spacing: 0; }
+.rcard .value { margin: 4px 0; font-weight: 700; color: #0F172A; }
+.rcard .why { margin: 0 0 8px; color: #475569; }
+.rcard details summary, .ev-fold summary { cursor: pointer; }
+.rcard details summary { font-size: 8pt; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B; }
+.rcard .caveat { margin-top: 0; }
+.ev-fold { border: 1px solid #E2E8F0; border-radius: 8px; margin: 0 0 10px; background: #fff; scroll-margin-top: 72px; }
+.ev-fold > summary { list-style: none; padding: 12px 14px 4px; }
+.ev-fold > summary::-webkit-details-marker { display: none; }
+.ev-fold .ev-kicker { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.ev-fold h3 { margin: 2px 0 0; font-size: 13pt; }
+.ev-fold .finding { margin: 8px 0 10px; font-size: 12.5pt; }
+.ev-fold .ev-body { padding: 0 14px 8px; }
+h1 { font-size: 22pt; }
+.sheet { padding: 28px 36px 36px; }
+p { margin-bottom: 10px; }
 .badge:hover { filter: brightness(1.05); }
 .retest { display: block; margin-top: 4px; color: #64748B; font-size: 8pt; font-weight: 600; }
 

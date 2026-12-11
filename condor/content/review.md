@@ -7,7 +7,7 @@ The dates below are already in this revision. A rule that is up for testing stay
 | After 26 traded call-sale weeks, or the first loss bigger than about 1.0% of the account | Review the call-sale trial. [L6](/condor/evidence/#l6). |
 | After about 30 logged Mondays, from 23 November 2026 | Decide whether to set a price-based call-buy rule, and replace the interim $0.35 maximum. [L4](/condor/evidence/#l4). The credit model is checked on the same log. [L7](/condor/evidence/#l7). |
 | Once about 30 Mondays of call-buy prices are logged | Re-run the path-risk test at 10, 20, 40 and 60 contracts. [L3](/condor/evidence/#l3). |
-| 15 May 2027 | Review size with live fills, and judge whether the edge is real. Retest the rules decided by default: the Fed-week call-buy skip (a progress check), the VXN +2 threshold, and the $1.50 stop. Run the pre-registered tests of the 1.0% no-order line, the 17.5% loss cap and the pause lines. |
+| 15 May 2027 | Review size with live fills, and judge whether the edge is real. No retest of the Fed-week call-buy skip, the VXN +2 skip or the $1.50 stop: not enough data by then. Those are reviewed only on a named trigger. The 1.0% line needs 11:00 ET bars; if none can be obtained it stays untested. |
 | Every missed Monday | Log it as a miss. No make-up trade. |
 | Ongoing, on paper only | Track "after a prior week up 3% or more". Never trade it. |
 | Only if the lottery is reinstated | Rerun the lottery test with real prices after about 10 real bets. |

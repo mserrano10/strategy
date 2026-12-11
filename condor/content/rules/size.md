@@ -2,17 +2,15 @@ Size is the control. The other knobs do not scale the loss down. Limits that dep
 
 <!-- rule:size -->
 
-The written size is 105 contracts.
+The written size is 105 put contracts when no call sale is open. The 17.5% cap covers the put wing and the call-sale stop together, and the put size gives way.
 
-The Monday card prints the smaller of three numbers:
+The card prints the smallest of 105, the loss cap in put contracts, and cash on hand ÷ $1,000, each rounded down. The loss cap is (account value at the 15:30 open × 17.5% − the call-sale stop) ÷ $1,000. The call-sale stop is about 0.5% of the account at 20 contracts and about 0.3% at 10, and zero when no call sale is on.
 
-- 105, the written size.
-- The loss cap: account value at the 15:30 open × 17.5% ÷ $1,000, rounded down.
-- Cash on hand ÷ $1,000, rounded down.
+At the account this rule was scaled to, that is 105 put contracts with no call sale, 102 when a 20-contract call sale has filled, and 104 when a 10-contract call sale has filled. After credit those three cases are 17.26%, 17.28% and 17.35%. Gross they are 17.36% to 17.45%. Percentages in this rulebook are after credit unless marked gross.
 
 Never send more than the card. More than the card is a rule break, reported the same day. The sleep test can only lower the size. One order for the whole size. Do not split it.
 
-At the written size, 105 contracts is the largest that fits the 17.5% cap (17.4% gross, 17.2% after credit). The card size falls below 105 if the account falls below the level where one wing is 17.5%.
+With no call sale, 105 contracts is the largest size that fits the cap (17.36% gross, 17.26% after credit). The card falls below 105 if the account falls below the level where one wing is 17.5%. If the put is sent at 105 and a call sale fills afterwards, the combined case is about 17.8%, which is above the cap. That timing gap is the open caveat on the card.
 
 The worst combined case is a call-sale stop earlier in the week followed by a full put wing: about 17.8% of the account, above the 17.5% cap. Going bigger scales that case up. At 121 contracts a full wing is 19.9%. 121 is not a starting size. Do not scale to 200 contracts on this evidence: a typical stop would be about 5% of the account.
 

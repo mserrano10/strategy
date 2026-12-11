@@ -5,7 +5,10 @@
   const STATUS = {
     tested: "Decided by test",
     testing: "Up for testing",
-    default: "Decided by default",
+    untested: "Untested",
+    worst: "Kept on worst case",
+    hint: "Tested, not pre-registered",
+    default: "Untested",
   };
   const state = { meta: null, glossary: null, manifest: null, texts: {}, data: {} };
 
@@ -757,47 +760,26 @@
     const md = await text("/content/overview.md");
     const parts = splitMarked(md, "block");
     const byId = Object.fromEntries(parts.blocks.map((b) => [b.id, b.body]));
-    const cardRows = state.manifest.card.map((id) => {
-      const meta = state.manifest.rules[id];
-      return `<tr>
-        <td><a class="rowlink" href="${ROOT}/rules/#${id}">${esc(meta.title)}</a></td>
-        <td>${esc(meta.cardValue)}</td>
-        <td>${badge(meta)}</td>
-      </tr>`;
-    }).join("");
     const sheet = `
       <div class="kicker">${esc(state.meta.sectionLabel)}</div>
       <h1 id="top">${esc(state.meta.title)}</h1>
       <p class="dek">${inline(state.meta.oneLine)}</p>
-      <p class="byline">${esc(state.meta.proposed ? "Proposed " : "")}${esc(state.meta.revision)}, ${esc(state.meta.revisionDate)}. ${esc(state.meta.proposedNote || "")}</p>
+      <p class="byline">${esc(state.meta.revision)}, ${esc(state.meta.revisionDate)}. ${esc(state.meta.inForce || "")}</p>
       <div id="frame">${renderMarkdown(byId.frame || "")}</div>
       <h2 id="rhythm">The week</h2>
       ${renderMarkdown(byId.rhythm || "")}
-      <h2 id="card">Rule card</h2>
-      <p>Every figure below is the value the rule uses. The badge links to the test behind it. The name links to the full rule.</p>
-      <div class="table-wrap"><table class="rule-card">
-        <thead><tr><th>Rule</th><th>Value</th><th>Status</th></tr></thead>
-        <tbody>${cardRows}</tbody>
-      </table></div>
-      <h2 id="expect">What to expect</h2>
-      ${renderMarkdown(byId.expect || "")}
-      <h2 id="next">Where to read next</h2>
       <div class="next-links">
-        <a href="${ROOT}/rules/">The rules</a>
-        <a href="${ROOT}/evidence/">The evidence</a>
+        <a href="${ROOT}/rules/">Every rule</a>
+        <a href="${ROOT}/evidence/">The tests</a>
         <a href="${ROOT}/review/">Review dates</a>
         <a href="${ROOT}/glossary/">Glossary</a>
         <a href="/ic-calculator/">Strike calculator</a>
       </div>`;
     const links = [
-      { id: "frame", label: "The frame" },
-      { id: "what-it-is", label: "What it is", sub: true },
-      { id: "why-it-can-work", label: "Why it can work", sub: true },
-      { id: "what-can-go-wrong", label: "What can go wrong", sub: true },
-      { id: "how-a-rule-is-decided", label: "How a rule is decided", sub: true },
+      { id: "what-it-is", label: "What it is" },
+      { id: "what-can-go-wrong", label: "Main risks" },
+      { id: "how-a-rule-is-decided", label: "How a rule is decided" },
       { id: "rhythm", label: "The week" },
-      { id: "card", label: "Rule card" },
-      { id: "expect", label: "What to expect" },
     ];
     return layout(toc(links), sheet);
   }
@@ -811,7 +793,6 @@
       const parts = splitMarked(md, "rule");
       chunks.push(`<h2 id="sec-${sec.id}">${esc(sec.title)}</h2>`);
       links.push({ id: "sec-" + sec.id, label: sec.title });
-      if (parts.intro) chunks.push(renderMarkdown(parts.intro));
       for (const block of parts.blocks) {
         const meta = state.manifest.rules[block.id];
         state.ruleBodies[block.id] = block.body;
@@ -819,23 +800,42 @@
           chunks.push(`<p class="err">No metadata for rule ${esc(block.id)}</p>`);
           continue;
         }
-        links.push({ id: block.id, label: meta.title, sub: true });
+        const note = meta.caveatLine
+          ? `<aside class="caveat"><span class="caveat-label">Caveat</span>${esc(meta.caveatLine)}</aside>`
+          : "";
         chunks.push(`
-          <section class="rule" id="${block.id}">
+          <section class="rcard" id="${block.id}">
             <div class="rule-head"><h3>${esc(meta.title)}</h3><div>${badge(meta)}</div></div>
-            ${thresholds(meta)}
-            ${evidenceLinks(meta)}
-            ${meta.retestNote ? `<p class="byline">${esc(meta.retestNote)}</p>` : ""}
-            ${renderMarkdown(block.body)}
+            <p class="value">${esc(meta.cardValue || (meta.thresholds && meta.thresholds[0] ? meta.thresholds[0].value : ""))}</p>
+            <p class="why">${esc(meta.why || "")}</p>
+            ${note}
+            <details>
+              <summary>Details</summary>
+              ${thresholds(meta)}
+              ${evidenceLinks(meta)}
+              ${meta.retestNote ? `<p class="byline">${esc(meta.retestNote)}</p>` : ""}
+              ${parts.intro && block === parts.blocks[0] ? renderMarkdown(parts.intro) : ""}
+              ${renderMarkdown(block.body)}
+            </details>
           </section>`);
       }
     }
     const sheet = `
       <div class="kicker">Rules</div>
       <h1 id="top">The rules</h1>
-      <p class="dek">The Monday routine, the skips, the size, the exits, and the call side. A badge says how each rule was decided, and links to the evidence.</p>
+      <p class="dek">One card per rule: the value, why it is there, and how it was decided. Open Details for the steps, the history and the caveats.</p>
       ${chunks.join("")}`;
     return layout(toc(links), sheet);
+  }
+
+  function preregBox(ev) {
+    if (ev.prereg) {
+      return `<div class="prereg"><h4>Pre-registration</h4>
+        <p><strong>${esc(ev.prereg.name)}</strong>, written ${esc(ev.prereg.written)}.</p>
+        ${ev.prereg.sha256 ? `<p>sha256 <code>${esc(ev.prereg.sha256)}</code></p>` : `<p>No sha256 is given for this file.</p>`}
+        <p>${esc(ev.prereg.pass)}</p></div>`;
+    }
+    return `<div class="prereg"><h4>Pre-registration</h4><p>This work predates the hashed December 2026 pre-registrations. No sha256 is given in the sources used here.</p></div>`;
   }
 
   async function renderEvidence(hashId) {
@@ -843,51 +843,32 @@
     for (const ev of state.manifest.evidence) {
       if (!groups.includes(ev.group)) groups.push(ev.group);
     }
-    if (!hashId) {
-      const cards = groups.map((g) => {
-        const items = state.manifest.evidence.filter((e) => e.group === g).map((ev) => `
-          <a class="ev-card" href="#${ev.id}">
-            <div class="top"><span class="solidity">${esc(ev.code)} · ${esc(ev.solidity)}</span></div>
+    const blocks = [];
+    for (const g of groups) {
+      blocks.push(`<h2 id="${slug(g)}">${esc(g)}</h2>`);
+      for (const ev of state.manifest.evidence.filter((e) => e.group === g)) {
+        const body = await text(ev.file);
+        const box = preregBox(ev);
+        let inner = renderMarkdown(body).replace('<div class="chart-slot" data-chart="prereg"></div>', box);
+        if (!inner.includes("prereg")) inner += box;
+        const open = hashId === ev.id ? " open" : "";
+        blocks.push(`<details class="ev-fold" id="${ev.id}"${open}>
+          <summary>
+            <div class="ev-kicker"><span class="solidity">${esc(ev.code)}</span><span class="badge ${esc(ev.label || "untested")}">${esc(STATUS[ev.label] || "")}</span></div>
             <h3>${esc(ev.title)}</h3>
-            <p>${esc(ev.finding[0])}</p>
-          </a>`).join("");
-        return `<h2 id="${slug(g)}">${esc(g)}</h2><div class="evidence-list">${items}</div>`;
-      }).join("");
-      const intro = await text("/content/evidence-intro.md");
-      const sheet = `
-        <div class="kicker">Evidence</div>
-        <h1 id="top">The tests</h1>
-        ${renderMarkdown(intro)}
-        ${cards}`;
-      const links = [{ id: "top", label: "How to read this" }].concat(groups.map((g) => ({ id: slug(g), label: g })));
-      return layout(toc(links), sheet);
+            <div class="finding ${esc(ev.tone)}"><span class="finding-label">${esc(ev.verdict || "Finding")}</span>
+              <p>${esc(ev.finding[0])}</p><p>${esc(ev.finding[1])}</p></div>
+          </summary>
+          <div class="ev-body">${inner}</div>
+        </details>`);
+      }
     }
-    const ev = state.manifest.evidence.find((e) => e.id === hashId);
-    if (!ev) {
-      return layout(toc([]), `<h1>Not found</h1><p>No test with id ${esc(hashId)}. <a href="${ROOT}/evidence/">Back to the tests</a>.</p>`);
-    }
-    const body = await text(ev.file);
-    const prereg = ev.prereg ? `
-      <div class="prereg" id="prereg">
-        <h4>Pre-registration</h4>
-        <p><strong>${esc(ev.prereg.name)}</strong>, written ${esc(ev.prereg.written)}.</p>
-        ${ev.prereg.sha256 ? `<p>sha256 <code>${esc(ev.prereg.sha256)}</code></p>` : `<p>No sha256 is given for this file.</p>`}
-        <p>${esc(ev.prereg.pass)}</p>
-      </div>` : `<div class="prereg" id="prereg"><h4>Pre-registration</h4><p>This work predates the December 2026 pre-registrations. The method is the one the notes describe. No sha256 is given in the sources used here.</p></div>`;
-    const rendered = renderMarkdown(body).replace('<div class="chart-slot" data-chart="prereg"></div>', prereg);
-    const withPrereg = rendered.includes('id="prereg"') ? rendered : rendered + prereg;
     const sheet = `
-      <div class="kicker"><a href="${ROOT}/evidence/">Evidence</a> · ${esc(ev.code)}</div>
-      <h1 id="top">${esc(ev.title)}</h1>
-      <p class="byline">${esc(ev.solidity)}</p>
-      <div class="finding ${esc(ev.tone)}"><span class="finding-label">Finding</span>
-        <p>${esc(ev.finding[0])}</p><p>${esc(ev.finding[1])}</p>
-      </div>
-      ${withPrereg}`;
-    const links = [{ id: "top", label: "Finding" }];
-    const tmp = document.createElement("div");
-    tmp.innerHTML = renderMarkdown(body);
-    tmp.querySelectorAll("h2").forEach((h) => links.push({ id: h.id, label: h.textContent, sub: true }));
+      <div class="kicker">Evidence</div>
+      <h1 id="top">The tests</h1>
+      <p class="dek">Each card is the finding. Open it for the method, the pre-registration, the numbers and the charts.</p>
+      ${blocks.join("")}`;
+    const links = groups.map((g) => ({ id: slug(g), label: g }));
     return layout(toc(links), sheet);
   }
 
@@ -955,7 +936,7 @@
           if (navRow) navRow.classList.toggle("stuck", navRow.getBoundingClientRect().top <= 0);
         }, { passive: true });
       }
-      if (location.hash && page !== "evidence") {
+      if (location.hash) {
         const el = document.getElementById(location.hash.slice(1));
         if (el) el.scrollIntoView();
       }
