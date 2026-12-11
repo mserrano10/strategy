@@ -1,0 +1,1 @@
+Open a card for the method, the pre-registration and the numbers. The two lines on the card are the finding. Hypothetical dollars are the test's own book, usually $100,000 or 60 contracts. Shares of the account are used where the source was describing the written size.
