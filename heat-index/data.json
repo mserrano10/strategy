@@ -74,8 +74,8 @@
     "stale": false
   },
   "ms": {
-    "value": 2.0897,
-    "as_of": "2026-12-11",
+    "value": 2.0387,
+    "as_of": "2026-12-15",
     "source": "msindex.net",
     "cadence": "daily",
     "method": "msindex",
@@ -92,14 +92,14 @@
     "stale": false
   },
   "ms_raw": {
-    "value": 2.0897,
-    "as_of": "2026-12-11",
+    "value": 2.0387,
+    "as_of": "2026-12-15",
     "source": "msindex.net",
     "cadence": "daily",
     "stale": false
   },
   "status": {
-    "generated_at": "2026-12-15T13:34:33-05:00",
+    "generated_at": "2026-12-16T06:09:25-05:00",
     "ok": true,
     "issues": [],
     "notes": [
