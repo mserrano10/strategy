@@ -1,0 +1,38 @@
+name: Monthly ROIC screen
+
+on:
+  schedule:
+    # 13:00 UTC on the 1st. Filings move slowly; prices and the $2 billion
+    # cutoff are what the monthly run is there to refresh.
+    - cron: '0 13 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Test screen helpers
+        run: python -m unittest roic_screen.test_screen
+
+      - name: Refresh the screen
+        run: python -m roic_screen
+
+      - name: Commit and push the screen
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add roic-screen/data.json
+          git diff-index --quiet HEAD || git commit -m "auto: monthly ROIC screen refresh"
+          git push
