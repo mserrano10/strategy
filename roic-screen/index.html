@@ -1,138 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>ROIC screen — Atlas Wealth</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><line x1='4' y1='32' x2='36' y2='32' stroke='%230F172A' stroke-width='3' stroke-linecap='round'/><path d='M20 6L32 32H8L20 6Z' stroke='%230F172A' stroke-width='3' stroke-linejoin='round' fill='none'/><circle cx='20' cy='22' r='3' fill='%230F172A'/></svg>">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: #FAF9F6;
-            color: #334155;
-            padding: 48px 24px 64px;
-            line-height: 1.6;
-            font-size: 10.5pt;
-        }
-        .container {
-            max-width: 1180px;
-            margin: 0 auto;
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 48px 44px 40px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-        }
-        .brand-header, .nav-header { display: flex; justify-content: space-between; align-items: center; }
-        .brand-header { margin-bottom: 18px; }
-        .brand-logo, .brand-logo:visited, .brand-logo:hover, .brand-logo:active {
-            display: flex; align-items: center; gap: 16px; text-decoration: none !important; color: #0F172A;
-        }
-        .brand-mark { width: 36px; height: 36px; }
-        .brand-name { font-size: 14pt; letter-spacing: 3.5px; text-transform: uppercase; white-space: nowrap; }
-        .brand-name-atlas { font-weight: 800; }
-        .brand-name-wealth { font-weight: 300; opacity: 0.65; }
-        .brand-slash { font-weight: 700; display: inline-block; transform: scaleY(0.88) translateY(-1px); margin: 0 -1px; }
-        .desk-badge {
-            font-family: ui-monospace, SFMono-Regular, monospace;
-            font-size: 8pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
-            color: #0F172A; background: #FAF9F6; border: 1px solid #CBD5E1; padding: 4px 10px; border-radius: 4px;
-        }
-        .nav-header { margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px dashed #E2E8F0; }
-        .back-link { color: #0F172A; text-decoration: none; font-size: 9pt; font-weight: 600; }
-        .back-link:hover { opacity: 0.6; }
-        h1 { font-size: 24pt; font-weight: 800; color: #0F172A; letter-spacing: -0.5px; margin-bottom: 6px; }
-        .thesis { font-size: 12pt; font-weight: 600; color: #0F172A; margin-bottom: 8px; }
-        .lede { color: #475569; font-size: 10pt; max-width: 760px; }
-        .asof { margin-top: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8.5pt; color: #0F172A; }
-        h2 {
-            font-size: 11pt; font-weight: 800; color: #0F172A; text-transform: uppercase; letter-spacing: 1px;
-            border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; margin: 32px 0 14px;
-        }
-        .rules { display: grid; grid-template-columns: 220px 1fr; gap: 8px 20px; font-size: 9.5pt; }
-        .rules dt { font-weight: 700; color: #0F172A; }
-        .rules dd { color: #334155; }
-        .build p, .note { font-size: 9.5pt; color: #334155; margin-bottom: 10px; }
-        .build strong { color: #0F172A; }
-        .quality { font-size: 9pt; color: #475569; margin-top: 8px; }
-        .filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 12px; }
-        .filters input[type="search"] {
-            flex: 1 1 220px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 6px;
-            padding: 8px 12px; font: inherit; font-size: 9.5pt; color: #0F172A;
-        }
-        .filters input:focus { outline: none; border-color: #0F172A; box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.1); }
-        .filters label { font-size: 8.5pt; color: #0F172A; display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
-        .count-line { font-size: 8.5pt; color: #64748B; margin-bottom: 8px; }
-        .table-wrap { overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 8px; }
-        table { width: 100%; border-collapse: collapse; font-size: 8.5pt; min-width: 980px; }
-        th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid #E2E8F0; white-space: nowrap; }
-        th { background: #0F172A; color: #FFFFFF; font-weight: 600; position: sticky; top: 0; z-index: 1; }
-        th button {
-            background: none; border: 0; color: inherit; font: inherit; font-weight: 600; letter-spacing: 0.4px;
-            text-transform: uppercase; cursor: pointer; padding: 0;
-        }
-        th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align: left; }
-        tr:nth-child(even) td { background: #FAF9F6; }
-        td a { color: #0F172A; font-weight: 700; text-decoration: none; }
-        td a:hover { text-decoration: underline; }
-        .name { font-weight: 600; color: #0F172A; }
-        .sector { color: #64748B; font-size: 8pt; }
-        .pills { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
-        .pill {
-            font-family: ui-monospace, SFMono-Regular, monospace; font-size: 7pt; font-weight: 700;
-            letter-spacing: 0.3px; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; border: 1px solid;
-        }
-        .pill.cheap { background: #F0FDF4; color: #166534; border-color: #BBF7D0; }
-        .pill.fcf { background: #F8FAFC; color: #0F172A; border-color: #CBD5E1; }
-        .pill.capital { background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
-        .pill.rd { background: #EFF6FF; color: #1E3A8A; border-color: #BFDBFE; }
-        .pill.fin { background: #F8FAFC; color: #475569; border-color: #E2E8F0; }
-        .pill.once { background: #FEF2F2; color: #991B1B; border-color: #FCA5A5; }
-        details { margin-top: 22px; font-size: 9pt; }
-        summary { cursor: pointer; font-weight: 700; color: #0F172A; }
-        .gap-list { margin: 8px 0 0 18px; color: #475569; }
-        footer {
-            border-top: 1px solid #E2E8F0; margin-top: 36px; padding-top: 18px;
-            display: flex; justify-content: space-between; font-size: 8.5pt; color: #475569;
-        }
-        footer a { color: #0F172A; font-weight: 600; text-decoration: none; }
-        .err { color: #991B1B; font-weight: 600; }
-        @media (max-width: 800px) {
-            body { padding: 24px 12px 40px; }
-            .container { padding: 28px 16px; }
-            .brand-header, .nav-header, footer { flex-direction: column; align-items: flex-start; gap: 10px; }
-            .rules { grid-template-columns: 1fr; }
-            h1 { font-size: 20pt; }
-        }
-    </style>
+    <title>ROIC Screener — Atlas Wealth</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><line x1='4' y1='32' x2='36' y2='32' stroke='%2394A3B8' stroke-width='3' stroke-linecap='round'/><path d='M20 6L32 32H8L20 6Z' stroke='%2394A3B8' stroke-width='3' stroke-linejoin='round' fill='none'/><circle cx='20' cy='22' r='3' fill='%233EE0A2'/></svg>">
+    <link rel="stylesheet" href="assets/app.css">
+    <script>
+        try {
+            const saved = localStorage.getItem("roic-theme");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+        } catch (e) {}
+    </script>
 </head>
 <body>
-<div class="container">
-    <div class="brand-header">
-        <a href="https://strategy.atlaswealth.cc" class="brand-logo">
-            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <line x1="4" y1="32" x2="36" y2="32" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M20 6L32 32H8L20 6Z" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
-                <circle cx="20" cy="22" r="2.5" fill="#0F172A"/>
-            </svg>
-            <span class="brand-name"><span class="brand-name-atlas">ATLAS</span><span class="brand-name-wealth">WEA<span class="brand-slash">\</span>TH</span></span>
-        </a>
-        <div class="desk-badge">Screen</div>
+<header class="topbar">
+    <a class="brand" href="https://strategy.atlaswealth.cc">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <line x1="4" y1="32" x2="36" y2="32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 6L32 32H8L20 6Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="20" cy="22" r="2.5" fill="#3EE0A2"/>
+        </svg>
+        <span class="brand-copy">
+            <span class="brand-kicker">ATLAS</span>
+            <span class="brand-title">ROIC Screener</span>
+        </span>
+    </a>
+    <div class="top-meta">
+        <span class="pill-live"><span class="dot"></span><span id="asof">Loading</span></span>
+        <span class="universe-badge" id="universe">—</span>
     </div>
-    <div class="nav-header">
-        <a href="https://strategy.atlaswealth.cc" class="back-link">← Return to Strategy Portal</a>
+    <div class="top-actions">
+        <a class="portal-link" href="https://strategy.atlaswealth.cc">Portal</a>
+        <button class="ghost" id="open-rules" type="button">Rules &amp; methodology</button>
+        <button class="ghost" id="theme" type="button">Light</button>
+    </div>
+</header>
+
+<main class="app">
+    <section class="kpis" id="kpis" aria-label="Screen summary"></section>
+
+    <section class="panel" id="chart-panel">
+        <div class="panel-head">
+            <div>
+                <h2>Quality vs valuation</h2>
+                <p>ROIC on a log scale, so a 700% name does not flatten the cluster. Dot size is market cap. The dashed line is P/E 15.</p>
+            </div>
+            <button class="ghost" id="chart-toggle" type="button">Hide chart</button>
+        </div>
+        <div class="chart-body" id="chart-body">
+            <svg id="plot" viewBox="0 0 860 320" role="img" aria-label="Scatter plot of ROIC versus P/E"></svg>
+            <div class="legend" id="legend"></div>
+        </div>
+    </section>
+
+    <div class="toolbar">
+        <div class="search-row">
+            <label class="search">
+                <span aria-hidden="true">⌕</span>
+                <input id="q" type="search" placeholder="Ticker, name, or sector" aria-label="Search the screen" autocomplete="off">
+                <kbd>/</kbd>
+            </label>
+            <button class="ghost" id="export" type="button">Export CSV</button>
+        </div>
+        <div class="chip-row" id="chips" role="toolbar" aria-label="Filters"></div>
+        <div class="switch-row">
+            <label class="switch"><input type="checkbox" id="hide-fin"> Hide financials</label>
+            <label class="switch"><input type="checkbox" id="hide-once"> Hide one-offs</label>
+            <select class="ctrl" id="sector" aria-label="Sector"><option value="">All sectors</option></select>
+            <select class="ctrl" id="cap" aria-label="Market cap">
+                <option value="0">All caps</option>
+                <option value="10000000000">$10B+</option>
+                <option value="50000000000">$50B+</option>
+                <option value="100000000000">$100B+</option>
+            </select>
+            <select class="ctrl" id="maxpe" aria-label="Maximum P/E">
+                <option value="40">P/E ≤ 40</option>
+                <option value="25">P/E ≤ 25</option>
+                <option value="15">P/E ≤ 15</option>
+            </select>
+            <span class="showing" id="showing"></span>
+        </div>
     </div>
 
-    <h1>ROIC screen</h1>
-    <p class="thesis">Elite returners on capital at an OK price.</p>
-    <p class="lede">Stage 1 is this coarse number screen. It keeps the very-high-ROIC names. A gimmicked figure still has to clear a high bar, so the exact height matters less than clearing it. Stage 2 is the dossier on each survivor: the business, the moat, the brand, management, and whether the accounting is real.</p>
-    <p class="asof" id="asof">Loading the latest screen…</p>
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th class="left"></th>
+                    <th class="left"><button type="button" data-key="ticker">Company</button></th>
+                    <th><button type="button" data-key="market_cap">Mkt cap</button></th>
+                    <th><button type="button" data-key="roic">ROIC</button></th>
+                    <th><button type="button" data-key="roic_median">5y median</button></th>
+                    <th><button type="button" data-key="pe">P/E</button></th>
+                    <th><button type="button" data-key="pfcf">P/FCF</button></th>
+                    <th class="left">Flags</th>
+                </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+        </table>
+    </div>
+</main>
 
-    <h2>Rules</h2>
-    <dl class="rules">
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+        <div>
+            <h2 id="drawer-title">Rules</h2>
+            <p id="drawer-sub"></p>
+        </div>
+        <button class="icon-btn" id="drawer-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+</aside>
+<div class="tip" id="tip" hidden></div>
+
+<template id="rules-tpl">
+    <p><strong>Elite returners on capital at an OK price.</strong> Stage 1 is this coarse number screen. It keeps the very-high-ROIC names. A gimmicked figure still has to clear a high bar, so the exact height matters less than clearing it. Stage 2 is the dossier on each survivor: the business, the moat, the brand, management, and whether the accounting is real.</p>
+    <h3>Rules</h3>
+    <dl class="rule-grid">
         <dt>Universe</dt>
         <dd>US-listed common stock on the NYSE, Nasdaq, NYSE American, Cboe, or TXSE, market cap at least $2 billion. One share class per company, the larger one. OTC quotations are left out.</dd>
         <dt>ROIC</dt>
@@ -152,199 +139,492 @@
         <dt>Possible one-off</dt>
         <dd>Flagged when P/E is above 0 and below 8. A very low multiple can be a one-time earnings spike. The dossier is where that gets checked.</dd>
     </dl>
+    <h3>How the numbers are built</h3>
+    <p><strong>EBIT</strong> is us-gaap OperatingIncomeLoss for the fiscal year (about one year, 280 to 380 days). If that tag is missing, the screen uses the single “before interest and tax” tag when the company filed it. Otherwise it uses pretax income plus interest expense. Interest is the interest-expense tag, or nonoperating interest expense when that is the line the company uses. Pretax is the combined line, or domestic plus foreign when the company only reports the split. If interest is not tagged, pretax income stands in for EBIT. Financials, and any filing that reports interest as an operating cost, do not get that add-back. They stay off the list unless they report operating income itself.</p>
+    <p><strong>Invested capital</strong> at a balance-sheet date is equity, plus interest-bearing debt, plus finance-lease liabilities, plus operating-lease liabilities, minus cash and current marketable securities. The average is the fiscal-year start and the fiscal-year end. The start is the comparative column on the same 10-K, the instant dated just before the year opens.</p>
+    <p>Equity prefers the total that includes the noncontrolling interest, then stockholders’ equity, then common equity. A partnership that files partners’ capital instead of stockholders’ equity uses that line. Debt prefers the combined long- and short-term debt tag when the filing has one, so the parts are not added again. Otherwise it is DebtAndCapitalLeaseObligations, which already includes capital leases. Otherwise it is current debt plus noncurrent debt: DebtCurrent when that rollup is present, else the current portion of long-term debt, short-term borrowings, commercial paper, and current notes, without counting two tags that repeat the same balance. Noncurrent debt is the noncurrent tag, or long-term debt minus the current portion. Finance leases are added unless debt came from the capital-lease total. Operating leases are always added. They are the leased capital on the balance sheet, and they are not inside long-term debt. Cash is cash and equivalents (or the restricted-cash total when that is the only cash tag) plus current marketable securities. A missing debt or cash tag counts as zero once equity is there. Missing equity means invested capital could not be built.</p>
+    <p><strong>P/E</strong> is the latest price divided by diluted earnings per share from the 10-K when that 10-K is the newest earnings statement. After a later 10-Q, P/E is market cap divided by trailing four-quarter net income. Trailing dollars are the year-to-date figure, plus the prior fiscal year, minus the prior year-to-date for the same quarter. If diluted EPS is missing, or it disagrees with market cap / net income by more than 3× (a dual-class stock can quote one class’s price against the other class’s EPS), P/E is market cap / net income.</p>
+    <p><strong>Free cash flow</strong> is cash from operations minus purchases of property and equipment. If that payments tag is missing, purchases of productive assets are used. P/FCF is market cap divided by that free cash flow, on the same trailing window as earnings.</p>
+    <p><strong>Five-year median ROIC</strong> is the median of the annual figures that can be built for the latest year and up to four years before it. It is shown. It is not a pass rule. Revenue for the R&amp;D flag prefers the contract-revenue tag, then revenues, then net sales. Filings are SEC EDGAR company facts. Prices and market cap are Yahoo Finance, in dollars. The file is refreshed monthly.</p>
+    <h3>Data gaps</h3>
+    <div id="gap-slot"></div>
+</template>
 
-    <h2>How the numbers are built</h2>
-    <div class="build">
-        <p><strong>EBIT</strong> is us-gaap OperatingIncomeLoss for the fiscal year (about one year, 280 to 380 days). If that tag is missing, the screen uses the single “before interest and tax” tag when the company filed it. Otherwise it uses pretax income plus interest expense. Interest is the interest-expense tag, or nonoperating interest expense when that is the line the company uses. Pretax is the combined line, or domestic plus foreign when the company only reports the split. If interest is not tagged, pretax income stands in for EBIT. Financials, and any filing that reports interest as an operating cost, do not get that add-back. They stay off the list unless they report operating income itself.</p>
-        <p><strong>Invested capital</strong> at a balance-sheet date is equity, plus interest-bearing debt, plus finance-lease liabilities, plus operating-lease liabilities, minus cash and current marketable securities. The average is the fiscal-year start and the fiscal-year end. The start is the comparative column on the same 10-K, the instant dated just before the year opens.</p>
-        <p>Equity prefers the total that includes the noncontrolling interest, then stockholders’ equity, then common equity. A partnership that files partners’ capital instead of stockholders’ equity uses that line. Debt prefers the combined long- and short-term debt tag when the filing has one, so the parts are not added again. Otherwise it is DebtAndCapitalLeaseObligations, which already includes capital leases. Otherwise it is current debt plus noncurrent debt: DebtCurrent when that rollup is present, else the current portion of long-term debt, short-term borrowings, commercial paper, and current notes, without counting two tags that repeat the same balance. Noncurrent debt is the noncurrent tag, or long-term debt minus the current portion. Finance leases are added unless debt came from the capital-lease total. Operating leases are always added. They are the leased capital on the balance sheet, and they are not inside long-term debt. Cash is cash and equivalents (or the restricted-cash total when that is the only cash tag) plus current marketable securities. A missing debt or cash tag counts as zero once equity is there. Missing equity means invested capital could not be built.</p>
-        <p><strong>P/E</strong> is the latest price divided by diluted earnings per share from the 10-K when that 10-K is the newest earnings statement. After a later 10-Q, P/E is market cap divided by trailing four-quarter net income. Trailing dollars are the year-to-date figure, plus the prior fiscal year, minus the prior year-to-date for the same quarter. If diluted EPS is missing, or it disagrees with market cap / net income by more than 3× (a dual-class stock can quote one class’s price against the other class’s EPS), P/E is market cap / net income.</p>
-        <p><strong>Free cash flow</strong> is cash from operations minus purchases of property and equipment. If that payments tag is missing, purchases of productive assets are used. P/FCF is market cap divided by that free cash flow, on the same trailing window as earnings.</p>
-        <p><strong>Five-year median ROIC</strong> is the median of the annual figures that can be built for the latest year and up to four years before it. It is shown. It is not a pass rule. Revenue for the R&amp;D flag prefers the contract-revenue tag, then revenues, then net sales. Filings are SEC EDGAR company facts. Prices and market cap are Yahoo Finance, in dollars. The file is refreshed monthly.</p>
-    </div>
-    <p class="quality" id="quality"></p>
-
-    <h2>Names that pass</h2>
-    <div class="filters">
-        <input id="q" type="search" placeholder="Ticker, name, or sector" aria-label="Filter the screen">
-        <label><input type="checkbox" data-flag="pe_under_15"> P/E under 15</label>
-        <label><input type="checkbox" data-flag="pfcf_under_25"> P/FCF under 25</label>
-        <label><input type="checkbox" data-flag="capital"> Negative or tiny capital</label>
-        <label><input type="checkbox" data-flag="high_rd"> R&amp;D ≥ 10%</label>
-        <label><input type="checkbox" data-flag="financial"> Financials</label>
-        <label><input type="checkbox" data-flag="possible_one_off"> Possible one-off</label>
-    </div>
-    <p class="count-line" id="showing"></p>
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th><button type="button" data-key="ticker">Ticker</button></th>
-                    <th><button type="button" data-key="name">Name</button></th>
-                    <th><button type="button" data-key="sector">Sector</button></th>
-                    <th><button type="button" data-key="market_cap">Market cap</button></th>
-                    <th><button type="button" data-key="roic">ROIC</button></th>
-                    <th><button type="button" data-key="roic_median">5-year median</button></th>
-                    <th><button type="button" data-key="pe">P/E</button></th>
-                    <th><button type="button" data-key="pfcf">P/FCF</button></th>
-                    <th>Flags</th>
-                </tr>
-            </thead>
-            <tbody id="rows"></tbody>
-        </table>
-    </div>
-    <details id="gaps">
-        <summary>Data gaps</summary>
-        <div id="gap-body"></div>
-    </details>
-
-    <footer>
-        <div>© Atlas Wealth</div>
-        <div><a href="https://strategy.atlaswealth.cc">← Return to Strategy Portal</a></div>
-    </footer>
-</div>
 <script>
-const FLAG_META = [
-    ["pe_under_15", "P/E under 15", "cheap"],
-    ["pfcf_under_25", "P/FCF under 25", "fcf"],
-    ["negative_capital", "Negative capital", "capital"],
-    ["tiny_capital", "Tiny capital", "capital"],
-    ["high_rd", "R&D ≥ 10%", "rd"],
-    ["financial", "Financial", "fin"],
-    ["possible_one_off", "Possible one-off", "once"],
+const FLAGS = [
+    ["pe_under_15", "P/E < 15", "P/E is above 0 and under 15.", "em"],
+    ["pfcf_under_25", "P/FCF < 25", "Price to free cash flow is above 0 and under 25. A flag, not a second pass rule.", "cy"],
+    ["high_rd", "R&D 10%+", "Research and development is at least 10% of revenue. Expensed research understates ROIC.", "vi"],
+    ["financial", "Financial", "SIC 6000–6799. Kept and tagged.", "sl"],
+    ["possible_one_off", "One-off?", "P/E is above 0 and under 8. A very low multiple can be a one-time earnings spike.", "am"],
+    ["negative_capital", "Neg Cap", "Average invested capital is negative. Often the result of buybacks. The name stays on the list.", "rs"],
+    ["tiny_capital", "Tiny Cap", "Average invested capital is at or below the greater of $10 million and 1% of ending total assets.", "am"],
+];
+const CHIPS = [
+    ["all", "All"],
+    ["star", "Shortlisted ★"],
+    ["pe15", "P/E < 15"],
+    ["fcf", "P/FCF < 25"],
+    ["rd", "R&D ≥ 10%"],
+    ["fin", "Financials"],
+    ["once", "One-off?"],
+    ["cap", "Neg/Tiny Cap"],
 ];
 
-function money(value) {
-    if (value == null || Number.isNaN(value)) return "—";
-    const sign = value < 0 ? "−" : "";
-    const abs = Math.abs(value);
-    const unit = abs >= 1e12 ? [1e12, "T"] : abs >= 1e9 ? [1e9, "B"] : [1e6, "M"];
-    return sign + "$" + (abs / unit[0]).toFixed(abs >= 1e9 ? 1 : 0) + unit[1];
-}
-function pct(value) {
-    if (value == null) return "—";
-    return (value * 100).toFixed(1) + "%";
-}
-function mult(value) {
-    if (value == null) return "—";
-    return value.toFixed(1);
-}
+const state = {
+    data: null,
+    rows: [],
+    chip: "all",
+    sortKey: "roic",
+    sortDir: -1,
+    stars: new Set(),
+    chartOpen: true,
+};
+
 function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[ch]));
 }
-
-let rows = [];
-let sortKey = "roic";
-let sortDir = -1;
-
-function flagOn(row, name) {
-    if (name === "capital") return row.flags.negative_capital || row.flags.tiny_capital;
-    return !!row.flags[name];
+function money(value) {
+    if (value == null || Number.isNaN(Number(value))) return "—";
+    const sign = value < 0 ? "−" : "";
+    const abs = Math.abs(value);
+    const unit = abs >= 1e12 ? [1e12, "T"] : abs >= 1e9 ? [1e9, "B"] : [1e6, "M"];
+    const digits = abs >= 1e9 ? 1 : 0;
+    return sign + "$" + (abs / unit[0]).toFixed(digits) + unit[1];
 }
-
-function visibleRows() {
-    const query = document.getElementById("q").value.trim().toLowerCase();
-    const wanted = [...document.querySelectorAll(".filters input[type=checkbox]:checked")].map((box) => box.dataset.flag);
-    return rows.filter((row) => {
-        if (wanted.some((flag) => !flagOn(row, flag))) return false;
-        if (!query) return true;
-        const hay = (row.ticker + " " + row.name + " " + (row.sector || "")).toLowerCase();
-        return hay.includes(query);
+function pct(value) {
+    if (value == null || Number.isNaN(Number(value))) return "—";
+    const n = value * 100;
+    return (n < 0 ? "−" : "") + Math.abs(n).toFixed(1) + "%";
+}
+function mult(value) {
+    if (value == null || Number.isNaN(Number(value))) return "—";
+    return Number(value).toFixed(1);
+}
+function median(values) {
+    const nums = values.filter((v) => v != null && !Number.isNaN(v)).slice().sort((a, b) => a - b);
+    if (!nums.length) return null;
+    const mid = Math.floor(nums.length / 2);
+    return nums.length % 2 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
+}
+function loadStars() {
+    try { return new Set(JSON.parse(localStorage.getItem("roic-shortlist") || "[]")); }
+    catch (e) { return new Set(); }
+}
+function saveStars() {
+    localStorage.setItem("roic-shortlist", JSON.stringify([...state.stars]));
+}
+function chipMatch(row, chip) {
+    if (chip === "star") return state.stars.has(row.ticker);
+    if (chip === "pe15") return row.flags.pe_under_15;
+    if (chip === "fcf") return row.flags.pfcf_under_25;
+    if (chip === "rd") return row.flags.high_rd;
+    if (chip === "fin") return row.flags.financial;
+    if (chip === "once") return row.flags.possible_one_off;
+    if (chip === "cap") return row.flags.negative_capital || row.flags.tiny_capital;
+    return true;
+}
+function baseFiltered(ignoreChip) {
+    const q = document.getElementById("q").value.trim().toLowerCase();
+    const sector = document.getElementById("sector").value;
+    const minCap = Number(document.getElementById("cap").value);
+    const maxPe = Number(document.getElementById("maxpe").value);
+    const hideFin = document.getElementById("hide-fin").checked;
+    const hideOnce = document.getElementById("hide-once").checked;
+    return state.rows.filter((row) => {
+        if (q && !(row.ticker + " " + row.name + " " + (row.sector || "")).toLowerCase().includes(q)) return false;
+        if (sector && row.sector !== sector) return false;
+        if (row.market_cap < minCap) return false;
+        if (row.pe == null || row.pe > maxPe) return false;
+        if (hideFin && row.flags.financial && state.chip !== "fin") return false;
+        if (hideOnce && row.flags.possible_one_off && state.chip !== "once") return false;
+        if (!ignoreChip && !chipMatch(row, state.chip)) return false;
+        return true;
     });
 }
-
-function pills(row) {
-    return FLAG_META.filter(([key]) => row.flags[key]).map(([, label, kind]) =>
-        `<span class="pill ${kind}">${label}</span>`
-    ).join("");
-}
-
-function draw() {
-    const shown = visibleRows().slice().sort((a, b) => {
-        const av = a[sortKey];
-        const bv = b[sortKey];
+function visibleRows() {
+    const shown = baseFiltered(false);
+    shown.sort((a, b) => {
+        const av = a[state.sortKey];
+        const bv = b[state.sortKey];
         if (av == null && bv == null) return a.ticker.localeCompare(b.ticker);
         if (av == null) return 1;
         if (bv == null) return -1;
-        if (typeof av === "string") return av.localeCompare(bv) * sortDir;
-        return (av - bv) * sortDir;
+        if (typeof av === "string") return av.localeCompare(bv) * state.sortDir;
+        return (av - bv) * state.sortDir;
     });
-    document.getElementById("showing").textContent = shown.length === rows.length
-        ? rows.length + " names"
-        : shown.length + " of " + rows.length + " names";
-    document.querySelectorAll("th button").forEach((button) => {
-        const mark = button.dataset.key === sortKey ? (sortDir < 0 ? " ↓" : " ↑") : "";
-        button.textContent = button.dataset.label + mark;
-    });
-    document.getElementById("rows").innerHTML = shown.map((row) => {
-        const years = row.roic_years < 5 ? ` <span class="sector">${row.roic_years}y</span>` : "";
-        const tip = `FY ${row.fiscal_year_end}. EBIT ${money(row.ebit)} / average capital ${money(row.invested_capital_avg)}. ${row.pe_basis || ""}`;
-        return `<tr>
-            <td><a href="dossier/?t=${encodeURIComponent(row.ticker)}">${esc(row.ticker)}</a></td>
-            <td class="name">${esc(row.name)}</td>
-            <td class="sector">${esc(row.sector || "—")}</td>
-            <td>${money(row.market_cap)}</td>
-            <td title="${esc(tip)}">${pct(row.roic)}</td>
-            <td>${pct(row.roic_median)}${years}</td>
-            <td>${mult(row.pe)}</td>
-            <td>${mult(row.pfcf)}</td>
-            <td><div class="pills">${pills(row) || '<span class="sector">—</span>'}</div></td>
-        </tr>`;
-    }).join("") || `<tr><td colspan="9">No names match these filters.</td></tr>`;
+    return shown;
+}
+function flagHtml(row) {
+    return FLAGS.filter(([key]) => row.flags[key]).map(([, label, tip, kind]) =>
+        `<span class="flag ${kind}" title="${esc(tip)}">${label}</span>`
+    ).join("");
+}
+function roicBar(value) {
+    const width = Math.max(6, Math.min(100, (value / 1.5) * 100));
+    return `<span class="bar" aria-hidden="true"><span style="width:${width}%"></span></span>`;
 }
 
-function exampleList(items) {
-    if (!items || !items.length) return "";
-    return "<ul class=\"gap-list\">" + items.map((item) =>
-        `<li>${esc(item.ticker)} — ${esc(item.name)}${item.roic != null ? ", ROIC " + pct(item.roic) : ""}</li>`
+function renderKpis(shown) {
+    const universe = (state.data.universe || {}).listed_common_at_least_2b || state.rows.length;
+    const share = universe ? (shown.length / universe) * 100 : 0;
+    const pe15 = shown.filter((row) => row.flags.pe_under_15).length;
+    const fcf = shown.filter((row) => row.flags.pfcf_under_25).length;
+    const cards = [
+        ["Passing names", shown.length.toLocaleString(), share.toFixed(1) + "% of the $" + "2B universe", null],
+        ["Median ROIC", pct(median(shown.map((row) => row.roic))), "of the names in view", null],
+        ["Median P/E", mult(median(shown.map((row) => row.pe))), "of the names in view", null],
+        ["P/E < 15", String(pe15), "click to filter", "pe15"],
+        ["P/FCF < 25", String(fcf), "click to filter", "fcf"],
+    ];
+    document.getElementById("kpis").innerHTML = cards.map(([label, value, sub, chip]) => {
+        const on = chip && state.chip === chip ? " on" : "";
+        const tag = chip ? "button" : "div";
+        return `<${tag} class="kpi${on}" ${chip ? `type="button" data-kpi="${chip}"` : ""}>
+            <span class="label">${label}</span>
+            <span class="value num">${esc(value)}</span>
+            <span class="sub">${esc(sub)}</span>
+        </${tag}>`;
+    }).join("");
+}
+function renderChips() {
+    const pool = baseFiltered(true);
+    document.getElementById("chips").innerHTML = CHIPS.map(([id, label]) => {
+        const count = pool.filter((row) => chipMatch(row, id)).length;
+        return `<button type="button" class="chip${state.chip === id ? " on" : ""}" data-chip="${id}">${label}<span class="count">${count}</span></button>`;
+    }).join("");
+}
+function renderTable(shown) {
+    document.getElementById("showing").textContent = shown.length === state.rows.length
+        ? shown.length + " names"
+        : shown.length + " of " + state.rows.length;
+    document.querySelectorAll("thead button").forEach((button) => {
+        const on = button.dataset.key === state.sortKey;
+        button.classList.toggle("on", on);
+        button.textContent = button.dataset.label + (on ? (state.sortDir < 0 ? " ↓" : " ↑") : "");
+    });
+    const body = document.getElementById("rows");
+    if (!shown.length) {
+        body.innerHTML = `<tr><td class="empty" colspan="8">No names match these filters.</td></tr>`;
+        return;
+    }
+    body.innerHTML = shown.map((row) => {
+        const years = row.roic_years < 5 ? ` · ${row.roic_years}y` : "";
+        const peClass = row.flags.possible_one_off ? "warn" : row.flags.pe_under_15 ? "good" : "";
+        return `<tr data-ticker="${esc(row.ticker)}">
+            <td class="star-cell" data-label=""><button class="star${state.stars.has(row.ticker) ? " on" : ""}" type="button" data-star="${esc(row.ticker)}" aria-label="Shortlist ${esc(row.ticker)}">${state.stars.has(row.ticker) ? "★" : "☆"}</button></td>
+            <td class="left company" data-label="">
+                <div class="co">
+                    <span class="ticker">${esc(row.ticker)}</span>
+                    <span class="nm">${esc(row.name)}</span>
+                    <span class="sec">${esc(row.sector || "")}</span>
+                </div>
+            </td>
+            <td data-label="Mkt cap"><span class="num">${money(row.market_cap)}</span></td>
+            <td data-label="ROIC"><div class="metric"><span class="num good">${pct(row.roic)}</span>${roicBar(row.roic)}</div></td>
+            <td data-label="5y median"><span class="num">${pct(row.roic_median)}${years}</span></td>
+            <td data-label="P/E"><span class="num ${peClass}">${mult(row.pe)}</span></td>
+            <td data-label="P/FCF"><span class="num">${mult(row.pfcf)}</span></td>
+            <td class="left" data-label="Flags"><div class="flags">${flagHtml(row) || '<span class="muted">—</span>'}</div></td>
+        </tr>`;
+    }).join("");
+}
+
+function drawPlot(shown) {
+    const svg = document.getElementById("plot");
+    const width = 860, height = 320, left = 52, right = 16, top = 16, bottom = 36;
+    const plotW = width - left - right, plotH = height - top - bottom;
+    const ros = shown.map((row) => row.roic).filter((v) => v > 0);
+    const hi = Math.max(1.6, ...ros, 0.4);
+    const y0 = Math.log(0.4), y1 = Math.log(hi * 1.05);
+    const xOf = (pe) => left + (Math.max(0, Math.min(40, pe)) / 40) * plotW;
+    const yOf = (roic) => top + (1 - (Math.log(Math.max(roic, 0.4)) - y0) / (y1 - y0)) * plotH;
+    const caps = shown.map((row) => row.market_cap);
+    const capLo = Math.min(...caps, 1), capHi = Math.max(...caps, 1);
+    const radius = (cap) => {
+        const t = (Math.sqrt(cap) - Math.sqrt(capLo)) / Math.max(1, Math.sqrt(capHi) - Math.sqrt(capLo));
+        return 3.5 + t * 11;
+    };
+    const color = (row) => {
+        if (row.flags.possible_one_off) return "var(--am)";
+        if (row.flags.negative_capital || row.flags.tiny_capital) return "var(--rs)";
+        if (row.flags.pe_under_15) return "var(--em)";
+        if (row.flags.high_rd) return "var(--vi)";
+        if (row.flags.financial) return "var(--muted)";
+        return "var(--cy)";
+    };
+    const yTicks = [0.4, 0.6, 0.8, 1, 1.5, 2, 3, 5, 8].filter((tick) => tick <= hi * 1.08);
+    let marks = "";
+    yTicks.forEach((tick) => {
+        const y = yOf(tick);
+        marks += `<line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}" stroke="var(--line)" />
+            <text x="${left - 8}" y="${y + 3}" text-anchor="end" fill="var(--faint)" font-size="10" font-family="IBM Plex Mono, monospace">${Math.round(tick * 100)}%</text>`;
+    });
+    [0, 10, 20, 30, 40].forEach((tick) => {
+        const x = xOf(tick);
+        marks += `<text x="${x}" y="${height - 12}" text-anchor="middle" fill="var(--faint)" font-size="10" font-family="IBM Plex Mono, monospace">${tick}</text>`;
+    });
+    const x15 = xOf(15);
+    marks += `<line x1="${x15}" y1="${top}" x2="${x15}" y2="${top + plotH}" stroke="var(--am)" stroke-dasharray="4 4" />`;
+    const dots = shown.map((row) => {
+        const cx = xOf(row.pe), cy = yOf(row.roic);
+        return `<circle cx="${cx}" cy="${cy}" r="${radius(row.market_cap)}" fill="${color(row)}" fill-opacity="0.9" stroke="var(--bg)" stroke-width="1" data-ticker="${esc(row.ticker)}" tabindex="0"><title>${esc(row.ticker)}</title></circle>`;
+    }).join("");
+    svg.innerHTML = `
+        <rect x="${left}" y="${top}" width="${plotW}" height="${plotH}" fill="transparent" stroke="var(--line)"></rect>
+        ${marks}
+        <text x="${left + plotW / 2}" y="${height - 1}" text-anchor="middle" fill="var(--faint)" font-size="10">P/E</text>
+        ${dots}`;
+    document.getElementById("legend").innerHTML = [
+        ["var(--em)", "P/E < 15"],
+        ["var(--cy)", "Passes, richer than 15"],
+        ["var(--vi)", "R&D 10%+"],
+        ["var(--am)", "Possible one-off"],
+        ["var(--rs)", "Neg or tiny capital"],
+        ["var(--muted)", "Financial"],
+    ].map(([color, label]) => `<span><i class="swatch" style="background:${color}"></i>${label}</span>`).join("")
+        + `<span>Larger dot, larger company.</span>`;
+}
+
+function render() {
+    const shown = visibleRows();
+    renderKpis(shown);
+    renderChips();
+    renderTable(shown);
+    if (state.chartOpen) drawPlot(shown);
+}
+
+function openDrawer(title, sub, node) {
+    document.getElementById("drawer-title").textContent = title;
+    document.getElementById("drawer-sub").textContent = sub || "";
+    const body = document.getElementById("drawer-body");
+    body.replaceChildren(node);
+    document.getElementById("drawer").hidden = false;
+    document.getElementById("shade").hidden = false;
+}
+function closeDrawer() {
+    document.getElementById("drawer").hidden = true;
+    document.getElementById("shade").hidden = true;
+}
+function gapList(items) {
+    if (!items || !items.length) return "<p>None in the saved examples.</p>";
+    return "<ul class=\"explain\">" + items.map((item) =>
+        `<li><strong>${esc(item.ticker)}</strong> — ${esc(item.name)}</li>`
     ).join("") + "</ul>";
 }
-
-function show(data) {
-    rows = data.names || [];
-    const counts = data.counts || {};
-    const when = data.refreshed || "unknown";
-    document.getElementById("asof").textContent =
-        `Last refreshed ${when}. Prices as of ${data.price_as_of || when}. ${counts.pass ?? rows.length} names pass.`;
-    const universe = (data.universe || {}).listed_common_at_least_2b;
-    document.getElementById("quality").textContent =
-        `Universe ${universe ?? "—"} US-listed common stocks at or above $2 billion, one share class each. ` +
-        `EBIT could not be built for ${counts.ebit_unbuilt_other ?? 0} other names and ${counts.ebit_unbuilt_financial ?? 0} financial names. ` +
-        `Invested capital could not be built for ${counts.invested_capital_unbuilt ?? 0}. ` +
-        `${counts.pe_unbuilt ?? 0} names were above 40% ROIC but had no P/E. ` +
-        `${counts.roic_above_40_missed_pe ?? 0} were above 40% and missed the P/E rule. ` +
-        `${counts.not_10k_filer ?? 0} had no 10-K, and ${counts.stale_10k ?? 0} had a 10-K older than 18 months.`;
-    const gaps = data.gap_examples || {};
-    document.getElementById("gap-body").innerHTML = `
-        <p class="note">Issuers without a current 10-K are mostly foreign filers. They are counted above and not listed here. The lists are the largest examples.</p>
+function openRules() {
+    const tpl = document.getElementById("rules-tpl").content.cloneNode(true);
+    const counts = state.data.counts || {};
+    const gaps = state.data.gap_examples || {};
+    const universe = (state.data.universe || {}).listed_common_at_least_2b;
+    tpl.querySelector("#gap-slot").innerHTML = `
+        <p>Universe ${universe ?? "—"} US-listed common stocks at or above $2 billion, one share class each.
+        EBIT could not be built for ${counts.ebit_unbuilt_other ?? 0} other names and ${counts.ebit_unbuilt_financial ?? 0} financial names.
+        Invested capital could not be built for ${counts.invested_capital_unbuilt ?? 0}.
+        ${counts.pe_unbuilt ?? 0} names were above 40% ROIC but had no P/E.
+        ${counts.roic_above_40_missed_pe ?? 0} were above 40% and missed the P/E rule.
+        ${counts.not_10k_filer ?? 0} had no 10-K, and ${counts.stale_10k ?? 0} had a 10-K older than 18 months.
+        Issuers without a current 10-K are mostly foreign filers and are not listed name by name.</p>
         <p><strong>EBIT could not be built</strong> (${counts.ebit_unbuilt_other ?? 0} other)</p>
-        ${exampleList(gaps.ebit_unbuilt_other)}
+        ${gapList(gaps.ebit_unbuilt_other)}
         <p><strong>Invested capital could not be built</strong> (${counts.invested_capital_unbuilt ?? 0})</p>
-        ${exampleList(gaps.invested_capital_unbuilt)}
+        ${gapList(gaps.invested_capital_unbuilt)}
         <p><strong>ROIC above 40% but no P/E</strong> (${counts.pe_unbuilt ?? 0})</p>
-        ${exampleList(gaps.pe_unbuilt)}
-    `;
-    draw();
+        ${gapList(gaps.pe_unbuilt)}`;
+    openDrawer("Rules & methodology", "The screen, the thresholds, and how each figure is built.", tpl);
+}
+function capitalLine(row) {
+    return `Invested capital ${money(row.invested_capital_end)} at ${row.fiscal_year_end} (equity ${money(row.equity)} + debt ${money(row.debt)} + finance leases ${money(row.finance_leases)} + operating leases ${money(row.operating_leases)} − cash ${money(row.cash)}). Start ${money(row.invested_capital_start)}. Average ${money(row.invested_capital_avg)}. EBIT ${money(row.ebit)}.`;
+}
+function openPeek(ticker) {
+    const row = state.rows.find((item) => item.ticker === ticker);
+    if (!row) return;
+    const wrap = document.createElement("div");
+    const cik = String(row.cik || "").padStart(10, "0");
+    const edgar = `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}&type=10-K&owner=exclude`;
+    const yahoo = `https://finance.yahoo.com/quote/${encodeURIComponent(row.ticker)}`;
+    wrap.innerHTML = `
+        <div class="peek-metrics">
+            <div><span class="label">Market cap</span><span class="value num">${money(row.market_cap)}</span></div>
+            <div><span class="label">ROIC</span><span class="value num good">${pct(row.roic)}</span></div>
+            <div><span class="label">5y median</span><span class="value num">${pct(row.roic_median)}</span></div>
+            <div><span class="label">P/E</span><span class="value num">${mult(row.pe)}</span></div>
+            <div><span class="label">P/FCF</span><span class="value num">${mult(row.pfcf)}</span></div>
+            <div><span class="label">Price</span><span class="value num">${row.price == null ? "—" : "$" + Number(row.price).toFixed(2)}</span></div>
+        </div>
+        <div class="flags" style="margin:12px 0 0">${flagHtml(row) || ""}</div>
+        <ul class="explain">${FLAGS.filter(([key]) => row.flags[key]).map(([, label, tip]) => `<li><strong>${label}.</strong> ${esc(tip)}</li>`).join("")}</ul>
+        <div class="cap-card"><span class="label">Capital build</span><div style="margin-top:6px">${esc(capitalLine(row))} ${esc(row.pe_basis || "")}. FY ${esc(row.fiscal_year_end)}.</div></div>
+        <div class="links">
+            <a href="${edgar}" target="_blank" rel="noopener">SEC EDGAR</a>
+            <a href="${yahoo}" target="_blank" rel="noopener">Yahoo Finance</a>
+            <a class="primary" href="dossier/?t=${encodeURIComponent(row.ticker)}">Open full dossier →</a>
+        </div>
+        <p id="dossier-status" class="path-note">Checking the dossier file…</p>`;
+    const head = document.createElement("div");
+    head.innerHTML = `<button class="star${state.stars.has(row.ticker) ? " on" : ""}" type="button" data-star="${esc(row.ticker)}" aria-label="Shortlist">${state.stars.has(row.ticker) ? "★ Shortlisted" : "☆ Shortlist"}</button>`;
+    wrap.prepend(head);
+    openDrawer(row.ticker + " — " + row.name, row.sector || "", wrap);
+    fetch("dossiers/" + encodeURIComponent(row.ticker) + ".md").then((response) => {
+        const note = document.getElementById("dossier-status");
+        if (!note) return;
+        note.textContent = response.ok
+            ? "A dossier file is in the repo. Open it to read the notes."
+            : "No dossier file yet. The full page shows the empty template.";
+    }).catch(() => {});
 }
 
-document.querySelectorAll("th button").forEach((button) => {
+function exportCsv() {
+    const shown = visibleRows();
+    const header = ["ticker", "name", "sector", "market_cap", "roic", "roic_median_5y", "pe", "pfcf", "flags"];
+    const lines = [header.join(",")];
+    shown.forEach((row) => {
+        const flags = FLAGS.filter(([key]) => row.flags[key]).map(([, label]) => label).join("|");
+        const cells = [row.ticker, row.name, row.sector || "", row.market_cap, row.roic, row.roic_median, row.pe, row.pfcf ?? "", flags];
+        lines.push(cells.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","));
+    });
+    const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "roic-screen.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
+function placeTip(event, row) {
+    const tip = document.getElementById("tip");
+    tip.hidden = false;
+    tip.innerHTML = `<strong>${esc(row.ticker)}</strong><span>${esc(row.name)}</span><div class="num" style="margin-top:4px">ROIC ${pct(row.roic)} · P/E ${mult(row.pe)} · P/FCF ${mult(row.pfcf)} · ${money(row.market_cap)}</div>`;
+    const x = Math.min(window.innerWidth - 220, event.clientX + 14);
+    const y = Math.min(window.innerHeight - 90, event.clientY + 14);
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+}
+
+function paintTheme() {
+    const light = document.documentElement.dataset.theme === "light";
+    document.getElementById("theme").textContent = light ? "Dark" : "Light";
+}
+paintTheme();
+document.getElementById("theme").addEventListener("click", () => {
+    document.documentElement.dataset.theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    localStorage.setItem("roic-theme", document.documentElement.dataset.theme);
+    paintTheme();
+    render();
+});
+document.getElementById("open-rules").addEventListener("click", openRules);
+document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+document.getElementById("shade").addEventListener("click", closeDrawer);
+document.getElementById("export").addEventListener("click", exportCsv);
+document.getElementById("chart-toggle").addEventListener("click", () => {
+    state.chartOpen = !state.chartOpen;
+    document.getElementById("chart-body").classList.toggle("collapsed", !state.chartOpen);
+    document.getElementById("chart-toggle").textContent = state.chartOpen ? "Hide chart" : "Show chart";
+    if (state.chartOpen) drawPlot(visibleRows());
+});
+["q", "sector", "cap", "maxpe", "hide-fin", "hide-once"].forEach((id) => {
+    document.getElementById(id).addEventListener("input", render);
+    document.getElementById(id).addEventListener("change", render);
+});
+document.getElementById("chips").addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-chip]");
+    if (!chip) return;
+    state.chip = chip.dataset.chip;
+    render();
+});
+document.getElementById("kpis").addEventListener("click", (event) => {
+    const card = event.target.closest("[data-kpi]");
+    if (!card) return;
+    state.chip = state.chip === card.dataset.kpi ? "all" : card.dataset.kpi;
+    render();
+});
+document.getElementById("drawer").addEventListener("click", (event) => {
+    const star = event.target.closest("[data-star]");
+    if (!star) return;
+    const ticker = star.dataset.star;
+    if (state.stars.has(ticker)) state.stars.delete(ticker);
+    else state.stars.add(ticker);
+    saveStars();
+    render();
+    openPeek(ticker);
+});
+document.getElementById("rows").addEventListener("click", (event) => {
+    const star = event.target.closest("[data-star]");
+    if (star) {
+        event.stopPropagation();
+        const ticker = star.dataset.star;
+        if (state.stars.has(ticker)) state.stars.delete(ticker);
+        else state.stars.add(ticker);
+        saveStars();
+        render();
+        return;
+    }
+    const tr = event.target.closest("tr[data-ticker]");
+    if (tr) openPeek(tr.dataset.ticker);
+});
+document.querySelectorAll("thead button").forEach((button) => {
     button.dataset.label = button.textContent;
     button.addEventListener("click", () => {
-        if (sortKey === button.dataset.key) sortDir *= -1;
-        else { sortKey = button.dataset.key; sortDir = button.dataset.key === "ticker" || button.dataset.key === "name" || button.dataset.key === "sector" ? 1 : -1; }
-        draw();
+        if (state.sortKey === button.dataset.key) state.sortDir *= -1;
+        else {
+            state.sortKey = button.dataset.key;
+            state.sortDir = button.dataset.key === "ticker" ? 1 : -1;
+        }
+        render();
     });
 });
-document.getElementById("q").addEventListener("input", draw);
-document.querySelectorAll(".filters input[type=checkbox]").forEach((box) => box.addEventListener("change", draw));
+document.getElementById("plot").addEventListener("mousemove", (event) => {
+    const circle = event.target.closest("circle[data-ticker]");
+    if (!circle) { document.getElementById("tip").hidden = true; return; }
+    const row = state.rows.find((item) => item.ticker === circle.dataset.ticker);
+    if (row) placeTip(event, row);
+});
+document.getElementById("plot").addEventListener("mouseleave", () => { document.getElementById("tip").hidden = true; });
+document.getElementById("plot").addEventListener("click", (event) => {
+    const circle = event.target.closest("circle[data-ticker]");
+    if (circle) openPeek(circle.dataset.ticker);
+});
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeDrawer();
+    if (event.key === "/" && !event.metaKey && !event.ctrlKey && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT" && document.activeElement.tagName !== "TEXTAREA") {
+        event.preventDefault();
+        document.getElementById("q").focus();
+    }
+});
+window.addEventListener("error", (event) => {
+    document.documentElement.dataset.jsError = event.message || "error";
+});
 
 fetch("data.json")
     .then((response) => { if (!response.ok) throw new Error("data.json " + response.status); return response.json(); })
-    .then(show)
+    .then((data) => {
+        state.data = data;
+        state.rows = data.names || [];
+        state.stars = loadStars();
+        const sectors = [...new Set(state.rows.map((row) => row.sector).filter(Boolean))].sort();
+        const select = document.getElementById("sector");
+        sectors.forEach((sector) => {
+            const option = document.createElement("option");
+            option.value = sector;
+            option.textContent = sector;
+            select.appendChild(option);
+        });
+        const when = data.refreshed || "";
+        document.getElementById("asof").textContent = "Updated " + when;
+        const pass = (data.counts || {}).pass ?? state.rows.length;
+        const universe = (data.universe || {}).listed_common_at_least_2b;
+        document.getElementById("universe").innerHTML = `<strong>${pass.toLocaleString()}</strong> / ${(universe || 0).toLocaleString()} pass`;
+        render();
+        const params = new URLSearchParams(location.search);
+        if (params.get("rules") === "1") openRules();
+        if (params.get("peek")) openPeek(params.get("peek").toUpperCase());
+    })
     .catch((error) => {
-        document.getElementById("asof").innerHTML = `<span class="err">The screen did not load. ${esc(error.message)}</span>`;
+        document.getElementById("asof").textContent = "The screen did not load";
+        document.getElementById("rows").innerHTML = `<tr><td class="empty" colspan="8">${esc(error.message)}</td></tr>`;
     });
 </script>
 </body>
