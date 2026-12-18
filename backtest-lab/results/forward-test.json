@@ -3,9 +3,9 @@
   "inception": "2026-10-15",
   "initial_capital": 10000.0,
   "status": "live",
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-17",
   "entry_session": "2026-10-15",
-  "status_detail": "Marked through 2026-12-15. Entry session 2026-10-15. Each book and SPY start at $10,000.",
+  "status_detail": "Marked through 2026-12-17. Entry session 2026-10-15. Each book and SPY start at $10,000.",
   "entry_rule": "For the stock books, entry is the adjusted close on the first completed US cash session on or after 2026-10-15. A same-day bar is not that close until 21:00 UTC, which is after both the 20:00 UTC (EDT) and 21:00 UTC (EST) cash closes. The entry price is written once and is not revised if Yahoo later restates the historical print. Later marks divide that session's adjusted close by the frozen entry. The two-bullet book does not use those ratios. It carries the engine state from the Oct 14, 2026 close and applies the live rules on each forward session. Its chart is rebased so that session equals the starting capital.",
   "ambiguities": [
     "The forward test starts at the Oct 15, 2026 close. A same-day Yahoo bar before 21:00 UTC is an intraday print and is not the entry. Until that close exists, entry prices stay blank and the books have no return.",
@@ -194,18 +194,26 @@
       {
         "date": "2026-12-15",
         "equity": 8921.727761795624
+      },
+      {
+        "date": "2026-12-16",
+        "equity": 9019.941230558432
+      },
+      {
+        "date": "2026-12-17",
+        "equity": 9317.820069217834
       }
     ],
     "metrics": {
-      "total_return": -0.10782722382043752,
-      "cagr": -0.49498644384006707,
+      "total_return": -0.06821799307821652,
+      "cagr": -0.33611001693220277,
       "max_drawdown": -0.10932752537894441,
-      "volatility": 0.24562377987601705,
-      "sharpe": -2.663162204610727,
-      "final_equity": 8921.727761795624,
-      "trading_days": 43,
+      "volatility": 0.2563641899424604,
+      "sharpe": -1.4518975061203059,
+      "final_equity": 9317.820069217834,
+      "trading_days": 45,
       "start": "2026-10-15",
-      "end": "2026-12-15"
+      "end": "2026-12-17"
     }
   },
   "books": [
@@ -398,18 +406,26 @@
         {
           "date": "2026-12-15",
           "equity": 10896.948883407125
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 10918.825963976431
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 11502.591051356938
         }
       ],
       "metrics": {
-        "total_return": 0.08969488834071249,
-        "cagr": 0.6725180561845354,
+        "total_return": 0.15025910513569385,
+        "cagr": 1.251490872489999,
         "max_drawdown": -0.19105223527481496,
-        "volatility": 0.5897135205300624,
-        "sharpe": 1.1663552607618162,
-        "final_equity": 10896.948883407125,
-        "trading_days": 43,
+        "volatility": 0.5885081402758396,
+        "sharpe": 1.6554619164473712,
+        "final_equity": 11502.591051356938,
+        "trading_days": 45,
         "start": "2026-10-15",
-        "end": "2026-12-15"
+        "end": "2026-12-17"
       }
     },
     {
@@ -601,18 +617,26 @@
         {
           "date": "2026-12-15",
           "equity": 8785.523718266044
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 9757.328542072304
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 10661.522955947326
         }
       ],
       "metrics": {
-        "total_return": -0.1214476281733956,
-        "cagr": -0.5394282305164246,
+        "total_return": 0.06615229559473268,
+        "cagr": 0.4497242132669115,
         "max_drawdown": -0.3413299455179767,
-        "volatility": 1.0115962121456747,
-        "sharpe": -0.2646241164783121,
-        "final_equity": 8785.523718266044,
-        "trading_days": 43,
+        "volatility": 1.0462728899871838,
+        "sharpe": 0.8685399383737217,
+        "final_equity": 10661.522955947326,
+        "trading_days": 45,
         "start": "2026-10-15",
-        "end": "2026-12-15"
+        "end": "2026-12-17"
       }
     },
     {
@@ -804,18 +828,26 @@
         {
           "date": "2026-12-15",
           "equity": 6730.915703549977
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 7250.270469123632
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 8043.563270050847
         }
       ],
       "metrics": {
-        "total_return": -0.32690842964500233,
-        "cagr": -0.9065544225917873,
+        "total_return": -0.19564367299491536,
+        "cagr": -0.7169740088475663,
         "max_drawdown": -0.49915718478810633,
-        "volatility": 1.2219715310684385,
-        "sharpe": -1.320573498640485,
-        "final_equity": 6730.915703549977,
-        "trading_days": 43,
+        "volatility": 1.2401624996211469,
+        "sharpe": -0.3804226724400978,
+        "final_equity": 8043.563270050847,
+        "trading_days": 45,
         "start": "2026-10-15",
-        "end": "2026-12-15"
+        "end": "2026-12-17"
       }
     },
     {
@@ -1007,18 +1039,26 @@
         {
           "date": "2026-12-15",
           "equity": 10873.963602726666
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 10379.767984162741
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 10483.416410018091
         }
       ],
       "metrics": {
-        "total_return": 0.08739636027266662,
-        "cagr": 0.6515048677405513,
+        "total_return": 0.048341641001809155,
+        "cagr": 0.31482404123337826,
         "max_drawdown": -0.24186448213955225,
-        "volatility": 0.777701998213213,
-        "sharpe": 1.0136507715475849,
-        "final_equity": 10873.963602726666,
-        "trading_days": 43,
+        "volatility": 0.7684799394346349,
+        "sharpe": 0.7148984527002995,
+        "final_equity": 10483.416410018091,
+        "trading_days": 45,
         "start": "2026-10-15",
-        "end": "2026-12-15"
+        "end": "2026-12-17"
       }
     },
     {
@@ -1246,18 +1286,26 @@
         {
           "date": "2026-12-15",
           "equity": 8386.871607856056
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 8932.490748045378
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 9684.23378856998
         }
       ],
       "metrics": {
-        "total_return": -0.16131283921439443,
-        "cagr": -0.6512298470323943,
+        "total_return": -0.03157662114300197,
+        "cagr": -0.16974458558418326,
         "max_drawdown": -0.3409272705561458,
-        "volatility": 0.9243734009488934,
-        "sharpe": -0.6824806804815399,
-        "final_equity": 8386.871607856056,
-        "trading_days": 43,
+        "volatility": 0.9393180101310687,
+        "sharpe": 0.2687072680127336,
+        "final_equity": 9684.23378856998,
+        "trading_days": 45,
         "start": "2026-10-15",
-        "end": "2026-12-15"
+        "end": "2026-12-17"
       }
     },
     {
@@ -1485,18 +1533,26 @@
         {
           "date": "2026-12-15",
           "equity": 7841.398058311728
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 8335.713578079707
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 9006.737974782563
         }
       ],
       "metrics": {
-        "total_return": -0.21586019416882718,
-        "cagr": -0.7668371015467966,
+        "total_return": -0.09932620252174362,
+        "cagr": -0.4547447735504352,
         "max_drawdown": -0.3164785572183427,
-        "volatility": 0.7415843238060948,
-        "sharpe": -1.5975915187343854,
-        "final_equity": 7841.398058311728,
-        "trading_days": 43,
+        "volatility": 0.7685622482466765,
+        "sharpe": -0.4018006271920324,
+        "final_equity": 9006.737974782563,
+        "trading_days": 45,
         "start": "2026-10-15",
-        "end": "2026-12-15"
+        "end": "2026-12-17"
       }
     },
     {
@@ -1724,18 +1780,26 @@
         {
           "date": "2026-12-15",
           "equity": 6771.148083170886
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 6953.728292154032
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 7413.494967107701
         }
       ],
       "metrics": {
-        "total_return": -0.3228851916829114,
-        "cagr": -0.9031597523088413,
+        "total_return": -0.2586505032892299,
+        "cagr": -0.8236226342453279,
         "max_drawdown": -0.4038457637726198,
-        "volatility": 0.8399111896903774,
-        "sharpe": -2.362119152801019,
-        "final_equity": 6771.148083170886,
-        "trading_days": 43,
+        "volatility": 0.8427681662366711,
+        "sharpe": -1.6145380475067221,
+        "final_equity": 7413.494967107701,
+        "trading_days": 45,
         "start": "2026-10-15",
-        "end": "2026-12-15"
+        "end": "2026-12-17"
       }
     },
     {
@@ -1963,18 +2027,26 @@
         {
           "date": "2026-12-15",
           "equity": 7964.0864438018325
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 8092.501510985706
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 8060.455535925497
         }
       ],
       "metrics": {
-        "total_return": -0.20359135561981678,
-        "cagr": -0.7441229511127045,
+        "total_return": -0.1939544464074503,
+        "cagr": -0.7135106014183754,
         "max_drawdown": -0.33026932804271847,
-        "volatility": 0.7061161718565256,
-        "sharpe": -1.5815032360912844,
-        "final_equity": 7964.0864438018325,
-        "trading_days": 43,
+        "volatility": 0.6912510594191686,
+        "sharpe": -1.441294668253865,
+        "final_equity": 8060.455535925497,
+        "trading_days": 45,
         "start": "2026-10-15",
-        "end": "2026-12-15"
+        "end": "2026-12-17"
       }
     },
     {
@@ -2167,18 +2239,26 @@
         {
           "date": "2026-12-15",
           "equity": 5488.192402776407
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 5675.090972883917
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 6342.126178801711
         }
       ],
       "metrics": {
-        "total_return": -0.45118075972235927,
-        "cagr": -0.9724716800376971,
+        "total_return": -0.36578738211982886,
+        "cagr": -0.9286435619384679,
         "max_drawdown": -0.4620419582653674,
-        "volatility": 1.000453921958106,
-        "sharpe": -3.1296530429101463,
-        "final_equity": 5488.192402776407,
-        "trading_days": 43,
+        "volatility": 1.0304623670110005,
+        "sharpe": -2.05785608118997,
+        "final_equity": 6342.126178801711,
+        "trading_days": 45,
         "start": "2026-10-15",
-        "end": "2026-12-15"
+        "end": "2026-12-17"
       }
     },
     {
@@ -2407,18 +2487,26 @@
         {
           "date": "2026-12-15",
           "equity": 8052.732057461035
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 8098.748156770026
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 8458.955858809715
         }
       ],
       "metrics": {
-        "total_return": -0.1947267942538965,
-        "cagr": -0.726589034519908,
+        "total_return": -0.15410441411902853,
+        "cagr": -0.6210252668979093,
         "max_drawdown": -0.19502628851675896,
-        "volatility": 0.32684322541136224,
-        "sharpe": -3.8071586516273737,
-        "final_equity": 8052.732057461035,
-        "trading_days": 43,
+        "volatility": 0.3411047865537817,
+        "sharpe": -2.639434141224569,
+        "final_equity": 8458.955858809715,
+        "trading_days": 45,
         "start": "2026-10-15",
-        "end": "2026-12-15"
+        "end": "2026-12-17"
       }
     },
     {
@@ -2457,7 +2545,7 @@
         }
       },
       "rule_state": {
-        "as_of": "2026-12-15",
+        "as_of": "2026-12-17",
         "high_water_mark": 87.22000122070312,
         "locked_high_water_mark": 87.22000122070312,
         "cycle": true,
@@ -2468,7 +2556,7 @@
           "ticker": "SPY",
           "name": "SPDR S&P 500 ETF Trust",
           "sleeve": "core",
-          "weight": 0.6420294122357542,
+          "weight": 0.6343280530757314,
           "entry_price": null,
           "price_field": "adjusted_close"
         },
@@ -2476,7 +2564,7 @@
           "ticker": "TQQQ",
           "name": "Bullet 1 ProShares UltraPro QQQ",
           "sleeve": "bullet-1",
-          "weight": 0.14304528884507567,
+          "weight": 0.16232922306510478,
           "entry_price": null,
           "price_field": "split_adjusted_close"
         },
@@ -2492,7 +2580,7 @@
           "ticker": "BIL",
           "name": "Bullet 1 dry powder (Treasury-bill proxy)",
           "sleeve": "bullet-1",
-          "weight": 0.1376047748831203,
+          "weight": 0.130189093054531,
           "entry_price": null,
           "price_field": "adjusted_close"
         },
@@ -2500,7 +2588,7 @@
           "ticker": "BIL",
           "name": "Bullet 2 dry powder (Treasury-bill proxy)",
           "sleeve": "bullet-2",
-          "weight": 0.07732052403604982,
+          "weight": 0.0731536308046328,
           "entry_price": null,
           "price_field": "adjusted_close"
         }
@@ -2520,15 +2608,15 @@
         },
         {
           "date": "2026-10-20",
-          "equity": 9977.550949681294
+          "equity": 9977.55122433887
         },
         {
           "date": "2026-10-21",
-          "equity": 10013.475490345365
+          "equity": 10013.475765002939
         },
         {
           "date": "2026-10-22",
-          "equity": 9933.90599142627
+          "equity": 9933.906266083848
         },
         {
           "date": "2026-10-23",
@@ -2536,7 +2624,7 @@
         },
         {
           "date": "2026-10-26",
-          "equity": 9947.625105975012
+          "equity": 9947.624831317438
         },
         {
           "date": "2026-10-27",
@@ -2556,7 +2644,7 @@
         },
         {
           "date": "2026-11-02",
-          "equity": 9834.766315915647
+          "equity": 9834.76631591565
         },
         {
           "date": "2026-11-03",
@@ -2568,7 +2656,7 @@
         },
         {
           "date": "2026-11-05",
-          "equity": 9669.024557608418
+          "equity": 9669.02455760842
         },
         {
           "date": "2026-11-06",
@@ -2580,7 +2668,7 @@
         },
         {
           "date": "2026-11-10",
-          "equity": 9818.637766376167
+          "equity": 9818.63776637617
         },
         {
           "date": "2026-11-11",
@@ -2604,7 +2692,7 @@
         },
         {
           "date": "2026-11-18",
-          "equity": 9649.28671160417
+          "equity": 9649.286711604173
         },
         {
           "date": "2026-11-19",
@@ -2620,7 +2708,7 @@
         },
         {
           "date": "2026-11-24",
-          "equity": 9706.648714771361
+          "equity": 9706.648714771363
         },
         {
           "date": "2026-11-25",
@@ -2632,15 +2720,15 @@
         },
         {
           "date": "2026-11-30",
-          "equity": 9961.347112899906
+          "equity": 9961.347112899908
         },
         {
           "date": "2026-12-01",
-          "equity": 10101.083083961477
+          "equity": 10101.08308396148
         },
         {
           "date": "2026-12-02",
-          "equity": 10072.649123002771
+          "equity": 10072.649123002773
         },
         {
           "date": "2026-12-03",
@@ -2648,23 +2736,23 @@
         },
         {
           "date": "2026-12-04",
-          "equity": 9890.122054983964
+          "equity": 9890.122054983965
         },
         {
           "date": "2026-12-07",
-          "equity": 9756.062885887764
+          "equity": 9756.062885887766
         },
         {
           "date": "2026-12-08",
-          "equity": 9820.775519041146
+          "equity": 9820.775519041148
         },
         {
           "date": "2026-12-09",
-          "equity": 9853.35174357004
+          "equity": 9853.351743570043
         },
         {
           "date": "2026-12-10",
-          "equity": 9520.783491013635
+          "equity": 9520.783491013637
         },
         {
           "date": "2026-12-11",
@@ -2677,6 +2765,14 @@
         {
           "date": "2026-12-15",
           "equity": 9346.925712549219
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 9491.36091460457
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 9880.414162112933
         }
       ],
       "events": [
@@ -2687,7 +2783,7 @@
           "detail": "bullet-1 armed at 41.2000, 52.8% below the locked high-water mark 87.2200 (rule level 50%).",
           "price": 41.20000076293945,
           "ath": 87.22000122070312,
-          "budget": 15644.742014300951
+          "budget": 15644.742014300955
         },
         {
           "date": "2026-11-20",
@@ -2695,20 +2791,20 @@
           "bullet": "bullet-1",
           "detail": "bullet-1 tranche 1/3 bought 189.8634 shares at 41.2000 (50% of the trigger budget).",
           "price": 41.20000076293945,
-          "shares": 189.863370444083,
-          "spend": 7822.371007150476
+          "shares": 189.86337044408305,
+          "spend": 7822.371007150477
         }
       ],
       "metrics": {
-        "total_return": -0.06530742874507811,
-        "cagr": -0.3326197108968675,
+        "total_return": -0.011958583788706734,
+        "cagr": -0.06737230659744009,
         "max_drawdown": -0.07634229138050674,
-        "volatility": 0.23519184277614408,
-        "sharpe": -1.6077267308214083,
-        "final_equity": 9346.925712549219,
-        "trading_days": 43,
+        "volatility": 0.2540412798837598,
+        "sharpe": -0.1482932520878883,
+        "final_equity": 9880.414162112933,
+        "trading_days": 45,
         "start": "2026-10-15",
-        "end": "2026-12-15"
+        "end": "2026-12-17"
       }
     }
   ]
