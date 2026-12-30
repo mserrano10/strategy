@@ -2828,7 +2828,7 @@
           "ticker": "TQQQ",
           "name": "Bullet 1 ProShares UltraPro QQQ",
           "sleeve": "bullet-1",
-          "weight": 0.22866938158251082,
+          "weight": 0.22866938158251085,
           "entry_price": null,
           "price_field": "split_adjusted_close"
         },
@@ -2852,7 +2852,7 @@
           "ticker": "BIL",
           "name": "Bullet 2 dry powder (Treasury-bill proxy)",
           "sleeve": "bullet-2",
-          "weight": 0.07130265570532877,
+          "weight": 0.07130265570532875,
           "entry_price": null,
           "price_field": "adjusted_close"
         }
@@ -2884,11 +2884,11 @@
         },
         {
           "date": "2026-10-23",
-          "equity": 9900.197564075284
+          "equity": 9900.197288501091
         },
         {
           "date": "2026-10-26",
-          "equity": 9947.620165603992
+          "equity": 9947.620441178187
         },
         {
           "date": "2026-10-27",
@@ -2900,11 +2900,11 @@
         },
         {
           "date": "2026-10-29",
-          "equity": 9983.469303276328
+          "equity": 9983.469578850521
         },
         {
           "date": "2026-10-30",
-          "equity": 9865.65788299889
+          "equity": 9865.657607424695
         },
         {
           "date": "2026-11-02",
@@ -2912,7 +2912,7 @@
         },
         {
           "date": "2026-11-03",
-          "equity": 9854.721731360258
+          "equity": 9854.721731360256
         },
         {
           "date": "2026-11-04",
@@ -2948,7 +2948,7 @@
         },
         {
           "date": "2026-11-16",
-          "equity": 9733.878569638035
+          "equity": 9733.878569638036
         },
         {
           "date": "2026-11-17",
@@ -2968,7 +2968,7 @@
         },
         {
           "date": "2026-11-23",
-          "equity": 9827.555505711985
+          "equity": 9827.555505711987
         },
         {
           "date": "2026-11-24",
@@ -3020,7 +3020,7 @@
         },
         {
           "date": "2026-12-11",
-          "equity": 9584.92294778808
+          "equity": 9584.922947788078
         },
         {
           "date": "2026-12-14",
@@ -3071,7 +3071,7 @@
           "detail": "bullet-1 armed at 41.2000, 52.8% below the locked high-water mark 87.2200 (rule level 50%).",
           "price": 41.20000076293945,
           "ath": 87.22000122070312,
-          "budget": 15590.245550854113
+          "budget": 15590.245550854115
         },
         {
           "date": "2026-11-20",
@@ -3079,8 +3079,8 @@
           "bullet": "bullet-1",
           "detail": "bullet-1 tranche 1/3 bought 189.2020 shares at 41.2000 (50% of the trigger budget).",
           "price": 41.20000076293945,
-          "shares": 189.2020056086743,
-          "spend": 7795.122775427057
+          "shares": 189.20200560867434,
+          "spend": 7795.122775427058
         },
         {
           "date": "2026-12-21",
@@ -3088,16 +3088,16 @@
           "bullet": "bullet-1",
           "detail": "bullet-1 tranche 2/3 bought 71.9240 shares at 54.1900 (25% of the trigger budget).",
           "price": 54.189998626708984,
-          "shares": 71.92399864340486,
-          "spend": 3897.5613877135283
+          "shares": 71.92399864340487,
+          "spend": 3897.561387713529
         }
       ],
       "metrics": {
         "total_return": 0.014851207436831437,
         "cagr": 0.07547643946868843,
         "max_drawdown": -0.07634115038659262,
-        "volatility": 0.2449605698573476,
-        "sharpe": 0.42228640270151435,
+        "volatility": 0.244960585503376,
+        "sharpe": 0.422286391207435,
         "final_equity": 10148.512074368315,
         "trading_days": 51,
         "start": "2026-10-15",
